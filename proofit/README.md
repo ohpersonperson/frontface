@@ -60,10 +60,11 @@ mechanical: the rules that can be checked as structure *are* checked as
 structure, so compliance isn't a matter of discipline — it's a matter of
 passing the gate.
 
-Two rules (1 and 8) are phrase-list heuristics — tripwires, not proof. Under
-fail-closed they still block, so they are deliberately narrow: they fire only
-on clear hits. A foolproof gate that misfires on good drafts isn't foolproof,
-it's a tax. The narrowness is documented in the code and tested.
+Two rules (1 and 8) are phrase-list heuristics — tripwires, not proof. They
+report as warnings in default mode and block only under `--strict`, so they
+are deliberately narrow: they fire only on clear hits. A foolproof gate that
+misfires on good drafts isn't foolproof, it's a tax. The narrowness is
+documented in the code and tested.
 
 ## Quickstart
 
@@ -71,14 +72,20 @@ Zero dependencies beyond Python 3.10+.
 
 ```bash
 cd proofit
-PYTHONPATH=src python3 -m unittest discover -s tests   # 65 offline tests
+PYTHONPATH=src python3 -m unittest discover -s tests   # 90 offline tests
 ```
 
-Lint a draft:
+Lint a known-good draft first (expect PASS: no violations):
+
+```bash
+PYTHONPATH=src python3 -m proofit lint examples/fixed-runbook.md
+```
+
+The blank template REJECTS until its placeholders are real observable checks. Then lint a draft:
 
 ```bash
 PYTHONPATH=src python3 -m proofit lint my-runbook.md
-# violations listed as RULE n [location] ERROR — message + fix
+# violations listed as RULE n [location] ERROR|WARNING — message + fix
 # exit 1: REJECTED — fix and re-run
 # exit 0: PASS — the runbook is locked down
 ```

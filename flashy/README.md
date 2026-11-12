@@ -90,7 +90,7 @@ package is pure discipline machinery.
 
 ```bash
 cd flashy
-python3 -m unittest discover -s tests     # 41 offline tests — prove the machinery first
+PYTHONPATH=src python3 -m unittest discover -s tests     # 52 offline tests — prove the machinery first
 python3 examples/demo_session.py          # watch a session run LOCKED -> DONE
 ```
 
@@ -146,7 +146,7 @@ shape, not real findings.*
 Execution discipline, not reasoning quality.
 
 **Does it need an internet connection?** No. No model calls at all — the
-41 unit tests and the demo run fully offline.
+52 unit tests and the demo run fully offline.
 
 **What does it cost?** Nothing. Free, dependency-free, offline.
 
