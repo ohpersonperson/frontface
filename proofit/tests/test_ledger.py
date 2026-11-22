@@ -67,7 +67,7 @@ class LedgerEnvTest(unittest.TestCase):
     def test_version_stamped(self):
         self._lint_tmp("# Draft\n")
         rec = Ledger("proofit").read()[0]
-        self.assertEqual(rec["tool_version"], "1.0.0")
+        self.assertEqual(rec["tool_version"], "1.2.1")
 
 
 if __name__ == "__main__":

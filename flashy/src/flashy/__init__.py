@@ -27,7 +27,7 @@ from .state_machine import (
     LOCKED, PLANNING, EXECUTING, VERIFYING, DONE, BLOCKED,
 )
 
-__version__ = "1.0.0"
+__version__ = "1.2.1"
 __all__ = [
     "checkpoints", "detectors", "quality_gate", "session", "state_machine",
     "Checkpoint", "CheckpointError", "make_resume_token", "parse_resume_token",

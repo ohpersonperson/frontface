@@ -49,6 +49,7 @@ from .overlay import (
     run_jargon_test,
     scan_and_test,
 )
+from .envelope import to_envelope, verify_envelope, write_envelope
 
 __all__ = [
     "AuditBrief", "BriefError", "check_stand_down", "parse",
@@ -62,6 +63,7 @@ __all__ = [
     "DiscriminatingEvidence", "HypothesisError", "HypothesisRecord", "Mechanism",
     "JargonFlag", "ObfuscatedObject", "ProbeError", "evidence_tag_for",
     "run_jargon_test", "scan_and_test",
+    "to_envelope", "verify_envelope", "write_envelope",
 ]
 
-__version__ = "1.0.0"
+__version__ = "1.2.1"

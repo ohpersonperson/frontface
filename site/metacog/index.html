@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>metacog — pressure-test a conclusion in your browser</title>
+<style>
+  body { font-family: monospace; max-width: 720px; margin: 1em auto; padding: 0 1em; }
+  textarea, input[type=text], input[type=password], input[type=number] { width: 100%; box-sizing: border-box; font-family: monospace; }
+  textarea { height: 100px; }
+  pre { white-space: pre-wrap; background: #f4f1ea; padding: 1em; border: 1px solid #ccc; }
+  button { font-family: monospace; font-size: 1em; padding: .4em 1em; margin: .5em .5em .5em 0; }
+  .note { color: #555; font-size: .9em; }
+  .badge { font-weight: bold; }
+  #status { font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>metacog — pressure-test a conclusion</h1>
+<p>metacog runs a reasoning input through a countermodel: it lists the load-bearing assumptions, collides them against the countermodel, and moves confidence. The stub backend is canned — it proves the wiring, not your conclusion. A real backend needs your OpenRouter key. It runs fully in your browser via Pyodide — no server. First load downloads the Pyodide runtime (~10MB) once.</p>
+<p class="note"><a href="../postmo/">← postmo</a> · <a href="../">pressit →</a></p>
+<p id="status">loading pyodide…</p>
+<p><label><input type="checkbox" id="noleger"> Do not record this run</label> <span class="note">(unchecked: this run is recorded in the ledger, digests only — never the reasoning text)</span></p>
+
+<h2>See a finished result first — no key, no download</h2>
+<p class="note">Canned result: the vendor Key 1 input below, run against the stub backend with metacog 1.2.1 on 2026-11-22. Press "run" once the page is ready for the live version.</p>
+<pre>---
+artifact: collision-record
+date: 2026-11-22
+protocol: metacog/1.0
+lifecycle: INITIAL
+---
+
+# Collision Record
+
+Trigger thresholds tripped: stakes, contradiction-present
+
+## Countermodel
+
+Strength: strong
+
+The strongest opposing case has three premises. Premise one: the vendor's delivery record shows the September 1 date was never in the signed contract — the data shows the contract promised delivery in the third quarter without a fixed date, because the statement of work lists September 1 as a target, not a deadline. Premise two: the language argument reverses under measurement. The evidence from the internal emails shows the project manager named the scoping cut explicitly, so the mechanism attributed to language erasure is actually a documented decision. Premise three: the relationship framing is weaker than claimed — three documented status meetings in the last quarter covered delivery dates directly, instead of avoiding them. Therefore the conclusion rests on a misread contract date, a misattributed mechanism, and a weaker framing premise, and managing the relationship is not the whole story.
+
+## Load-Bearing Assumptions
+
+- [load-bearing] The September 1 contract promise is as stated
+  - collision: weakened
+  - attack: The statement of work lists September 1 as a target, not a deadline.
+- [load-bearing] The vendor's language erases actors
+  - collision: survives
+  - attack: Internal emails name the scoping cut explicitly.
+- [structural] The team is committed to excellence
+
+## Confidence
+
+Before: 85 → After: 60 (delta -25)
+
+## Surprise
+
+The contract date and the language mechanism are independent — the date was a target, the erasure was a documented decision.
+</pre>
+
+<h2>1. The reasoning input</h2>
+<p class="note">The four fields of a ReasoningInput. Confidence is optional; leave it blank and the run starts at 50.</p>
+<label>CONCLUSION:</label>
+<textarea id="conclusion" style="height:60px">The vendor is managing the relationship, not the delivery.</textarea><br>
+<label>REASONING:</label>
+<textarea id="reasoning" style="height:60px">Classification: STRONGLY INFERRED. Vulnerability: Depends on the September 1 contract promise being as stated.</textarea><br>
+<label>EVIDENCE: (one item per line)</label>
+<textarea id="evidence" style="height:40px">FACT #1</textarea><br>
+<label>CONFIDENCE: (0–100, optional)</label>
+<input type="number" id="confidence" min="0" max="100" value="85">
+
+<h2>2. The backend</h2>
+<label><input type="radio" name="backend" value="stub" checked> Stub (canned)</label>
+<label><input type="radio" name="backend" value="openrouter"> OpenRouter (your key)</label>
+<p class="note">Ollama runs locally — use the local twin, not this page.</p>
+<div id="orkeywrap" style="display:none">
+<input type="password" id="orkey" placeholder="OpenRouter API key" autocomplete="off"><br><br>
+<input type="text" id="ormodel" placeholder="model id (required — your pick, e.g. a free-tier model)">
+</div><br>
+<button id="example" disabled>load example</button>
+<button id="run" disabled>run</button>
+<p class="badge" id="badge">backend: stub — canned output, not an interrogation</p>
+<pre id="out">the collision record lands here.</pre>
+<button id="copy" disabled>copy as markdown</button>
+<button id="download" disabled>download .md</button>
+<details id="envwrap" style="display:none">
+<summary>envelope for this run</summary>
+<pre id="env">—</pre>
+</details>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script>
+let pyodide = null;
+let lastOutput = "";
+const statusEl = document.getElementById('status');
+const set = (t) => statusEl.textContent = t;
+
+const BOOT = `
+import os
+if NO_LEDGER:
+    os.environ["FRONTFACE_NO_LEDGER"] = "1"
+import micropip
+await micropip.install("frontface-metacog==1.2.1")
+from metacog import __version__
+print("metacog", __version__, "ready")
+`;
+
+// The canned stub record for the shipped example: chain C's Key 1
+// record, verbatim. The countermodel clears the 40-word steelman
+// check — the check runs on the countermodel text, never on the user
+// message.
+const STUB_RECORD = {
+  "triggers": ["stakes", "contradiction-present"],
+  "countermodel": "The strongest opposing case has three premises. Premise one: the vendor's delivery record shows the September 1 date was never in the signed contract — the data shows the contract promised delivery in the third quarter without a fixed date, because the statement of work lists September 1 as a target, not a deadline. Premise two: the language argument reverses under measurement. The evidence from the internal emails shows the project manager named the scoping cut explicitly, so the mechanism attributed to language erasure is actually a documented decision. Premise three: the relationship framing is weaker than claimed — three documented status meetings in the last quarter covered delivery dates directly, instead of avoiding them. Therefore the conclusion rests on a misread contract date, a misattributed mechanism, and a weaker framing premise, and managing the relationship is not the whole story.",
+  "assumptions": [
+    {"text": "The September 1 contract promise is as stated", "kind": "load-bearing"},
+    {"text": "The vendor's language erases actors", "kind": "load-bearing"},
+    {"text": "The team is committed to excellence", "kind": "structural"}
+  ],
+  "collisions": [
+    {"assumption": "The September 1 contract promise is as stated", "attack": "The statement of work lists September 1 as a target, not a deadline.", "result": "weakened"},
+    {"assumption": "The vendor's language erases actors", "attack": "Internal emails name the scoping cut explicitly.", "result": "survives"}
+  ],
+  "confidence_before": 85,
+  "confidence_after": 60,
+  "demotions": [],
+  "surprise": "The contract date and the language mechanism are independent — the date was a target, the erasure was a documented decision."
+};
+
+const DORUN = `
+import json
+from metacog import ReasoningInput, StubBackend, run, to_collision_record
+from metacog.envelope import to_envelope
+from metacog.engine import LLMBackend
+inp = ReasoningInput(
+    conclusion=CONCLUSION,
+    reasoning=REASONING,
+    evidence=[line.strip() for line in EVIDENCE.splitlines() if line.strip()],
+    stated_confidence=CONFIDENCE,
+    triggers=["explicit-invocation"],
+)
+if BACKEND == "stub":
+    backend = StubBackend(json.loads(STUB_RECORD_JSON))
+else:
+    class BrowserBackend(LLMBackend):
+        name = "browser-fetch"
+        model = None
+        def complete(self, system, user):
+            return RAW_TEXT
+    BrowserBackend.name = "openrouter " + MODEL
+    BrowserBackend.model = MODEL
+    backend = BrowserBackend()
+result = run(inp, backend)
+if not result.ok:
+    if "too-short" in (result.error or ""):
+        RESULT = ("RUN FAILED: " + (result.error or "unknown") + "\\n\\n"
+            "This is a designed check: a countermodel under 40 words fails the steelman test — "
+            "the backend's opposing case was too short to be specific. "
+            "Ask for a longer countermodel, or add reasoning or evidence.")
+    else:
+        RESULT = "RUN FAILED: " + (result.error or "unknown")
+    ENVELOPE_JSON = ""
+elif result.record.get("stand_down"):
+    RESULT = "METACOG STAND DOWN: " + (result.record.get("report") or "")
+    env = to_envelope(inp, result, backend=backend)
+    ENVELOPE_JSON = json.dumps(env, indent=2)
+else:
+    env = to_envelope(inp, result, backend=backend)
+    RESULT = to_collision_record(result.record).render()
+    ENVELOPE_JSON = json.dumps(env, indent=2)
+`;
+
+const EXAMPLE = {
+  conclusion: "The vendor is managing the relationship, not the delivery.",
+  reasoning: "Classification: STRONGLY INFERRED. Vulnerability: Depends on the September 1 contract promise being as stated.",
+  evidence: "FACT #1",
+  confidence: "85"
+};
+
+async function boot() {
+  try {
+    set("loading pyodide runtime…");
+    pyodide = await loadPyodide();
+    set("loading micropip…");
+    await pyodide.loadPackage("micropip");
+    pyodide.globals.set("NO_LEDGER", document.getElementById('noleger').checked);
+    set("installing frontface-metacog 1.2.1 from PyPI…");
+    await pyodide.runPythonAsync(BOOT);
+    const ver = await pyodide.runPythonAsync("from metacog import __version__\n__version__");
+    set("ready. metacog " + ver + " is running in this page.");
+    document.getElementById('run').disabled = false;
+    document.getElementById('example').disabled = false;
+  } catch (e) {
+    set("boot failed: " + e.message);
+  }
+}
+
+document.querySelectorAll('input[name="backend"]').forEach((el) => {
+  el.addEventListener("change", () => {
+    const or = document.querySelector('input[name="backend"]:checked').value === "openrouter";
+    document.getElementById('orkeywrap').style.display = or ? "" : "none";
+    document.getElementById('badge').textContent = or
+      ? "backend: openrouter " + (document.getElementById('ormodel').value.trim() || "<model>") + " — your key, sent only to openrouter.ai"
+      : "backend: stub — canned output, not an interrogation";
+  });
+});
+document.getElementById('ormodel').addEventListener("input", () => {
+  if (document.querySelector('input[name="backend"]:checked').value === "openrouter") {
+    document.getElementById('badge').textContent = "backend: openrouter " + (document.getElementById('ormodel').value.trim() || "<model>") + " — your key, sent only to openrouter.ai";
+  }
+});
+
+document.getElementById('example').onclick = () => {
+  document.getElementById('conclusion').value = EXAMPLE.conclusion;
+  document.getElementById('reasoning').value = EXAMPLE.reasoning;
+  document.getElementById('evidence').value = EXAMPLE.evidence;
+  document.getElementById('confidence').value = EXAMPLE.confidence;
+  document.getElementById('out').textContent = "vendor Key 1 example loaded — run it.";
+};
+
+document.getElementById('run').onclick = async () => {
+  const out = document.getElementById('out');
+  const backend = document.querySelector('input[name="backend"]:checked').value;
+  const model = document.getElementById('ormodel').value.trim();
+  const key = document.getElementById('orkey').value.trim();
+  if (backend === "openrouter" && !key) { out.textContent = "paste your OpenRouter key first."; return; }
+  if (backend === "openrouter" && !model) { out.textContent = "pick a model id first."; return; }
+  out.textContent = "running…";
+  try {
+    pyodide.globals.set("CONCLUSION", document.getElementById('conclusion').value);
+    pyodide.globals.set("REASONING", document.getElementById('reasoning').value);
+    pyodide.globals.set("EVIDENCE", document.getElementById('evidence').value);
+    const conf = document.getElementById('confidence').value.trim();
+    pyodide.globals.set("CONFIDENCE", conf === "" ? null : parseInt(conf, 10));
+    pyodide.globals.set("BACKEND", backend);
+    pyodide.globals.set("STUB_RECORD_JSON", JSON.stringify(STUB_RECORD));
+    pyodide.globals.set("MODEL", model);
+    if (backend === "openrouter") {
+      const sysPrompt = await pyodide.runPythonAsync(
+        "from metacog.engine import SYSTEM_PROMPT\nSYSTEM_PROMPT");
+      const userMsg = await pyodide.runPythonAsync(
+        "from metacog.engine import build_user_message\n"
+        + "from metacog import ReasoningInput\n"
+        + "build_user_message(ReasoningInput(conclusion=CONCLUSION, reasoning=REASONING, "
+        + "evidence=[l.strip() for l in EVIDENCE.splitlines() if l.strip()], "
+        + "stated_confidence=CONFIDENCE, triggers=['explicit-invocation']))");
+      const resp = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          "Authorization": "Bearer " + key,
+          "Content-Type": "application/json",
+          "HTTP-Referer": location.href,
+          "X-Title": "metacog proof page"
+        },
+        body: JSON.stringify({
+          model: model,
+          messages: [
+            {role: "system", content: sysPrompt},
+            {role: "user", content: userMsg}
+          ]
+        })
+      });
+      if (!resp.ok) {
+        out.textContent = "openrouter said " + resp.status + ": " +
+          (await resp.text()).slice(0, 500);
+        return;
+      }
+      const data = await resp.json();
+      if (!data.choices || !data.choices[0] || !data.choices[0].message) {
+        out.textContent = "openrouter returned no usable choice — try again or pick another model.";
+        return;
+      }
+      pyodide.globals.set("RAW_TEXT", data.choices[0].message.content);
+    }
+    await pyodide.runPythonAsync(DORUN);
+    lastOutput = pyodide.globals.get("RESULT");
+    out.textContent = lastOutput;
+    const envJson = pyodide.globals.get("ENVELOPE_JSON");
+    if (envJson) {
+      document.getElementById('env').textContent = envJson;
+      document.getElementById('envwrap').style.display = "";
+    } else {
+      document.getElementById('envwrap').style.display = "none";
+    }
+    document.getElementById('copy').disabled = false;
+    document.getElementById('download').disabled = false;
+  } catch (e) { out.textContent = "error: " + e.message; }
+};
+
+document.getElementById('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText(lastOutput); } catch (e) { /* clipboard unavailable */ }
+};
+
+document.getElementById('download').onclick = () => {
+  const blob = new Blob([lastOutput], {type: "text/markdown"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "metacog-collision-record.md";
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+
+boot();
+</script>
+</body>
+</html>

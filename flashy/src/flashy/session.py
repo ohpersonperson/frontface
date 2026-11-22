@@ -11,6 +11,7 @@ the user actually received the usable thing they asked for.
 
 from __future__ import annotations
 
+import uuid
 from dataclasses import dataclass, field
 
 from .checkpoints import Checkpoint, make_resume_token
@@ -31,12 +32,26 @@ DESCOPED = "descoped"
 class Milestone:
     name: str
     status: str = PENDING
+    # Envelope run_id proving the tool work behind this milestone
+    # (step 9: flashy-as-wrapper). None until recorded.
+    evidence_run_id: str | None = None
 
     def __post_init__(self) -> None:
         if not self.name.strip():
             raise TransitionError("Milestones need names.")
         if self.status not in (PENDING, ACTIVE, MILESTONE_DONE, DESCOPED):
             raise TransitionError(f"Bad milestone status: {self.status!r}")
+
+
+def _validate_run_id(run_id: str) -> str:
+    """An envelope run_id is a UUID. A typo is a refusal, not evidence."""
+    try:
+        uuid.UUID(str(run_id))
+    except (ValueError, AttributeError, TypeError) as exc:
+        raise ValueError(
+            f"evidence run_id {run_id!r} is not a valid envelope run_id (UUID)"
+        ) from exc
+    return str(run_id)
 
 
 class MissionSession:
@@ -54,17 +69,30 @@ class MissionSession:
         self.constraints: list[str] = []
         self.pending_decisions: list[str] = []
         self.risks: list[str] = []
+        # Step 9 (flashy-as-wrapper): when True, finish() refuses until
+        # every non-descoped milestone carries an envelope run_id.
+        # Default False — missions that never touch tool envelopes keep
+        # the self-certification gate only, and existing sessions are
+        # unaffected.
+        self.require_evidence = False
         self._ledger = Ledger("flashy")
         self._ledger.record("session_start", {"slug": slug},
                             input_text=objective)
 
     # -- planning -----------------------------------------------------------
 
-    def plan(self, milestones: list[str]) -> None:
-        """Expand the objective into milestones and enter PLANNING."""
+    def plan(self, milestones: list[str], *, require_evidence: bool = False) -> None:
+        """Expand the objective into milestones and enter PLANNING.
+
+        With require_evidence=True, the mission is evidence-bound:
+        finish() refuses until every non-descoped milestone has an
+        envelope run_id recorded (record_evidence, or
+        complete_milestone(..., evidence_run_id=...)).
+        """
         if self.machine.state != LOCKED:
             raise TransitionError("plan() runs once, from LOCKED.")
         self.milestones = [Milestone(name=m) for m in milestones]
+        self.require_evidence = require_evidence
         if self.milestones:
             self.milestones[0].status = ACTIVE
         self.machine.transition(PLANNING)
@@ -81,11 +109,18 @@ class MissionSession:
                 return m
         return None
 
-    def complete_milestone(self, name: str) -> None:
-        """Mark a milestone done and advance to the next pending one."""
+    def complete_milestone(self, name: str, *,
+                           evidence_run_id: str | None = None) -> None:
+        """Mark a milestone done and advance to the next pending one.
+
+        evidence_run_id, when given, is recorded in the same call: the
+        envelope run_id of the tool run that did this milestone's work.
+        """
         target = next((m for m in self.milestones if m.name == name), None)
         if target is None:
             raise TransitionError(f"Unknown milestone: {name!r}")
+        if evidence_run_id is not None:
+            target.evidence_run_id = _validate_run_id(evidence_run_id)
         target.status = MILESTONE_DONE
         nxt = next((m for m in self.milestones if m.status == PENDING), None)
         if nxt is not None:
@@ -114,6 +149,43 @@ class MissionSession:
              "remaining": len(self.remaining())},
             input_text=name,
         )
+
+    # -- envelope evidence (step 9: flashy-as-wrapper) ---------------------
+
+    def record_evidence(self, name: str, run_id: str) -> None:
+        """Attach an envelope run_id to a milestone as its evidence.
+
+        The run_id is the run_id of the tool chain that did the
+        milestone's work (e.g. a chain.py run). It must parse as a UUID
+        — envelope run_ids are UUIDs, and a typo is a refusal, not
+        evidence. Recording evidence does not mark the milestone done.
+        """
+        target = next((m for m in self.milestones if m.name == name), None)
+        if target is None:
+            raise TransitionError(f"Unknown milestone: {name!r}")
+        target.evidence_run_id = _validate_run_id(run_id)
+        self._ledger.record(
+            "evidence",
+            {"slug": self.slug, "milestone": name, "run_id": run_id},
+            input_text=name,
+        )
+
+    def missing_evidence(self) -> list[str]:
+        """Names of non-descoped milestones with no envelope run_id."""
+        return [
+            m.name for m in self.milestones
+            if m.status != DESCOPED and not m.evidence_run_id
+        ]
+
+    def evidence_report(self) -> str:
+        """One line per milestone: its envelope run_id, or that it has none."""
+        lines = []
+        for m in self.milestones:
+            if m.evidence_run_id:
+                lines.append(f"{m.name}: envelope run_id {m.evidence_run_id}")
+            else:
+                lines.append(f"{m.name}: (no envelope run_id)")
+        return "\n".join(lines)
 
     def remaining(self) -> list[str]:
         return [m.name for m in self.milestones
@@ -177,5 +249,22 @@ class MissionSession:
         self.machine.transition(VERIFYING)
 
     def finish(self) -> None:
-        """VERIFYING -> DONE. Raises unless every Quality Gate box is checked."""
+        """VERIFYING -> DONE. Raises unless every Quality Gate box is checked.
+
+        On an evidence-bound mission (plan(require_evidence=True)),
+        raises first unless every non-descoped milestone carries an
+        envelope run_id, naming each milestone that is missing one.
+        The Quality Gate itself is untouched: it stays a
+        self-certification checklist (it holds no evidence by design),
+        and this evidence check runs before it.
+        """
+        if self.require_evidence:
+            missing = self.missing_evidence()
+            if missing:
+                raise TransitionError(
+                    "cannot finish: milestone(s) missing envelope evidence: "
+                    + ", ".join(
+                        f"{name!r} (no envelope run_id)" for name in missing
+                    )
+                )
         self.machine.transition(DONE, quality_gate=self.gate)

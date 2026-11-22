@@ -21,11 +21,12 @@ from .protocol import (
     ConfidenceRevision, ProtocolError, apply_demotions,
     LOAD_BEARING, STRUCTURAL, SURVIVES, WEAKENED, BROKEN,
 )
+from .envelope import to_envelope
 from .record import CollisionRecord, RecordError
 from .steelman import SteelmanReport, check_countermodel
 from .triggers import TriggerEvaluation, TriggerError, TRIGGERS
 
-__version__ = "1.0.0"
+__version__ = "1.2.1"
 __all__ = [
     "backends", "engine", "protocol", "record", "steelman", "triggers",
     "StubBackend", "OpenRouterBackend", "OllamaBackend",
@@ -35,6 +36,7 @@ __all__ = [
     "ConfidenceRevision", "ProtocolError", "apply_demotions",
     "LOAD_BEARING", "STRUCTURAL", "SURVIVES", "WEAKENED", "BROKEN",
     "CollisionRecord", "RecordError",
+    "to_envelope",
     "SteelmanReport", "check_countermodel",
     "TriggerEvaluation", "TriggerError", "TRIGGERS",
 ]

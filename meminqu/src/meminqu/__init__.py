@@ -27,11 +27,13 @@ from .registers import (
     plan_cycle,
     validate_register_set,
 )
+from .envelope import to_envelope
 from .session import InterviewSession, SessionError
 
 __all__ = [
     "InterviewSession",
     "SessionError",
+    "to_envelope",
     "Response",
     "Register",
     "RegisterError",
@@ -46,4 +48,4 @@ __all__ = [
     "normalize_capture_mode",
 ]
 
-__version__ = "1.0.0"
+__version__ = "1.2.1"

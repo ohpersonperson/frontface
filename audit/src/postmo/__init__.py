@@ -18,6 +18,8 @@ timestamps. The audit never resolves — the record schema rejects
 synthesis/resolution/verdict sections.
 """
 
+__version__ = "1.2.1"
+
 from .disciplines import DISCIPLINES, D1, D2, D3, D4, D5, discipline_name
 from .evidence import (
     EvidenceError, EvidenceItem, check_matches_engine, normalize_tag, tag_list,
@@ -27,6 +29,7 @@ from .record import (
     PROTOCOL, AuditRecord, DisciplineEntry, RecordError, check_stand_down, parse,
     utc_now,
 )
+from .envelope import to_envelope
 from .scans import (
     Correction, CorrectionCandidate, CorrectionCoverage, HeldTension,
     MotiveFlag, PersonState, ScanError, ScanReport, SofteningFlag,
@@ -36,12 +39,14 @@ from .scans import (
 )
 
 __all__ = [
+    "__version__",
     "DISCIPLINES", "D1", "D2", "D3", "D4", "D5", "discipline_name",
     "EvidenceError", "EvidenceItem", "check_matches_engine",
     "normalize_tag", "tag_list",
     "NEVER", "attachment_for", "describe_contract",
     "PROTOCOL", "AuditRecord", "DisciplineEntry", "RecordError",
     "check_stand_down", "parse", "utc_now",
+    "to_envelope",
     "Correction", "CorrectionCandidate", "CorrectionCoverage",
     "HeldTension", "MotiveFlag", "PersonState", "ScanError", "ScanReport",
     "SofteningFlag", "SofteningResult", "VerdictWordHit",

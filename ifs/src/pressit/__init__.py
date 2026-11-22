@@ -13,6 +13,7 @@ from .artifact import (
 )
 from .backends import StubBackend, OpenRouterBackend, OllamaBackend
 from .engine import LLMBackend, RunResult, build_user_message, parse_model_json, normalize, run
+from .envelope import to_envelope, halt_envelope, verify_envelope, write_envelope
 from .evidence import EvidenceItem, TAXONOMY, normalize_tag, EvidenceError
 from .overlay import (
     ProbeBrief, JargonFlag, ground, probe_jargon, handoff_seeds,
@@ -25,7 +26,7 @@ from .protocol import (
     STANDARD, SYSTEMIC, STRESS_TEST, ADJUDICATION,
 )
 
-__version__ = "1.0.0"
+__version__ = "1.2.1"
 __all__ = [
     "artifact", "backends", "engine", "evidence", "overlay", "protocol",
     "StateArtifact", "Take", "Collision", "Synthesis", "PriorKeyEvaluation",
@@ -34,6 +35,7 @@ __all__ = [
     "StubBackend", "OpenRouterBackend", "OllamaBackend",
     "LLMBackend", "RunResult", "build_user_message", "parse_model_json",
     "normalize", "run",
+    "to_envelope", "halt_envelope", "verify_envelope", "write_envelope",
     "EvidenceItem", "TAXONOMY", "normalize_tag", "EvidenceError",
     "ProbeBrief", "JargonFlag", "ground", "probe_jargon", "handoff_seeds",
     "H_OBFUSCATION", "H_GENUINE", "H_BOTH", "H_INSUFFICIENT",

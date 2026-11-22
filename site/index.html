@@ -38,6 +38,8 @@ Restarting the router always fixes the connection.</pre>
 
 <h2>1. The field</h2>
 <textarea id="field" placeholder="Paste the claim, decision, or contradiction you want interrogated.">Restarting the router always fixes the connection.</textarea><br>
+<label>prior artifact (optional, session 2+): <input type="file" id="priorfile" accept=".md"></label>
+<span class="note" id="priorname">no prior artifact loaded — session 1.</span><br>
 <label>mode:
 <select id="mode">
   <option value="standard">standard — one pass</option>
@@ -47,6 +49,7 @@ Restarting the router always fixes the connection.</pre>
 </select></label><br>
 <label><input type="checkbox" id="overlay"> turn on the evasion-probe overlay (opt-in, stays off unless you check this)</label><br>
 <button id="prescan" disabled>run pre-scan (no key needed)</button>
+<p class="badge">backend: none — pure local code, no model, no network</p>
 <pre id="out1">pre-scan output lands here.</pre>
 
 <h2>2. The interrogation (needs your OpenRouter key)</h2>
@@ -55,7 +58,14 @@ Restarting the router always fixes the connection.</pre>
 <input type="text" id="ormodel" placeholder="model id (required — your pick, e.g. a free-tier model)"><br>
 <label id="ackwrap" style="display:none"><input type="checkbox" id="ack"> evasion cues found — acknowledge and run anyway</label><br>
 <button id="gorun" disabled>run the interrogation</button>
+<p class="badge" id="badge2">backend: openrouter &lt;model&gt; — your key, sent only to openrouter.ai</p>
 <pre id="out2">the state artifact lands here.</pre>
+<button id="copy2" disabled>copy as markdown</button>
+<button id="download2" disabled>download .md</button>
+<details id="envwrap" style="display:none">
+<summary>envelope for this run</summary>
+<pre id="env">—</pre>
+</details>
 
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
 <script>
@@ -67,7 +77,7 @@ const BOOT = `
 import os
 os.environ["FRONTFACE_NO_LEDGER"] = "1"
 import micropip
-await micropip.install("pressit==1.2.0")
+await micropip.install("pressit==1.2.1")
 import json, datetime
 from pressit import FieldInput, EvidenceItem, run
 from pressit import artifact as art, protocol as proto
@@ -92,7 +102,7 @@ try:
     valid = "ok — field accepted by the protocol contract"
 except Exception as e:
     valid = "rejected: " + str(e)
-prompt = build_user_message(field_text, overlay=overlay, prior_json=None)
+prompt = build_user_message(field_text, overlay=overlay, prior_json=PRIOR_JSON)
 out = []
 out.append("evasion pre-scan (PARAM-PRESSIT-003):")
 out.append("  cues: " + (json.dumps(cues) if cues else "(none)"))
@@ -109,6 +119,7 @@ const DORUN = `
 import json, datetime
 from pressit import FieldInput, run
 from pressit import artifact as art, protocol as proto
+from pressit.envelope import to_envelope
 from pressit.overlay import EvasionHalt
 from pressit.engine import LLMBackend
 field_text = FIELD_TEXT
@@ -118,17 +129,25 @@ ack = ACK
 raw = RAW_TEXT
 class BrowserBackend(LLMBackend):
     name = "browser-fetch"
+    model = None
     def complete(self, system, user):
         return raw
+BrowserBackend.name = "openrouter " + MODEL
+BrowserBackend.model = MODEL
+backend = BrowserBackend()
 fi = FieldInput(field=field_text, mode=mode, overlay=overlay)
 try:
-    result = run(fi, BrowserBackend(), acknowledge_evasion=ack)
+    result = run(fi, backend, prior_json=PRIOR_JSON, acknowledge_evasion=ack)
 except EvasionHalt as h:
     RESULT = "EVASION_HALT::" + json.dumps(h.cues)
+    ENVELOPE_JSON = ""
 else:
     if not result.ok:
         RESULT = "INTERROGATION FAILED: " + (result.error or "unknown")
+        ENVELOPE_JSON = ""
     else:
+        env = to_envelope(fi, result, backend=backend)
+        ENVELOPE_JSON = json.dumps(env, indent=2)
         a = result.artifact
         keys = [proto.KeyDraft(statement=k["statement"],
                                classification=k["classification"],
@@ -163,9 +182,9 @@ async function boot() {
     pyodide = await loadPyodide();
     set("loading micropip…");
     await pyodide.loadPackage("micropip");
-    set("installing pressit 1.2.0 from PyPI…");
+    set("installing pressit 1.2.1 from PyPI…");
     await pyodide.runPythonAsync(BOOT);
-    set("ready. pressit 1.2.0 is running in this page.");
+    set("ready. pressit 1.2.1 is running in this page.");
     document.getElementById('prescan').disabled = false;
     document.getElementById('gorun').disabled = false;
   } catch (e) {
@@ -173,11 +192,26 @@ async function boot() {
   }
 }
 
+let priorJson = null;
 function pyVars() {
   pyodide.globals.set("FIELD_TEXT", document.getElementById('field').value);
   pyodide.globals.set("MODE", document.getElementById('mode').value);
   pyodide.globals.set("OVERLAY", document.getElementById('overlay').checked);
+  pyodide.globals.set("PRIOR_JSON", priorJson);
 }
+
+document.getElementById('priorfile').addEventListener("change", async (ev) => {
+  const f = ev.target.files[0];
+  if (!f) { priorJson = null; document.getElementById('priorname').textContent = "no prior artifact loaded — session 1."; return; }
+  priorJson = await f.text();
+  document.getElementById('priorname').textContent = "prior artifact loaded: " + f.name + " — session 2+.";
+});
+
+// Field prefill from ?field= — the fairit page's "send seeds to pressit"
+// button lands here with the field already built. It prefills only; it
+// does not run anything.
+const prefill = new URLSearchParams(location.search).get("field");
+if (prefill) { document.getElementById('field').value = prefill; }
 
 document.getElementById('prescan').onclick = async () => {
   const out = document.getElementById('out1');
@@ -245,6 +279,7 @@ document.getElementById('gorun').onclick = async () => {
     const raw = data.choices[0].message.content;
     pyodide.globals.set("RAW_TEXT", raw);
     pyodide.globals.set("ACK", document.getElementById('ack').checked);
+    pyodide.globals.set("MODEL", model);
     out.textContent = "interrogating…";
     await pyodide.runPythonAsync(DORUN);
     const res = pyodide.globals.get("RESULT");
@@ -256,8 +291,31 @@ document.getElementById('gorun').onclick = async () => {
     } else {
       document.getElementById('ackwrap').style.display = "none";
       out.textContent = res;
+      document.getElementById('badge2').textContent = "backend: openrouter " + model + " — your key, sent only to openrouter.ai";
+      const envJson = pyodide.globals.get("ENVELOPE_JSON");
+      if (envJson) {
+        document.getElementById('env').textContent = envJson;
+        document.getElementById('envwrap').style.display = "";
+      }
+      lastArtifact = res;
+      document.getElementById('copy2').disabled = false;
+      document.getElementById('download2').disabled = false;
     }
   } catch (e) { out.textContent = "error: " + e.message; }
+};
+
+let lastArtifact = "";
+document.getElementById('copy2').onclick = async () => {
+  try { await navigator.clipboard.writeText(lastArtifact); } catch (e) { /* clipboard unavailable */ }
+};
+
+document.getElementById('download2').onclick = () => {
+  const blob = new Blob([lastArtifact], {type: "text/markdown"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "pressit-state-artifact.md";
+  a.click();
+  URL.revokeObjectURL(a.href);
 };
 
 boot();
