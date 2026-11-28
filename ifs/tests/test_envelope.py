@@ -82,7 +82,7 @@ class PressitEnvelopeTest(unittest.TestCase):
         self.assertTrue(verify_envelope(env))
         self.assertEqual(env["source"], "pressit")
         self.assertEqual(env["kind"], "state-artifact")
-        self.assertEqual(env["tool_version"], "1.2.1")
+        self.assertEqual(env["tool_version"], "1.2.2")
         self.assertEqual(
             env["summary"],
             {"ok": True, "takes": 2, "collisions": 1, "keys": 3,

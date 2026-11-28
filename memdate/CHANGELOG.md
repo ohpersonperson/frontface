@@ -5,7 +5,7 @@ All notable changes. The package converts the `memdate-v2` skill
 This changelog doubles as the decoupling record: every entry names what
 was changed and why.
 
-## Unreleased
+## 1.2.2 — 2026-11-28
 
 - `memdate` console script + `python -m memdate` entry point
   (`memdate.__main__`, `[project.scripts]`). The README quickstart was
@@ -18,7 +18,7 @@ was changed and why.
   before indexing (the index raises unless at least two domains hold
   distilled files) and creates the distill body files with printf first
   (the old text referenced `/tmp/work-distilled.md` without creating it).
-- `PROTOCOL_VERSION` is `memdate/1.2.1`, tracking the package version
+- `PROTOCOL_VERSION` is `memdate/1.2.2`, tracking the package version
   (was `memdate/1.0.0`, which read as a stale version on every artifact
   a 1.2.1 install wrote). Readers only require the field be present, so
   files stamped 1.0.0 still read.

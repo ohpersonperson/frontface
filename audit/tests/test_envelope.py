@@ -57,7 +57,7 @@ class PostmoEnvelopeTest(unittest.TestCase):
         self.assertTrue(verify_envelope(env))
         self.assertEqual(env["source"], "postmo")
         self.assertEqual(env["kind"], "scan-report")
-        self.assertEqual(env["tool_version"], "1.2.1")
+        self.assertEqual(env["tool_version"], "1.2.2")
         self.assertEqual(env["backend"], None)
         self.assertEqual(env["next"], ["pressit"])
         self.assertIsNone(env["prior"])

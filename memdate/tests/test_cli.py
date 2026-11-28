@@ -139,7 +139,7 @@ class ModuleEntryPointTests(unittest.TestCase):
             env=env, capture_output=True, text=True,
         )
         self.assertEqual(proc.returncode, 0, proc.stderr)
-        self.assertIn("1.2.1", proc.stdout)
+        self.assertIn("1.2.2", proc.stdout)
 
 
 class ReadmeCommandsTests(unittest.TestCase):
@@ -228,7 +228,7 @@ class ProtocolVersionTests(unittest.TestCase):
         self.assertEqual(INDEX_PROTOCOL, expected)
 
     def test_package_version_is_current_release(self):
-        self.assertEqual(MEMDATE_VERSION, "1.2.1")
+        self.assertEqual(MEMDATE_VERSION, "1.2.2")
 
 
 if __name__ == "__main__":

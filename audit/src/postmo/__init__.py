@@ -18,7 +18,7 @@ timestamps. The audit never resolves — the record schema rejects
 synthesis/resolution/verdict sections.
 """
 
-__version__ = "1.2.1"
+__version__ = "1.2.2"
 
 from .disciplines import DISCIPLINES, D1, D2, D3, D4, D5, discipline_name
 from .evidence import (

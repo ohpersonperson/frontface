@@ -26,7 +26,7 @@ from .record import CollisionRecord, RecordError
 from .steelman import SteelmanReport, check_countermodel
 from .triggers import TriggerEvaluation, TriggerError, TRIGGERS
 
-__version__ = "1.2.1"
+__version__ = "1.2.2"
 __all__ = [
     "backends", "engine", "protocol", "record", "steelman", "triggers",
     "StubBackend", "OpenRouterBackend", "OllamaBackend",

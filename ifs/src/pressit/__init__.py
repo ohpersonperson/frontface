@@ -26,7 +26,7 @@ from .protocol import (
     STANDARD, SYSTEMIC, STRESS_TEST, ADJUDICATION,
 )
 
-__version__ = "1.2.1"
+__version__ = "1.2.2"
 __all__ = [
     "artifact", "backends", "engine", "evidence", "overlay", "protocol",
     "StateArtifact", "Take", "Collision", "Synthesis", "PriorKeyEvaluation",

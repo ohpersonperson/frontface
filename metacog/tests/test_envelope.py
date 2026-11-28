@@ -100,7 +100,7 @@ class MetacogEnvelopeTest(unittest.TestCase):
         self.assertTrue(verify_envelope(env))
         self.assertEqual(env["source"], "metacog")
         self.assertEqual(env["kind"], "collision-record")
-        self.assertEqual(env["tool_version"], "1.2.1")
+        self.assertEqual(env["tool_version"], "1.2.2")
         self.assertEqual(env["backend"], {"name": "stub", "model": None, "stub": True})
         self.assertEqual(env["next"], [])
         self.assertIsNone(env["prior"])

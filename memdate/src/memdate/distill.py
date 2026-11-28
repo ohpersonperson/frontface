@@ -18,7 +18,7 @@ from .config import MemoryConfig
 from .promotion import verify_promotion
 
 ARTIFACT = "memdate-distilled"
-PROTOCOL_VERSION = "memdate/1.2.1"
+PROTOCOL_VERSION = "memdate/1.2.2"
 
 LIFECYCLES = ("INITIAL", "ITERATIVE", "FINAL")
 # FINAL only if the domain's raw record is fully consolidated with no open threads.

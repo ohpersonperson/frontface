@@ -109,7 +109,7 @@ class FairitEnvelopeTest(unittest.TestCase):
         self.assertTrue(verify_envelope(env))
         self.assertEqual(env["source"], "fairit")
         self.assertEqual(env["kind"], "audit-brief")
-        self.assertEqual(env["tool_version"], "1.2.1")
+        self.assertEqual(env["tool_version"], "1.2.2")
         self.assertEqual(env["backend"], None)
         self.assertEqual(env["summary"]["seeds"], 2)
         self.assertEqual(env["summary"]["case"], "vendor Q3 delivery miss")

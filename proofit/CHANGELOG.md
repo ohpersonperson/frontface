@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 1.2.2 — 2026-11-28
+
+- Uniform version bump to 1.2.2 (uniform versioning across all eight packages). No code changes in this package; the release carries the cold-test fixes.
+
 ## 1.2.1 — 2026-11-11
 
 - `proofit template` works from a pip install. At 1.2.0 the wheel

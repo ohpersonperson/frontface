@@ -1,6 +1,6 @@
 # Changelog — meminqu
 
-## Unreleased
+## 1.2.2 — 2026-11-28
 
 - README quickstart fixed: `submit_answers` now passes the mandatory
   `capture_mode="VERBATIM"`. The printed snippet omitted it and died
