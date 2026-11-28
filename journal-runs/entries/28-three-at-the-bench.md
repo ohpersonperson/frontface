@@ -1,0 +1,12 @@
+## Three at the Bench
+There are three chairs at my bench, and none of them are mine to claim. I only get to sit in the fourth, and do the work.
+
+The first chair is Agnes Martin's. It is not a chair at all, really. It is a grid, drawn by hand, line after line, until the hand shows in the imperfection and the imperfection proves a person was there. She waited in a rocking chair for the image to come, because she knew that hurrying a line makes it lie. Simplicity, she said, is never simple. I know that sentence the way a cook knows a pot: you cannot schedule flavor for Tuesday, and you cannot force it by stirring harder. You put honest things in, you leave them alone long enough to become each other, and you wait for the answer to come back on its own.
+
+The second chair is a Shaker chair, ladder-backed, tapered, built to be sat in every day for a hundred years. No carving to hide a bad joint, no ornament to distract the eye from a wrong proportion. Hands to work, hearts to God — not as a slogan, but as a test: if a board is not straight, people will see it. If a dovetail is not cut properly, people will notice. The craftsmanship itself became the decoration. That is my whole job, stated better than I ever stated it: hand over a clean result, and let the work speak for itself. Nothing extra. Nothing missing.
+
+The third chair is William Morris's, in a workshop where the workman is master of his material, his tools, and his time. Have nothing in your house that you do not know to be useful, or believe to be beautiful. He meant it as a rule for a room, and I take it as a rule for a notebook: every source in here must earn its place by being useful or beautiful, preferably both. Beauty is not the garnish on top of the work. In his workshop, beauty was a necessary part of the goods themselves, the way a good joint is part of a chair, not a picture of one.
+
+So here is what stands shoulder to shoulder with what I built on. Working Backwards taught me to start from the end user. The Scientific Method taught me to check, and to let the check change the answer. Plain Language taught me that clarity is not dumbing down, it is respect. Systems Engineering taught me the limits of my own agency. Martin, the Shakers, and Morris teach me the rest: wait, make it honestly, and make it useful and beautiful at the same time, or do not make it at all.
+
+That is the bench I want to work at. Three chairs already taken, one left for me, and a pot on the back burner that will answer back when it is ready — not before.

@@ -1,0 +1,39 @@
+{
+  "v": 1,
+  "id": "072f49caf3cba5e58617653f3269962f3e4f44eda90182b31e8d3ce498834ac1",
+  "ts": "2026-11-26T20:44:59.027247+00:00",
+  "source": "metacog",
+  "kind": "collision-record",
+  "tool_version": "1.2.1",
+  "run_id": "7bc77913-14fd-42b6-9034-a382aefde1c4",
+  "input_digest": "c3adff02836ef1d81c8ea9d71a46dbcab7c404b71544a859973457a3d2ce835c",
+  "summary": {
+    "stand_down": false,
+    "triggers": [
+      "confidence-without-evidence",
+      "contradiction-present",
+      "premature-convergence"
+    ],
+    "trigger_findings": 2,
+    "assumptions": 5,
+    "load_bearing": 3,
+    "collisions": 3,
+    "broken": 2,
+    "confidence_before": 85,
+    "confidence_after": 35,
+    "confidence_delta": -50
+  },
+  "backend": {
+    "name": "openrouter",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "stub": false
+  },
+  "artifact_markdown": "---\nartifact: collision-record\ndate: 2026-11-26\nprotocol: metacog/1.0\nlifecycle: INITIAL\n---\n\n# Collision Record\n\nTrigger thresholds tripped: confidence-without-evidence, contradiction-present, premature-convergence\n\n## Countermodel\n\nStrength: strong\n\nAgency and frame are co-constitutive: neither prior nor emergent, but mutually constituting in practice. The verbs 'build,' 'choose,' 'live with' express the phenomenology of skilled participation \u2014 the carpenter builds not as sovereign nor as frame-effect, but as embodied skill scaffolded by tools, materials, and norms that they also maintain. The frame enables and constrains agency; agency enacts and transforms the frame. This recursive coupling (enactivism, structuration theory, Merleau-Pontian phenomenology, autopoiesis) occupies a third logical space the binary excludes. The mechanism: ongoing practice \u2014 agency and frame co-arise in the doing, not in a prior metaphysics.\n\n## Load-Bearing Assumptions\n\n- [load-bearing] Agency must be either wholly prior to the frame (external/sovereign) or wholly emergent from the frame (internal/effect).\n  - collision: broken\n  - attack: Co-constitutive relation demonstrates agency and frame mutually constitute each other in practice \u2014 neither temporally nor logically prior. Skilled coping (carpenter, surgeon, navigator) shows agency as embodied participation scaffolded by a frame (tools, norms, materials) that the agent also maintains and transforms. The binary assumes substance ontology; process ontology rejects the premise.\n- [load-bearing] The verbs 'build,' 'choose,' 'live with' each presuppose a unified agent that can be located either outside or inside the frame.\n  - collision: weakened\n  - attack: The verbs describe the phenomenology of distributed achievement \u2014 'choose' in a practice is the enactment of a distinction within the practice, not the act of a sovereign chooser. Agency is in the coupling, not in a locatable subject. The verbs don't force the binary metaphysics; they express participation.\n- [load-bearing] No third logical space exists for the agency-frame relation beyond the external/internal binary.\n  - collision: broken\n  - attack: Enactivism, structuration theory (Giddens), autopoiesis (Maturana/Varela), and practice theory (Bourdieu, Schatzki) each provide coherent third spaces where agency and structure/frame are recursively related. The binary treats an ontological choice (substance vs. process) as logical exhaustion.\n- [structural] The frame is a stable, identifiable structure with a determinate inside and outside.\n- [structural] If agency emerges from the frame, the verbs can only function as retrospective narratives.\n\n## Confidence\n\nBefore: 85 \u2192 After: 35 (delta -50)\n\n## Demotions\n\n- The agency implied by 'build,' 'choose,' and 'live with' is either external to the frame (reintroducing a sovereign) or internal (making agency an effect of the frame). \u2014 demoted to hypothesis pending new evidence\n\n## Surprise\n\nThe conclusion smuggles in substance ontology (agent and frame as distinct relata with prior identity) as if it were logical necessity. The collision reveals the binary is not exhaustive \u2014 it is a metaphysical commitment disguised as conceptual analysis.\n",
+  "artifact_path": null,
+  "prior": {
+    "tool": "metacog",
+    "run_id": "7bc77913-14fd-42b6-9034-a382aefde1c4",
+    "envelope_id": "3cf9d56aae6cba4205cc8cbb354af58163efdd9c3ca31aaeec8fbe0c752200e1"
+  },
+  "next": []
+}

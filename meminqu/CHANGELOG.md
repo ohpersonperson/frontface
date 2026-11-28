@@ -1,5 +1,20 @@
 # Changelog — meminqu
 
+## Unreleased
+
+- README quickstart fixed: `submit_answers` now passes the mandatory
+  `capture_mode="VERBATIM"`. The printed snippet omitted it and died
+  with `ValueError: capture_mode is required` — the one break a stranger
+  hit. Install section leads with `pip install meminqu` (pulls memdate).
+- Completion report is session-scoped: "Nothing captured in this
+  session." instead of "Nothing captured.", "Untouched in this session:",
+  and a "Store already holds entries in: ..." line naming cycle domains
+  whose raw.md already holds entries. A fresh session over a full store
+  no longer reads as an empty store. `completion_report()` gains a
+  `store_has_entries` key.
+- Tests for the report fix, and a test that executes the exact
+  quickstart block printed in the README.
+
 ## 1.2.1 — 2026-11-11
 
 - Uniform version bump to 1.2.1 (uniform versioning across all eight packages). No code changes in this package; the release carries the proofit template fix.

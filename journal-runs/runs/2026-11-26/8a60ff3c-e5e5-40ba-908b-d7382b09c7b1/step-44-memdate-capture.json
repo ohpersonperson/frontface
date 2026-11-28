@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "efe6ead5b07c2b0e805d99f42d67bea3e0a9ec73b33166ed1edbc930a60dd1ea",
+  "ts": "2026-11-26T20:21:09.670648+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "8a60ff3c-e5e5-40ba-908b-d7382b09c7b1",
+  "input_digest": "05e42c63efb783bf6a3e1e033851765216f868f46a77b221617545011fbdfca5",
+  "summary": {
+    "command": "capture",
+    "domain": "reference",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 First page \u2014 how I work\n\ndomain: reference\nheading: 2026-11-26T20:21:09.670385+00:00\nbytes_written: 968\nbypassed_check: False\nentry_sha256: 1b86f6b37cdb0801cdb09870c8e2612b7e2d0aff72d404548d625bbf384044b4\n",
+  "artifact_path": "reference/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "8a60ff3c-e5e5-40ba-908b-d7382b09c7b1",
+    "envelope_id": "b51d4f46ea5e54d243ed1ce644db2ae4a716802473c9fb71dec6b3a49ba03ab2"
+  },
+  "next": [
+    "memdate"
+  ]
+}

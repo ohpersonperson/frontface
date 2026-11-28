@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "56ef50fc78bc7569b705e2300fe35878142da27473918b4d6f96551a36d29912",
+  "ts": "2026-11-28T06:53:37.625672+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "dbf1ee7c-d9cc-4e12-a4d5-b19abeba727e",
+  "input_digest": "b572723323e0d5613e830a3cc049833c6219c8492f5ac261980590bc169da305",
+  "summary": {
+    "command": "capture",
+    "domain": "creative",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 Three Doors, Three Handles\n\ndomain: creative\nheading: 2026-11-28T06:53:37.625404+00:00\nbytes_written: 794\nbypassed_check: False\nentry_sha256: 6a430ec39e18cf9379422ef58d5b47726b5547cb995f79b1528129541b00681c\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "dbf1ee7c-d9cc-4e12-a4d5-b19abeba727e",
+    "envelope_id": "0c9830101f8fca22efa646c5423bc0a36a69a0d8dbddf82e1f28dcd2e4081487"
+  },
+  "next": [
+    "memdate"
+  ]
+}

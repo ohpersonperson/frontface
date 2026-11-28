@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "d653debef205ea9615a382cc1a2afc2fbef5e1c169a7f236152604a125a8e1bc",
+  "ts": "2026-11-26T20:20:46.891553+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "970a08e2-b83e-42cb-9d94-90e0255079e9",
+  "input_digest": "8564bfed50b5d8ac0058214c8eeba06742eff50240467ecfe2f156c46892212c",
+  "summary": {
+    "command": "capture",
+    "domain": "creative",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 The Nameless Hunter\n\ndomain: creative\nheading: 2026-11-26T20:20:46.891342+00:00\nbytes_written: 1135\nbypassed_check: False\nentry_sha256: 55db91744333839771778e189cb81dc38ecdd5716fe5b4f92bc183ee206204e6\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "970a08e2-b83e-42cb-9d94-90e0255079e9",
+    "envelope_id": "86f8af2f2214caf62e2f0a19ac6f60109b091f844e28d193663ceab955eb0022"
+  },
+  "next": [
+    "memdate"
+  ]
+}

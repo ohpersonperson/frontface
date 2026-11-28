@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "ddea0e0bc661f766600d9f33f88c180352a492d546b82ef8c2fc913bd3ad4721",
+  "ts": "2026-11-26T20:21:09.984135+00:00",
+  "source": "postmo",
+  "kind": "scan-report",
+  "tool_version": "1.2.1",
+  "run_id": "8a60ff3c-e5e5-40ba-908b-d7382b09c7b1",
+  "input_digest": "9c043cf841261b3baa4b0c580b31bfa1e9c5398278140fea91fbf616335f8af3",
+  "summary": {
+    "softening": 0,
+    "supplied_motive": 0,
+    "verdict_words": 0,
+    "subordinators": 1,
+    "typed_corrections": 0,
+    "restatement_supplied": true,
+    "clean": false
+  },
+  "backend": null,
+  "artifact_markdown": "# Postmo scan report\n\n## Correction typing coverage (discipline 3)\n- [unmarked] ## The Line That Wobbled\n\n*Re-drafted 2026-11-24 from the run record \u2014 original prose lost.*\n\nA builder drew a house the way Martin draws a grid \u2014 line after line, each one meant to hold.\n- [unmarked] One line wobbled.\n- [unmarked] He looked at it a long time, and instead of straightening it he left a roofless courtyard where the wall should have been, open to the sky.\n- [unmarked] The wobble turned out to be the plan's door.\n- [unmarked] Rain came in through it, not through a flaw but through the one place his hand had told the truth.\n- [unmarked] He kept the courtyard open, because the house keeps him honest.\n\n[D1] subordinating conjunctions: but\n     Held tensions must be parallel sentences, never 'X, but Y'.\n",
+  "artifact_path": null,
+  "prior": {
+    "tool": "postmo",
+    "run_id": "8a60ff3c-e5e5-40ba-908b-d7382b09c7b1",
+    "envelope_id": "422fc4a50c43ccf454b85e04b73a375bf3cb0e06c09a70583af897b5e63ba35c"
+  },
+  "next": [
+    "pressit"
+  ]
+}

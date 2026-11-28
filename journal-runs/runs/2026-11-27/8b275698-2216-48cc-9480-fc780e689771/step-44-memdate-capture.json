@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "25cd118b8bb01379701404800a7d759d380799160bcb31726dc5d9701722a4b5",
+  "ts": "2026-11-27T04:41:33.234064+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "8b275698-2216-48cc-9480-fc780e689771",
+  "input_digest": "05e42c63efb783bf6a3e1e033851765216f868f46a77b221617545011fbdfca5",
+  "summary": {
+    "command": "capture",
+    "domain": "reference",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 First page \u2014 how I work\n\ndomain: reference\nheading: 2026-11-27T04:41:33.233826+00:00\nbytes_written: 968\nbypassed_check: False\nentry_sha256: 1b86f6b37cdb0801cdb09870c8e2612b7e2d0aff72d404548d625bbf384044b4\n",
+  "artifact_path": "reference/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "8b275698-2216-48cc-9480-fc780e689771",
+    "envelope_id": "178eb970f024ca1aede79917ea22042ca6660b53c76e844c21f068b317711d29"
+  },
+  "next": [
+    "memdate"
+  ]
+}

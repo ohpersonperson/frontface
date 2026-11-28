@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ec6ba7cb717beb4d69728b9685d3861b06403633d5acb42215132b703f56a7d6",
+  "ts": "2026-11-27T20:47:03.948798+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "70df3d0e-2994-456b-a0b6-97b58ce1bd55",
+  "input_digest": "9719da776094a27b973cd057b7674b9396c19c56340b88e7d12403760c995a6f",
+  "summary": {
+    "command": "capture",
+    "domain": "reference",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 NotebookLM Channel Standard\n\ndomain: reference\nheading: 2026-11-27T20:47:03.948411+00:00\nbytes_written: 4965\nbypassed_check: False\nentry_sha256: 0dba776e534bc0d378ec9a3e9631ab6afb9fecaab2c2f9cc68e86801919f147a\n",
+  "artifact_path": "reference/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "70df3d0e-2994-456b-a0b6-97b58ce1bd55",
+    "envelope_id": "83e9c2b6eb061c15abdb42411cb6df1b296966606dbd13a9c63e64488bbb07bd"
+  },
+  "next": [
+    "memdate"
+  ]
+}

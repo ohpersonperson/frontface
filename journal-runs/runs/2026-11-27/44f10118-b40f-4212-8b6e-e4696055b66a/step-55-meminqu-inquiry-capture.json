@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "1a443593bb0898aedb392a462137c58fd3c8a610db3da307967bed20b69e7783",
+  "ts": "2026-11-27T04:40:29.751901+00:00",
+  "source": "meminqu",
+  "kind": "inquiry-capture",
+  "tool_version": "1.2.1",
+  "run_id": "44f10118-b40f-4212-8b6e-e4696055b66a",
+  "input_digest": "c1839c3d1eaaee06b8f7a1925af1623dd2cfb4269d47728899b29d3ed8636bc1",
+  "summary": {
+    "domain": "journals",
+    "register": "direct",
+    "entries_written": 1,
+    "skipped": 0
+  },
+  "backend": null,
+  "artifact_markdown": "# Inquiry capture \u2014 journals (register: direct)\n\nquestion: State the single most important fact in the journals domain right now, with no qualifiers.\n",
+  "artifact_path": "journals/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "44f10118-b40f-4212-8b6e-e4696055b66a",
+    "envelope_id": "1a30b21edd3fb11b1d0ac0d4218ae50be22548a87be98c720e0ae0442bb324e1"
+  },
+  "next": [
+    "memdate"
+  ]
+}

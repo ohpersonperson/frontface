@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "f3087842bbead64da19473e44705c24ff901a5952e1f90c018bce5c0095973b3",
+  "ts": "2026-11-26T20:32:44.502481+00:00",
+  "source": "meminqu",
+  "kind": "inquiry-capture",
+  "tool_version": "1.2.1",
+  "run_id": "7bc77913-14fd-42b6-9034-a382aefde1c4",
+  "input_digest": "960a82d0092860f5e7a5d6cc47f89fa6202ab3d427637f27389012f9d9faa31c",
+  "summary": {
+    "domain": "creative",
+    "register": "sparse",
+    "entries_written": 1,
+    "skipped": 0
+  },
+  "backend": null,
+  "artifact_markdown": "# Inquiry capture \u2014 creative (register: sparse)\n\nquestion: This domain in one sentence.\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "meminqu",
+    "run_id": "7bc77913-14fd-42b6-9034-a382aefde1c4",
+    "envelope_id": "d23c9e516892e1a46294ab468aeed690a4b1f43aab6530ed259eb78d7470f38d"
+  },
+  "next": [
+    "memdate"
+  ]
+}

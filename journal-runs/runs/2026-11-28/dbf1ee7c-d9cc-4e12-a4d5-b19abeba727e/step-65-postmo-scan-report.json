@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "ae1b01c4c08345e7987c7e875e28801c1290cf919ba367ec713bdf3ddc6b20e6",
+  "ts": "2026-11-28T06:53:37.940322+00:00",
+  "source": "postmo",
+  "kind": "scan-report",
+  "tool_version": "1.2.1",
+  "run_id": "dbf1ee7c-d9cc-4e12-a4d5-b19abeba727e",
+  "input_digest": "4ede9839d0f98455ae908941af4c7203c00ae8296776b52878b651a7b58b5f1d",
+  "summary": {
+    "softening": 0,
+    "supplied_motive": 0,
+    "verdict_words": 0,
+    "subordinators": 1,
+    "typed_corrections": 0,
+    "restatement_supplied": true,
+    "clean": false
+  },
+  "backend": null,
+  "artifact_markdown": "# Postmo scan report\n\n## Correction typing coverage (discipline 3)\n- [unmarked] ## Journal \u2014 2026-11-24\n\n*Re-drafted 2026-11-24 from the run record \u2014 original prose lost.*\n\nI asked the notebook what Cage's 4'33\" and the Shaker makers share about empty space and silence.\n- [unmarked] Both treat subtraction as a frame, it said \u2014 Cage a frame for presence, the Shakers a frame for purpose \u2014 but they split on control.\n- [unmarked] Cage surrenders to chance.\n- [unmarked] The Shakers govern by strict law.\n- [unmarked] Rams and the systems writing side with the Shakers; Morris complicates it with useful beauty.\n- [unmarked] The bridge it offered was Martin.\n- [unmarked] Her grid is Cage's silence in visual space, but her hand-drawn imperfection makes a middle ground: chance that is internal and embodied, the tremor of the hand, instead of Cage's ambient chance from outside or the Shakers' elimination of flaw altogether.\n- [unmarked] Ando finished it.\n- [unmarked] His concrete reaches that middle ground in three dimensions: governed, Shaker-strict concrete around an open courtyard in the Row House in Sumiyoshi, which the people who live there have to cross in rain and wind.\n- [unmarked] The chance is Cage's kind, coming from outside \u2014 but Ando does not surrender to it.\n- [unmarked] He sculpts the aperture it comes through, and the house has to be lived in and walked through.\n- [unmarked] The settled point is a third way, besides surrender and strictness: build the frame, choose the opening, and live with what comes through it.\n\n[D1] subordinating conjunctions: but\n     Held tensions must be parallel sentences, never 'X, but Y'.\n",
+  "artifact_path": null,
+  "prior": {
+    "tool": "postmo",
+    "run_id": "dbf1ee7c-d9cc-4e12-a4d5-b19abeba727e",
+    "envelope_id": "dcd4e8c84eda42a92a085ec522f904e68571806d0bc8acaf8c5705b67e27666d"
+  },
+  "next": [
+    "pressit"
+  ]
+}

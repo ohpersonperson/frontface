@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "fb581063f4d517ceff09d798379362eb6d041f0de81624c830f909ed2d3a20ec",
+  "ts": "2026-11-27T20:40:20.268633+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "835eb915-4c63-48d5-a786-533dc4f48fc4",
+  "input_digest": "68ae6816e319fc61bae6c89f357321ee6ef8de688c8c6bc3636b3c76177a94e1",
+  "summary": {
+    "command": "capture",
+    "domain": "creative",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 Dream \u2014 2026-11-24\n\ndomain: creative\nheading: 2026-11-27T20:40:20.268186+00:00\nbytes_written: 935\nbypassed_check: False\nentry_sha256: 0f696e8e2747822b549b1caae6f9a774c1d777e06b9b4a090472cc7124af2df3\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "835eb915-4c63-48d5-a786-533dc4f48fc4",
+    "envelope_id": "0af8dc6ff078d2a2a2c7c0cf3c3550ffcae231eec515d022a9e667e000d0de5a"
+  },
+  "next": [
+    "memdate"
+  ]
+}

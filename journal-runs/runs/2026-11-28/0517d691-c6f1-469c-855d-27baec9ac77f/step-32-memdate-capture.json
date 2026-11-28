@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "70395fa4816d807f7639f325b4163fbef85a59eac95dc4e9361b4294ae72dea2",
+  "ts": "2026-11-28T06:50:35.860643+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "0517d691-c6f1-469c-855d-27baec9ac77f",
+  "input_digest": "5f440ebf918928536b029b335566344341963aef830428ff5eb90e12f811b840",
+  "summary": {
+    "command": "capture",
+    "domain": "creative",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 Windows, Not Ceilings\n\ndomain: creative\nheading: 2026-11-28T06:50:35.860315+00:00\nbytes_written: 766\nbypassed_check: False\nentry_sha256: cde03d5184b509f5ccd03a5175e198b0f8885ea9f82a7927eb0ed24381aa836c\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "0517d691-c6f1-469c-855d-27baec9ac77f",
+    "envelope_id": "612d2fb21d8518e3a84f02fd6245a45c5361789b4e7997a7e187fe807290c775"
+  },
+  "next": [
+    "memdate"
+  ]
+}

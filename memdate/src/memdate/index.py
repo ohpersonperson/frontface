@@ -20,7 +20,7 @@ from .config import MemoryConfig
 from .distill import ARTIFACT as DISTILL_ARTIFACT, read_distilled
 
 ARTIFACT = "memdate-cross-domain-index"
-PROTOCOL_VERSION = "memdate/1.0.0"
+PROTOCOL_VERSION = "memdate/1.2.1"
 INDEX_PATH = "INDEX-cross-domain.md"
 
 

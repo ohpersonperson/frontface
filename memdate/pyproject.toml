@@ -20,6 +20,9 @@ classifiers = [
 [project.urls]
 Homepage = "https://github.com/ohpersonperson/frontface"
 
+[project.scripts]
+memdate = "memdate.__main__:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 

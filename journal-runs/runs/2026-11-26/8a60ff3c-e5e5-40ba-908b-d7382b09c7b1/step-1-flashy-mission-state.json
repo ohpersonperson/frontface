@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "003a9dcb284f16825e5efc83125d8e09f252efb74432afad884a567d2b4c0d84",
+  "ts": "2026-11-26T20:21:09.338745+00:00",
+  "source": "flashy",
+  "kind": "mission-state",
+  "tool_version": "1.2.1",
+  "run_id": "8a60ff3c-e5e5-40ba-908b-d7382b09c7b1",
+  "input_digest": "1c165be35e6ae1aa26e7a4c0d308ab0b62183b2b2e684ed667c90c6322feb10c",
+  "summary": {
+    "state": "LOCKED",
+    "milestones_done": 0,
+    "milestones_total": 17,
+    "gates_passed": 0,
+    "gates_failed": 0,
+    "drift_flags": 0
+  },
+  "backend": null,
+  "artifact_markdown": "# Mission locked\n\nRun the 49 journal entries through all eight frontface modules, memdate store in Drive\n\nMilestones: 17.",
+  "artifact_path": null,
+  "prior": null,
+  "next": [
+    "memdate"
+  ]
+}

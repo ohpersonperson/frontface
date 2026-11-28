@@ -1,0 +1,39 @@
+{
+  "v": 1,
+  "id": "06aab3262ee30c73319e718863f0b7647b2c085032c03d1a03206bebb20cf5c6",
+  "ts": "2026-11-26T20:49:48.368230+00:00",
+  "source": "metacog",
+  "kind": "collision-record",
+  "tool_version": "1.2.1",
+  "run_id": "7bc77913-14fd-42b6-9034-a382aefde1c4",
+  "input_digest": "85483a449a766a099e0e924719d245b71bf9e1d829864ec6faab97f172665333",
+  "summary": {
+    "stand_down": false,
+    "triggers": [
+      "explicit-invocation",
+      "confidence-without-evidence",
+      "premature-convergence"
+    ],
+    "trigger_findings": 4,
+    "assumptions": 5,
+    "load_bearing": 4,
+    "collisions": 4,
+    "broken": 4,
+    "confidence_before": 85,
+    "confidence_after": 15,
+    "confidence_delta": -70
+  },
+  "backend": {
+    "name": "openrouter",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "stub": false
+  },
+  "artifact_markdown": "---\nartifact: collision-record\ndate: 2026-11-26\nprotocol: metacog/1.0\nlifecycle: INITIAL\n---\n\n# Collision Record\n\nTrigger thresholds tripped: explicit-invocation, confidence-without-evidence, premature-convergence\n\n## Countermodel\n\nStrength: strong\n\nThe observation 'The editor is named as the actor exactly where my own paste did the damage' is consistent with multiple non-blame interpretations: (1) The editor (software) logs the paste operation as the active component at the moment of failure \u2014 this is error attribution, not blame. (2) The editor (human) is the reviewer who approved the paste; the system records their name as the responsible party per workflow policy, not moral blame. (3) 'Damage' is undefined \u2014 could be a validation error, a merge conflict, a schema violation, or a UI glitch \u2014 each with different causal chains. (4) Temporal coincidence ('exact point') is necessary but not sufficient for blame; the paste could be the trigger while the editor's prior configuration (e.g., disabled sanitization) is the cause. (5) The single observation lacks context: no system architecture, no permission model, no blame-assignment mechanism, no counterfactual (what if a different editor pasted?). The conclusion conflates 'named in logs at time of failure' with 'blamed for causing damage.'\n\n## Load-Bearing Assumptions\n\n- [load-bearing] \"Editor\" refers to a specific, identifiable entity (software or human) whose role in the causal chain is known\n  - collision: broken\n  - attack: The term 'editor' is polysemous: it could mean the text-editing component, the human operator, a middleware service, or a permission role. The observation does not disambiguate. If 'editor' = software component, 'blame' is a category error \u2014 components don't bear blame, they exhibit behavior. If 'editor' = human, the observation doesn't show they had authority to prevent the paste or knowledge of its risk. The assumption collapses under ambiguity.\n- [load-bearing] \"Damage\" refers to a specific, identifiable negative outcome with a traceable cause\n  - collision: broken\n  - attack: Damage is entirely undefined. A paste could 'damage' by: violating a schema (validation error), breaking a UI layout (rendering bug), overwriting data (data loss), triggering a security rule (policy violation), or causing a merge conflict (version control). Each has a different causal locus. Without defining damage, 'caused damage' is unfalsifiable. The assumption cannot hold.\n- [load-bearing] Temporal coincidence (editor named at exact point of paste) implies blameworthiness rather than mere logging, attribution, or workflow recording\n  - collision: broken\n  - attack: Systems routinely name the active component/actor at the point of failure for debugging (stack traces, audit logs, audit trails). This is diagnostic, not normative. The countermodel shows the observation is equally consistent with 'the logger recorded the editor as the active context when the paste handler threw.' No blame assignment mechanism is evidenced. The assumption confuses epistemic proximity (logging) with normative responsibility (blame).\n- [load-bearing] The observation reflects a blame-assignment event (moral or operational responsibility) rather than an error log, audit trail, or automated attribution\n  - collision: broken\n  - attack: The observation uses passive voice ('is named as the actor') \u2014 by whom? A log file? An error message? A colleague? A postmortem? The countermodel demonstrates that automated systems 'name actors' at failure points as a matter of instrumentation. Without evidence of a blame-assignment process (review, judgment, consequence), the assumption projects normativity onto a descriptive trace.\n- [structural] The user's paste was the primary cause of the damage (vs. a trigger revealing pre-existing vulnerability)\n\n## Confidence\n\nBefore: 85 \u2192 After: 15 (delta -70)\n\n## Demotions\n\n- The editor is blamed at the exact point where the user's paste caused damage \u2014 demoted to hypothesis pending new evidence\n\n## Surprise\n\nAll four load-bearing assumptions broke under the same countermodel \u2014 the conclusion rests entirely on importing normative language ('blame', 'damage', 'caused') into a purely descriptive, ambiguous observation. The 85% confidence was not just overconfident; it was measuring a different proposition than the one stated.\n",
+  "artifact_path": null,
+  "prior": {
+    "tool": "metacog",
+    "run_id": "7bc77913-14fd-42b6-9034-a382aefde1c4",
+    "envelope_id": "072f49caf3cba5e58617653f3269962f3e4f44eda90182b31e8d3ce498834ac1"
+  },
+  "next": []
+}

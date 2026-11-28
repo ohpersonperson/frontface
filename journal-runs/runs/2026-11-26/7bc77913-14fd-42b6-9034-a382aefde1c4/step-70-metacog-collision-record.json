@@ -1,0 +1,39 @@
+{
+  "v": 1,
+  "id": "3cf9d56aae6cba4205cc8cbb354af58163efdd9c3ca31aaeec8fbe0c752200e1",
+  "ts": "2026-11-26T20:44:08.096970+00:00",
+  "source": "metacog",
+  "kind": "collision-record",
+  "tool_version": "1.2.1",
+  "run_id": "7bc77913-14fd-42b6-9034-a382aefde1c4",
+  "input_digest": "82efb3e08ee066cb0d0b1794891ee12996c60a65e6e042973b5a59b3f3a156c4",
+  "summary": {
+    "stand_down": false,
+    "triggers": [
+      "contradiction-present",
+      "explicit-invocation",
+      "confidence-without-evidence"
+    ],
+    "trigger_findings": 2,
+    "assumptions": 5,
+    "load_bearing": 5,
+    "collisions": 5,
+    "broken": 4,
+    "confidence_before": 85,
+    "confidence_after": 35,
+    "confidence_delta": -50
+  },
+  "backend": {
+    "name": "openrouter",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "stub": false
+  },
+  "artifact_markdown": "---\nartifact: collision-record\ndate: 2026-11-26\nprotocol: metacog/1.0\nlifecycle: INITIAL\n---\n\n# Collision Record\n\nTrigger thresholds tripped: contradiction-present, explicit-invocation, confidence-without-evidence\n\n## Countermodel\n\nStrength: strong\n\nThe third way's coherence is functional, not ontological. It operates as a meta-framework that integrates Take A (process ontology) and Take B (outcome ontology) by treating them as complementary levels of analysis \u2014 continuous absorptive capacity as mechanism, post-hoc survival as evaluation metric. The third clause 'living with what comes through' is a pragmatic injunction to accept the output of the process, not a truth-claim requiring ontological commitment. Coherence derives from the framework's ability to hold the tension between process and outcome, not from resolving it. The apparent contradiction between Take A and Take B dissolves when recognized as describing different temporal perspectives (phenomenology vs retrospective assessment) rather than competing ontologies. Evidence: In complex adaptive systems and engineering robustness, absorptive capacity (continuous) and survival (binary) are distinct but related categories; a robustness framework coheres precisely by accommodating both. Mechanism: The third way's structural role is to provide a decision-making stance under uncertainty that does not require choosing between process and outcome ontologies.\n\n## Load-Bearing Assumptions\n\n- [load-bearing] The third way has a coherence condition that is sensitive to the ontology of the third clause.\n  - collision: broken\n  - attack: The third way's coherence is functional: it integrates Take A and Take B as complementary levels (mechanism vs evaluation). The third clause is a pragmatic placeholder, not an ontological commitment. Coherence does not require choosing an ontology.\n- [load-bearing] Take A and Take B represent mutually exclusive ontologies of the third clause.\n  - collision: broken\n  - attack: Take A describes the ongoing metabolic process; Take B describes the retrospective binary evaluation. They are complementary temporal perspectives, not mutually exclusive ontologies. The third way can incorporate both.\n- [load-bearing] The coherence of the third way is not independent of the interpretation of the third clause.\n  - collision: broken\n  - attack: The third way's coherence is structural \u2014 it holds the first two ways in tension. The third clause is a pragmatic injunction; its interpretation does not affect structural coherence.\n- [load-bearing] The distinction between 'continuous absorptive capacity' and 'post-hoc description of survival' is exhaustive and mutually exclusive.\n  - collision: broken\n  - attack: The distinction is a category error: continuous absorptive capacity is a mechanism; post-hoc survival is an evaluation metric. They are different categories, not competing ontologies. The third way accommodates both.\n- [load-bearing] The logical structure of the takes alone is sufficient to determine the coherence condition.\n  - collision: weakened\n  - attack: The countermodel presents an alternative logical structure where coherence is independent of the ontology. The original inference is underdetermined by the logical structure alone.\n\n## Confidence\n\nBefore: 85 \u2192 After: 35 (delta -50)\n\n## Demotions\n\n- The third way's coherence depends on whether 'living with what comes through' is a continuous absorptive capacity or a post-hoc description of survival. \u2014 demoted to hypothesis pending new evidence\n\n## Surprise\n\nThe collision revealed that the conclusion rests on a false dichotomy between process and outcome ontologies. The third way's coherence is not hostage to that dichotomy; it is a meta-framework that gains coherence precisely by spanning both. The original reasoning treated a category distinction (mechanism vs metric) as an ontological fork, and the logical structure of the takes was insufficient to force the conclusion.\n",
+  "artifact_path": null,
+  "prior": {
+    "tool": "pressit",
+    "run_id": "7bc77913-14fd-42b6-9034-a382aefde1c4",
+    "envelope_id": "252d7bd84e34c0d1956a0facf06df78916c2e4f9ca7d2db45db5ca1e4456983d"
+  },
+  "next": []
+}

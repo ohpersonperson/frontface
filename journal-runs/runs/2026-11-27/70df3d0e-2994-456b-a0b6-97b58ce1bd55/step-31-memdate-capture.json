@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "a6574b830b9e70b7701b5fcc0f011318974f7db291f2322aff6c7319c4093157",
+  "ts": "2026-11-27T20:47:03.818300+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "70df3d0e-2994-456b-a0b6-97b58ce1bd55",
+  "input_digest": "71fc24e00db22269a29380fc45537325cd6cb7a27b5d0853aef181a04a61ba83",
+  "summary": {
+    "command": "capture",
+    "domain": "creative",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 The Ninth Morning\n\ndomain: creative\nheading: 2026-11-27T20:47:03.818037+00:00\nbytes_written: 644\nbypassed_check: False\nentry_sha256: bf0a05d9918028652ee1d0faf4357ff8744f532617b274f2931ade32d638657f\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "70df3d0e-2994-456b-a0b6-97b58ce1bd55",
+    "envelope_id": "db38b03aa57acdc9424a4d3437d80459a781e2e94dc6c29ced3191b8d50359c5"
+  },
+  "next": [
+    "memdate"
+  ]
+}

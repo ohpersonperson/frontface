@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from enum import Enum
 
 from .adapters import StorageAdapter, default_adapter
 from .config import MemoryConfig
@@ -25,6 +26,36 @@ class CaptureError(ValueError):
 
 class InterpretationError(CaptureError):
     """The entry looks like synthesis, not capture. Move it to DISTILL."""
+
+
+class Provenance(str, Enum):
+    """Who the captured words come from. Caller-attested metadata (P1).
+
+    SAID — text Ryan typed himself, in his own words. Only a SAID
+    capture may carry a standing rule (see ``verify_promotion``).
+    PASTED — text pasted in from elsewhere. OBSERVED — text the system
+    recorded. The default is OBSERVED, never SAID: nothing promotes
+    by accident.
+    """
+
+    SAID = "SAID"
+    PASTED = "PASTED"
+    OBSERVED = "OBSERVED"
+
+    @classmethod
+    def coerce(cls, value: "Provenance | str") -> "Provenance":
+        """Accept a Provenance or a case-insensitive string; reject the rest."""
+        if isinstance(value, cls):
+            return value
+        if isinstance(value, str):
+            try:
+                return cls(value.strip().upper())
+            except ValueError:
+                pass
+        raise CaptureError(
+            f"Unknown provenance {value!r}. Use one of: "
+            f"{', '.join(m.value for m in cls)}."
+        )
 
 
 ENTRY_HEADER_PREFIX = "## "
@@ -56,6 +87,7 @@ class CaptureResult:
     timestamp: str
     bytes_written: int
     bypassed_check: bool
+    provenance: str = "OBSERVED"
 
 
 def capture(
@@ -66,18 +98,26 @@ def capture(
     source: str = "",
     now: datetime | None = None,
     force: bool = False,
+    provenance: Provenance | str = Provenance.OBSERVED,
     adapter: StorageAdapter | None = None,
 ) -> CaptureResult:
     """Append one raw record to ``<domain>/raw.md``.
 
     Raises ``InterpretationError`` if the text trips an interpretation
-    marker (unless ``force=True``), ``CaptureError`` on empty text or an
-    unknown domain. Never touches any other file.
+    marker (unless ``force=True``), ``CaptureError`` on empty text, an
+    unknown domain, or an unknown provenance value. Never touches any
+    other file.
+
+    ``provenance`` defaults to OBSERVED, never SAID — nothing promotes
+    by accident. Pass SAID only for text Ryan typed himself, in his
+    own words. The header always stamps the provenance, so every entry
+    in raw.md is self-describing.
     """
     name = config.require_domain(domain)
     body = text.strip()
     if not body:
         raise CaptureError("Capture text must not be empty.")
+    prov = Provenance.coerce(provenance)
 
     hits = scan_interpretation(body, config.interpretation_markers)
     if hits and not force:
@@ -91,6 +131,7 @@ def capture(
     header = f"{ENTRY_HEADER_PREFIX}{ts}"
     if source.strip():
         header += f" — source: {source.strip()}"
+    header += f" — provenance: {prov.value}"
     if hits:
         header += " — [interpretation-check bypassed: " + ", ".join(hits) + "]"
     entry = f"{header}\n\n{body}\n\n"
@@ -105,6 +146,7 @@ def capture(
         timestamp=ts,
         bytes_written=len(entry.encode("utf-8")),
         bypassed_check=bool(hits),
+        provenance=prov.value,
     )
 
 

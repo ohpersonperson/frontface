@@ -15,9 +15,10 @@ from datetime import datetime, timezone
 from . import frontmatter as fm
 from .adapters import StorageAdapter, default_adapter
 from .config import MemoryConfig
+from .promotion import verify_promotion
 
 ARTIFACT = "memdate-distilled"
-PROTOCOL_VERSION = "memdate/1.0.0"
+PROTOCOL_VERSION = "memdate/1.2.1"
 
 LIFECYCLES = ("INITIAL", "ITERATIVE", "FINAL")
 # FINAL only if the domain's raw record is fully consolidated with no open threads.
@@ -70,6 +71,11 @@ def distill(
       between runs. Omit it on the first run (bootstrap).
     - Returns a ``DistillResult`` carrying the fresh ``raw_token`` for the
       next run.
+    - Every ``cites:`` claim in the body is linted by
+      ``verify_promotion()`` before anything is written: a forged
+      citation, a citation to a missing capture, or a citation to a
+      non-SAID capture refuses the run (``PromotionError``). A body
+      with no citations passes vacuously.
     - The frontmatter ``date`` is a UTC ISO-8601 timestamp with offset
       (PARAM-MEMDATE-015) unless ``today`` is explicitly passed, in which
       case the caller's string is written verbatim.
@@ -106,6 +112,9 @@ def distill(
             f"raw.md's current digest). The run is refused — inspect what "
             f"mutated raw.md out-of-band, then re-run with a fresh token."
         )
+
+    # P1: a bad citation refuses the run before anything is written.
+    verify_promotion(config, text, adapter=store)
 
     fields: dict[str, object] = {
         "artifact": ARTIFACT,

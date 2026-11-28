@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "506755eb36195ea11adae0490bffeb8e0f6891ca304182be0c3b16f4c9dce8f8",
+  "ts": "2026-11-27T04:40:29.797439+00:00",
+  "source": "meminqu",
+  "kind": "inquiry-capture",
+  "tool_version": "1.2.1",
+  "run_id": "44f10118-b40f-4212-8b6e-e4696055b66a",
+  "input_digest": "317d1d9ab42cadbd257fbee989cc3f6cc6970f38d0db8a7617986145ffd1cf30",
+  "summary": {
+    "domain": "reference",
+    "register": "contrastive",
+    "entries_written": 1,
+    "skipped": 0
+  },
+  "backend": null,
+  "artifact_markdown": "# Inquiry capture \u2014 reference (register: contrastive)\n\nquestion: What is not true about the reference domain, though it might look that way?\n",
+  "artifact_path": "reference/raw.md",
+  "prior": {
+    "tool": "meminqu",
+    "run_id": "44f10118-b40f-4212-8b6e-e4696055b66a",
+    "envelope_id": "e93ab76080bb257f3434d4b25936214bdff0f77895056df967e535de6d6361d0"
+  },
+  "next": [
+    "memdate"
+  ]
+}

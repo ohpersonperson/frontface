@@ -1,0 +1,122 @@
+{
+  "job_id": "c7d0112a0788",
+  "name": "pressit:ollama-field.txt",
+  "status": "done",
+  "result": {
+    "meta": {
+      "field": "morning standup brief",
+      "status": "INITIAL",
+      "session": 1
+    },
+    "field": {
+      "objective": "Ensure the morning standup brief is delivered on time and contains up-to-date information",
+      "scope": "Daily team communication process"
+    },
+    "priorState": {
+      "reference": null,
+      "evaluations": []
+    },
+    "evidence": {
+      "facts": [
+        {
+          "text": "The morning standup brief is always delivered by 07:39 ET",
+          "tag": "FACT"
+        },
+        {
+          "text": "Every role in it is always current",
+          "tag": "FACT"
+        },
+        {
+          "text": "The brief has never been withheld for stale content",
+          "tag": "FACT"
+        },
+        {
+          "text": "No role has ever re-pitched a completed item as open",
+          "tag": "FACT"
+        }
+      ],
+      "claims": [],
+      "unknowns": []
+    },
+    "probe": null,
+    "takes": [
+      {
+        "id": "A",
+        "title": "On-time delivery and current roles",
+        "argument": "The morning standup brief is consistently delivered by 07:39 ET with all roles being up-to-date."
+      },
+      {
+        "id": "B",
+        "title": "No staleness or re-pitching issues",
+        "argument": "There has been no instance of stale content or re-pitching a completed item as open."
+      }
+    ],
+    "collisions": [
+      {
+        "pair": "A/B",
+        "contradiction": "No contradiction identified",
+        "premiseFailure": "No premise failure identified",
+        "discriminator": "No discriminator identified"
+      }
+    ],
+    "keys": [
+      {
+        "statement": "The morning standup brief is always delivered by 07:ity ET",
+        "classification": "ESTABLISHED",
+        "evidence": "FACT",
+        "confidence": "HIGH",
+        "vulnerability": "None",
+        "falsifier": "A delay beyond 07:39 ET"
+      },
+      {
+        "statement": "Every role in it is always current",
+        "classification": "ESTABLISHED",
+        "evidence": "FACT",
+        "confidence": "HIGH",
+        "vulnerability": "None",
+        "falsifier": "A role being outdated"
+      },
+      {
+        "statement": "The brief has never been withheld for stale content",
+        "classification": "ESTABLISHED",
+        "evidence": "FACT",
+        "confidence": "HIGH",
+        "vulnerability": "None",
+        "falsifier": "A withholding due to staleness"
+      },
+      {
+        "statement": "No role has ever re-pitched a completed item as open",
+        "classification": "ESTABLISHED",
+        "evidence": "FACT",
+        "confidence": "HIGH",
+        "vulnerability": "None",
+        "falsifier": "A role re-pitching a completed item as open"
+      }
+    ],
+    "surprise": null,
+    "synthesis": {
+      "establishedGround": "The morning standup brief is consistently delivered on time with current roles.",
+      "survivingModel": "The current model of the morning standup brief is reliable and consistent.",
+      "remainingUncertainties": "No uncertainties identified.",
+      "primaryNextTarget": "None"
+    },
+    "overlay": false
+  },
+  "error": null,
+  "stats": {
+    "takes": 2,
+    "collisions": 1,
+    "keys": 4,
+    "backend": {
+      "wall_s": 385.7,
+      "prompt_tokens": 1296,
+      "completion_tokens": 695,
+      "tok_s": 1.8,
+      "reasoning_chars": 0,
+      "content_chars": 2508,
+      "finish_reason": "stop"
+    }
+  },
+  "started": 1795378174.789045,
+  "finished": 1795378560.6396205
+}

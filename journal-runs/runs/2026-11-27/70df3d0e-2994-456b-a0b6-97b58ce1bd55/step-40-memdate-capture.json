@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "1c4c6b4b4c5ee9ef1938f644a2c644c87c28cd7cb2cf6acbaac3556500bbf647",
+  "ts": "2026-11-27T20:47:03.893360+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "70df3d0e-2994-456b-a0b6-97b58ce1bd55",
+  "input_digest": "a604af1a3b65b29b763453888aa2325f8a7c41f1cf1b2e06768138a38aa5a846",
+  "summary": {
+    "command": "capture",
+    "domain": "creative",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 The Ruler in the Photograph\n\ndomain: creative\nheading: 2026-11-27T20:47:03.893092+00:00\nbytes_written: 722\nbypassed_check: False\nentry_sha256: 41440ea61ba1a0f18105ce32b1800bcaf6e57624a5db815e14820f4de6c89d2f\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "70df3d0e-2994-456b-a0b6-97b58ce1bd55",
+    "envelope_id": "11612bef294267e7989b7e4ea077f9b9db72c351fdf9771ffb5e1bf659a58fbe"
+  },
+  "next": [
+    "memdate"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "f490772a65a24180f8e0cb6d50862ab8e0f3fa8345d9436a7b734b56fe8b95a3",
+  "ts": "2026-11-27T04:04:38.584269+00:00",
+  "source": "postmo",
+  "kind": "scan-report",
+  "tool_version": "1.2.1",
+  "run_id": "03104627-9398-4cc7-ba5f-a255315b8a23",
+  "input_digest": "b41361b9d1c0372240b9fb28c872b782b8e07035aeb35044c938393cfadb6553",
+  "summary": {
+    "softening": 0,
+    "supplied_motive": 0,
+    "verdict_words": 0,
+    "subordinators": 0,
+    "typed_corrections": 0,
+    "restatement_supplied": true,
+    "clean": true
+  },
+  "backend": null,
+  "artifact_markdown": "# Postmo scan report\n\n## Correction typing coverage (discipline 3)\n- [unmarked] ## Journal \u2014 2026-11-26\n\nI asked the notebook what Working Backwards and the Scientific Method say about a mechanism that turns around and works on itself.\n- [unmarked] The answer it gave, from Zargham, is a student watching a loss function decrease on the terminal while the robot across the room keeps crashing into the wall.\n- [unmarked] The loss is a proxy.\n- [unmarked] The test passes its own math and fails its purpose.\n- [unmarked] Verification asks whether we built the system right; validation asks whether we built the right system, and no internal test can answer the second one.\n- [unmarked] The outside check is the Principal stepping away from the terminal and looking at the room.\n- [unmarked] That is the shape of today.\n- [unmarked] The eight tools ran the 49 entries and every envelope verified \u2014 the loss going down.\n- [unmarked] The roundtable said the run does not hold as a whole until five unverified items close \u2014 looking at the room.\n- [unmarked] Option C closed three of them by checking the record against itself as far as it goes, and was honest about where it stops: the raw model text was never kept, so the Keys are consistent everywhere checkable, not verified against the model outputs.\n- [unmarked] Tonight's second batch closes the last two \u2014 proving the Drive append path under real new entries, and firing step 10 live.\n- [unmarked] The same trap showed up twice more today, smaller.\n- [unmarked] The reconciliation process deleted nine more lines from MEMORY.md \u2014 a check that passes its own logic while eating the record it exists to keep.\n- [unmarked] And I told Ryan the radio drama cost $0 because no meter moved; his correction stands: my usage is his budget, and a $0 that hides the work is a proxy too.\n- [unmarked] The checks around the record hold only if they look at the room, not the terminal.\n\nNo mechanical flags. (Not a clean bill of health \u2014 see the discipline table for what stays human.)",
+  "artifact_path": null,
+  "prior": {
+    "tool": "memdate",
+    "run_id": "03104627-9398-4cc7-ba5f-a255315b8a23",
+    "envelope_id": "752aa1412f3403624d829b4f33fcb7c43eb47926760481205e001162c7c35ae4"
+  },
+  "next": [
+    "pressit"
+  ]
+}

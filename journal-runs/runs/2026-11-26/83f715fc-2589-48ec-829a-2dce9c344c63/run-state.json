@@ -1,0 +1,96 @@
+{
+  "run_id": "83f715fc-2589-48ec-829a-2dce9c344c63",
+  "date": "2026-11-26",
+  "run_dir": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/83f715fc-2589-48ec-829a-2dce9c344c63",
+  "next_step": 2,
+  "prior": {
+    "tool": "flashy",
+    "run_id": "83f715fc-2589-48ec-829a-2dce9c344c63",
+    "envelope_id": "4b5c5792162d971591045be4abb424c573f3a4cdff41b7ad0c188133f5a0e21d"
+  },
+  "envelopes": [
+    {
+      "step": 1,
+      "id": "4b5c5792162d971591045be4abb424c573f3a4cdff41b7ad0c188133f5a0e21d",
+      "source": "flashy",
+      "kind": "mission-state",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/83f715fc-2589-48ec-829a-2dce9c344c63/step-1-flashy-mission-state.json"
+    }
+  ],
+  "milestones": {
+    "lock": {
+      "done": true,
+      "evidence_run_id": "83f715fc-2589-48ec-829a-2dce9c344c63"
+    },
+    "canon": {
+      "done": false,
+      "evidence_run_id": null
+    },
+    "drive-folder": {
+      "done": true,
+      "evidence_run_id": "83f715fc-2589-48ec-829a-2dce9c344c63"
+    },
+    "capture": {
+      "done": false,
+      "evidence_run_id": null
+    },
+    "distill-journals": {
+      "done": false,
+      "evidence_run_id": null
+    },
+    "distill-creative": {
+      "done": false,
+      "evidence_run_id": null
+    },
+    "distill-reference": {
+      "done": false,
+      "evidence_run_id": null
+    },
+    "index": {
+      "done": false,
+      "evidence_run_id": null
+    },
+    "meminqu": {
+      "done": false,
+      "evidence_run_id": null
+    },
+    "postmo": {
+      "done": false,
+      "evidence_run_id": null
+    },
+    "fairit": {
+      "done": false,
+      "evidence_run_id": null
+    },
+    "pressit-direct": {
+      "done": false,
+      "evidence_run_id": null
+    },
+    "pressit-fairit": {
+      "done": false,
+      "evidence_run_id": null
+    },
+    "pressit-postmo": {
+      "done": false,
+      "evidence_run_id": null
+    },
+    "metacog": {
+      "done": false,
+      "evidence_run_id": null
+    },
+    "proofit-lint": {
+      "done": false,
+      "evidence_run_id": null
+    },
+    "report": {
+      "done": false,
+      "evidence_run_id": null
+    }
+  },
+  "adapter_logs": [],
+  "stops": [],
+  "forced_captures": [],
+  "distill_tokens": {},
+  "pressit_artifacts": [],
+  "fairit_brief_file": null
+}

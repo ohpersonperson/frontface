@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "1c7daa8f9ec91a42b04040af424769e5bcfe9f6079f3f1ba5681c9579e76e319",
+  "ts": "2026-11-26T20:52:06.006764+00:00",
+  "source": "flashy",
+  "kind": "mission-state",
+  "tool_version": "1.2.1",
+  "run_id": "7bc77913-14fd-42b6-9034-a382aefde1c4",
+  "input_digest": "1c165be35e6ae1aa26e7a4c0d308ab0b62183b2b2e684ed667c90c6322feb10c",
+  "summary": {
+    "state": "DONE",
+    "milestones_done": 16,
+    "milestones_total": 17,
+    "gates_passed": 7,
+    "gates_failed": 0,
+    "drift_flags": 0
+  },
+  "backend": null,
+  "artifact_markdown": "# Mission DONE\n\nOBJECTIVE  -> Run the 49 journal entries through all eight frontface modules, memdate store in Drive\nNOW        -> (none \u2014 all milestones resolved)\nDONE       -> lock, canon, drive-folder, capture, distill-journals, distill-creative, distill-reference, index, meminqu, postmo, fairit, pressit-direct, pressit-fairit, pressit-postmo, metacog, proofit-lint, report\nNEXT       -> Verify against the Quality Gate\nBLOCKERS   -> none",
+  "artifact_path": null,
+  "prior": {
+    "tool": "proofit",
+    "run_id": "7bc77913-14fd-42b6-9034-a382aefde1c4",
+    "envelope_id": "4992f80feafefc73411d71a02094f8aa2f312da461f1d96271fc1c9b384acfcf"
+  },
+  "next": []
+}

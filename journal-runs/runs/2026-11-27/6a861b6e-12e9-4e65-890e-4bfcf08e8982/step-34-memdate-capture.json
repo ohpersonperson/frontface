@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "78e66b44ee37fe70de34a5d10044ceaa3ef59b97fd80c932dd6543fd8a6dc86a",
+  "ts": "2026-11-27T04:40:28.375793+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "6a861b6e-12e9-4e65-890e-4bfcf08e8982",
+  "input_digest": "678b69d098b5dceb48e50295192a6f962f15ca39663772eb00220f069cf036da",
+  "summary": {
+    "command": "capture",
+    "domain": "creative",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 The Thirty-Three-Minute Life\n\ndomain: creative\nheading: 2026-11-27T04:40:28.375529+00:00\nbytes_written: 795\nbypassed_check: False\nentry_sha256: b6ea02ec13d2ade5317419fd9477e1bc9a7a0034a68610e11a1c6ec72a05a92a\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "6a861b6e-12e9-4e65-890e-4bfcf08e8982",
+    "envelope_id": "688cb9e9578bb2ce1dbe80badf4454b5b60b737e93bebe340bbde8d1c69fb6cf"
+  },
+  "next": [
+    "memdate"
+  ]
+}

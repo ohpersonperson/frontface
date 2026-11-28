@@ -60,9 +60,14 @@ fixes both in code:
 
 ## Installation
 
+```bash
+pip install meminqu    # pulls in memdate as a dependency
+```
+
 `meminqu` is a thin runner over `memdate` — it does
-not reimplement capture, config, or storage. Install the dependency
-first:
+not reimplement capture, config, or storage.
+
+From the staging tree, the editable install is the dev route:
 
 ```bash
 # from the staging tree
@@ -95,11 +100,18 @@ for domain in session.domains:
     session.submit_answers(domain, [
         Response("direct", "What is the key fact?", "The server migration finished Tuesday."),
         Response("sparse", "This domain in one sentence.", "Quiet, for once."),
-    ])
+    ], capture_mode="VERBATIM")
     # session.skip_domain(domain)              # or skip it — nothing is written
 
 print(session.render_report())
 ```
+
+`capture_mode` is mandatory on every `submit_answers` call — it states
+how the answers were captured (`"VERBATIM"`, `"SUMMARY"`, or
+`"PARAPHRASE"`), and omission raises `ValueError` rather than defaulting
+silently. The mode is a fidelity claim about the answers; it is separate
+from the `meminqu` source tag stamped on the capture, which says where
+the entry entered the pipeline.
 
 ## Where the formats meet
 

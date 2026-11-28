@@ -1,0 +1,10 @@
+{
+  "job_id": "c6ddf12ce681",
+  "name": "metacog:metacog-heretic-input.txt",
+  "status": "failed",
+  "result": null,
+  "error": "The engine's countermodel failed the steelman check (weak): no-named-premises: no premise, evidence, mechanism, or data named; restates-conclusion: 62% content-word overlap, no contrast language. The collision would be theater; the run is invalid.",
+  "stats": {},
+  "started": 1795378837.6744328,
+  "finished": 1795379092.212155
+}

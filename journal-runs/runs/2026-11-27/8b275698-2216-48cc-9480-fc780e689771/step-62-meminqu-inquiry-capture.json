@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "519f19094888818dff735dff19f5bad9f15a167989adad78839299779843447f",
+  "ts": "2026-11-27T04:41:33.448809+00:00",
+  "source": "meminqu",
+  "kind": "inquiry-capture",
+  "tool_version": "1.2.1",
+  "run_id": "8b275698-2216-48cc-9480-fc780e689771",
+  "input_digest": "b4033c8890161d4787df1c0b9a388292773fec55ffb0554fc4203157f6a05e1a",
+  "summary": {
+    "domain": "reference",
+    "register": "direct",
+    "entries_written": 1,
+    "skipped": 0
+  },
+  "backend": null,
+  "artifact_markdown": "# Inquiry capture \u2014 reference (register: direct)\n\nquestion: What happened here that you would swear to under oath?\n",
+  "artifact_path": "reference/raw.md",
+  "prior": {
+    "tool": "meminqu",
+    "run_id": "8b275698-2216-48cc-9480-fc780e689771",
+    "envelope_id": "f9be9f111b3aeaa6e52fc0835488f7b75e05afedf88279d0487566a4f19ba1fc"
+  },
+  "next": [
+    "memdate"
+  ]
+}

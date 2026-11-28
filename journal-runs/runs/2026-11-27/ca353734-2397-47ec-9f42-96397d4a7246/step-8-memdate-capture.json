@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "b72aab2afe759f92e3351c603f326622b9acb3c0cc8419234d6f726d193dfe05",
+  "ts": "2026-11-27T04:41:45.108180+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "ca353734-2397-47ec-9f42-96397d4a7246",
+  "input_digest": "240969dce126726f9ed06307f403b7ed821b2d120b44448496a0e2dc6b264667",
+  "summary": {
+    "command": "capture",
+    "domain": "journals",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 Journal \u2014 2026-11-01\n\ndomain: journals\nheading: 2026-11-27T04:41:45.107988+00:00\nbytes_written: 1145\nbypassed_check: False\nentry_sha256: bb83ba555e7ac5d984833b6d8d9dda6816d2485219846d0e36ec910e56e5e3c1\n",
+  "artifact_path": "journals/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "ca353734-2397-47ec-9f42-96397d4a7246",
+    "envelope_id": "8a9974a48d6765f28472cb4aff7a4f84806a9937138a220c776f0db4ea6e9464"
+  },
+  "next": [
+    "memdate"
+  ]
+}

@@ -24,6 +24,7 @@ from .capture import (
     CaptureError,
     CaptureResult,
     InterpretationError,
+    Provenance,
     capture,
     read_raw,
     route,
@@ -43,6 +44,12 @@ from .distill import (
 from .drop import SweepItem, ensure_layout, sweep_new
 from .frontmatter import FrontmatterError
 from .index import IndexError, IndexResult, read_index, regenerate_index
+from .promotion import (
+    Citation,
+    PromotionError,
+    parse_citations,
+    verify_promotion,
+)
 
 __all__ = [
     "MemoryConfig",
@@ -57,6 +64,7 @@ __all__ = [
     "CaptureError",
     "CaptureResult",
     "InterpretationError",
+    "Provenance",
     "capture",
     "read_raw",
     "route",
@@ -65,6 +73,10 @@ __all__ = [
     "DistillResult",
     "distill",
     "read_distilled",
+    "Citation",
+    "PromotionError",
+    "parse_citations",
+    "verify_promotion",
     "SweepItem",
     "ensure_layout",
     "sweep_new",

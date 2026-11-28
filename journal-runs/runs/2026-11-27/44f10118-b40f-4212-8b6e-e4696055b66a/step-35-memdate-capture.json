@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "48cd159da4cd798dc9440a3ab52ca53e2c5947759c129a5041efe01b90e2cb47",
+  "ts": "2026-11-27T04:40:29.478432+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "44f10118-b40f-4212-8b6e-e4696055b66a",
+  "input_digest": "780d331ca7f9a66378c9bcaa5088f0d77c2c9b88609c8e9bf30242035580606a",
+  "summary": {
+    "command": "capture",
+    "domain": "creative",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 The Gate That Says No\n\ndomain: creative\nheading: 2026-11-27T04:40:29.478200+00:00\nbytes_written: 753\nbypassed_check: False\nentry_sha256: a96dc175173be0a69c3d616c2e00447c3639d8e038bb0452656027f5e80ff0f4\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "44f10118-b40f-4212-8b6e-e4696055b66a",
+    "envelope_id": "bf50b66642a2a5a33a185cfa8289a660805120d9c49f348380c6d7702286c109"
+  },
+  "next": [
+    "memdate"
+  ]
+}

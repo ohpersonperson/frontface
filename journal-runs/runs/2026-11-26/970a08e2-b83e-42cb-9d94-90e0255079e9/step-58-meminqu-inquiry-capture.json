@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "8e8e3972ee173742475cc4c9f0387a26edf0c1d7db9f49390a3d09a43117f7f1",
+  "ts": "2026-11-26T20:20:47.150897+00:00",
+  "source": "meminqu",
+  "kind": "inquiry-capture",
+  "tool_version": "1.2.1",
+  "run_id": "970a08e2-b83e-42cb-9d94-90e0255079e9",
+  "input_digest": "f218d970727ca8057d514dfb9332b87acf913faacc4bab91decbd0e0cc841b22",
+  "summary": {
+    "domain": "creative",
+    "register": "irreverent",
+    "entries_written": 1,
+    "skipped": 0
+  },
+  "backend": null,
+  "artifact_markdown": "# Inquiry capture \u2014 creative (register: irreverent)\n\nquestion: Cut the diplomacy: what is actually going on in the creative pieces?\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "meminqu",
+    "run_id": "970a08e2-b83e-42cb-9d94-90e0255079e9",
+    "envelope_id": "6e3ffe549fa798d1633de56caa820310921e2f1d5ce33002415503b368da9ad6"
+  },
+  "next": [
+    "memdate"
+  ]
+}

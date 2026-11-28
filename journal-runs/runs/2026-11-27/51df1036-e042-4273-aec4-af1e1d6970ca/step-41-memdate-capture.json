@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "d1244e46271cac20cb679b5e0b8775c07305ed2aaeb9b7ab169b2f399c44a5e0",
+  "ts": "2026-11-27T04:40:23.799378+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "51df1036-e042-4273-aec4-af1e1d6970ca",
+  "input_digest": "16d1075c6d245e826287220a9e8df32707a769830b26859ce8e4def0a672d752",
+  "summary": {
+    "command": "capture",
+    "domain": "creative",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 The Gauge That Read Green\n\ndomain: creative\nheading: 2026-11-27T04:40:23.799130+00:00\nbytes_written: 669\nbypassed_check: False\nentry_sha256: 7c7af7651718b7c44f2ebd3f5698ee240388c142f39280a9d1dd855157d645e4\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "51df1036-e042-4273-aec4-af1e1d6970ca",
+    "envelope_id": "256d82187e8d21c5b59a05036bf20fd53bb1a047868655d92116600b1497c97b"
+  },
+  "next": [
+    "memdate"
+  ]
+}

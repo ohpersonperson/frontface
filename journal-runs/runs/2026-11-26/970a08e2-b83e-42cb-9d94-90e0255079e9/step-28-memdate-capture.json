@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "bf8d74b5f479eef361008022cb3f308bfa5b84515195cee765f049db45442435",
+  "ts": "2026-11-26T20:20:46.855730+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "970a08e2-b83e-42cb-9d94-90e0255079e9",
+  "input_digest": "93ffb125b632d6a13dd4985894ad31edbf6fe7276e715072a34987cef08fee54",
+  "summary": {
+    "command": "capture",
+    "domain": "creative",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 The Pot That Answers Back\n\ndomain: creative\nheading: 2026-11-26T20:20:46.855551+00:00\nbytes_written: 1441\nbypassed_check: False\nentry_sha256: d84a2adaee8f99709554c2be0d5a1c6f68eeb7619ab7498bb072c42c87810a66\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "970a08e2-b83e-42cb-9d94-90e0255079e9",
+    "envelope_id": "61ed9f3907d4f949a54e9f168bc9a2c7eb3e7f79fce6e05b5751f6d9ed9c5d6b"
+  },
+  "next": [
+    "memdate"
+  ]
+}

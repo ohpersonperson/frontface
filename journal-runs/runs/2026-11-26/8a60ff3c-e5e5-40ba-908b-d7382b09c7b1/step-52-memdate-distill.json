@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "62f3bf658abed09b213d2763a931df5c5e414425a3d59969cd6085edab0801e6",
+  "ts": "2026-11-26T20:21:09.774151+00:00",
+  "source": "memdate",
+  "kind": "distill",
+  "tool_version": "1.2.1",
+  "run_id": "8a60ff3c-e5e5-40ba-908b-d7382b09c7b1",
+  "input_digest": "d3b6c97ea9c3e7c3f4b1ca62781c2806bb068f64ef8b7c52a776c5758ab53721",
+  "summary": {
+    "command": "distill",
+    "domain": "creative",
+    "entries_written": 0,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Distill \u2014 creative\n\nlifecycle: ITERATIVE\nraw_untouched: True\nentities: the Pot, the Bench, the Line, the Hunter, the Dream\nopen_questions: 1\nraw_token: 42834610ce1c712734e5a3bdba128f95b2adb8af568d2deeda2d8cfa13d36c74\n",
+  "artifact_path": "creative/distilled.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "8a60ff3c-e5e5-40ba-908b-d7382b09c7b1",
+    "envelope_id": "6f45c67ae7eb54485c6afa19e2964dfd570798024d66960a4a537fd8a7b3f736"
+  },
+  "next": [
+    "memdate"
+  ]
+}

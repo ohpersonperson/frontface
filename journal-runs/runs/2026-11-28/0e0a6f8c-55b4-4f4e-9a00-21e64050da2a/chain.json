@@ -1,0 +1,12 @@
+{
+  "chain": "journal-frontface-2026-11-26",
+  "steps": [],
+  "run_id": "0e0a6f8c-55b4-4f4e-9a00-21e64050da2a",
+  "status": "partial",
+  "adapter": [],
+  "envelopes": [],
+  "stopped_at_step": null,
+  "error": "state file could not be loaded: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+  "stops": [],
+  "ts": "2026-11-28T06:51:06.196089+00:00"
+}

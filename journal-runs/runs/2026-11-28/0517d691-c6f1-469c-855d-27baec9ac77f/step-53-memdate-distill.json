@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "378f0bd59d2ac7b9ba0c8dc5418da093484bd19d87806ec27de4ca5fef211415",
+  "ts": "2026-11-28T06:50:36.054371+00:00",
+  "source": "memdate",
+  "kind": "distill",
+  "tool_version": "1.2.1",
+  "run_id": "0517d691-c6f1-469c-855d-27baec9ac77f",
+  "input_digest": "df02bf665d6c4cfb1a6cf6055bb8f0ee5e0ca7ec11eb8d54c1c3667ba56d2281",
+  "summary": {
+    "command": "distill",
+    "domain": "reference",
+    "entries_written": 0,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Distill \u2014 reference\n\nlifecycle: ITERATIVE\nraw_untouched: True\nentities: Ryan, Sansweet, NotebookLM, NotebookLM Channel Standard\nopen_questions: 1\nraw_token: 48ef0a71ed5b254ed70ea16fc94c50f62504f30762bc8297fc954d1800987bbf\n",
+  "artifact_path": "reference/distilled.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "0517d691-c6f1-469c-855d-27baec9ac77f",
+    "envelope_id": "9b0bab00465c7da67d3ff1b1583c6ee099a4c80713aa52dd876340f85cca19fe"
+  },
+  "next": [
+    "memdate"
+  ]
+}

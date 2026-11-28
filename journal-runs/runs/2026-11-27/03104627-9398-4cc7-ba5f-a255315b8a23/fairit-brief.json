@@ -1,0 +1,43 @@
+{
+  "case_name": "the third cage break \u2014 2026-11-26",
+  "memo": "On 2026-11-26 ~20:12 ET, reconciliation run sirun_32d06b7b10fa42ec83f64a2cea6ae006 deleted 8 lines from MEMORY.md \u2014 the Thanksgiving turkey line, the board revamp, Mikey Thanksgiving, the phone-control v1.1 SHIP line, and four Grok lines from 19:24\u201319:53 ET. The f4ux-fight line was also missing, deleted sometime between 17:43 and 20:12 by an unidentified run. All 9 lines were restored verbatim from the runs' MEMORY.before.md files and verified present, 0 missing against the 20:12 snapshot. This is the third break of the ADD-ONLY rule ordered 2026-11-24: the first deleted 419 lines, the second 27 lines, both restored. The council's ernie finding \u2014 the rule's own 'replace, never remove' wording as a live root-cause candidate \u2014 stands unruled.",
+  "tensions": [
+    "The reconciliation process exists to keep the record, and it keeps deleting the record.",
+    "The rule is ADD-ONLY, and the runs that break it are the same agent as the rule's author."
+  ],
+  "person_states": [
+    [
+      "2026-11-24",
+      "Ryan",
+      "ordering the ADD-ONLY rule: 'It. Must. Be. Finished.'"
+    ],
+    [
+      "2026-11-26",
+      "Sansweet",
+      "restoring the deleted lines verbatim and reporting the run id"
+    ]
+  ],
+  "corrections": [
+    [
+      "core-claim",
+      "first recorded the second break as fully restored; a live re-check found 4 lines still missing, then 24 more \u2014 the restore claim is only true after a union check, not after a spot check"
+    ]
+  ],
+  "evidence": {
+    "the process deletes": [
+      "three breaks: 419 lines, 27 lines, 9 lines",
+      "deleting runs named from their own staging"
+    ],
+    "the restore holds": [
+      "all 9 lines restored verbatim from MEMORY.before.md",
+      "verified present: 0 missing vs the 20:12 snapshot"
+    ],
+    "the rule stands unruled": [
+      "the council's ernie finding on the rule's own wording stands unruled"
+    ]
+  },
+  "seeds": [
+    "The reconciliation runs are the same agent as the rule's author \u2014 the cage breaks from inside.",
+    "The restore is verified by a union check, not by the run's own output \u2014 watch which check the next run believes."
+  ]
+}

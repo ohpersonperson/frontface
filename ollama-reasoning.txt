@@ -1,0 +1,4 @@
+CONCLUSION: The morning standup brief is always delivered by 07:39 ET.
+REASONING: The standup cron runs daily at 07:39 ET and has run every day this month. No brief was ever late or withheld, so the delivery is reliable.
+EVIDENCE: The standup cron is scheduled daily at 07:39 ET.
+CONFIDENCE: 90

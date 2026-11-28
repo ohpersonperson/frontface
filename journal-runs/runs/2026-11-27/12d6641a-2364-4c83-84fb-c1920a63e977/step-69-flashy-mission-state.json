@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "109d5ec7e871d69e4d7fbd0eea8287959159f27076966f0758169b8d3472cf87",
+  "ts": "2026-11-27T04:40:27.916555+00:00",
+  "source": "flashy",
+  "kind": "mission-state",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "1c165be35e6ae1aa26e7a4c0d308ab0b62183b2b2e684ed667c90c6322feb10c",
+  "summary": {
+    "state": "PARTIAL",
+    "milestones_done": 15,
+    "milestones_total": 17,
+    "gates_passed": 0,
+    "gates_failed": 0,
+    "drift_flags": 0
+  },
+  "backend": null,
+  "artifact_markdown": "# Mission PARTIAL\n\nmilestones done: 15 of 17\n\nMissing milestones:\n\n- metacog\n- report\n",
+  "artifact_path": null,
+  "prior": {
+    "tool": "proofit",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "383a2f7bcd436a8aa20e966c63bbce7234f5fecac89cde17d6237bd65ada744f"
+  },
+  "next": []
+}

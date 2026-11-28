@@ -1,0 +1,10 @@
+{
+  "job_id": "21677a934b38",
+  "name": "metacog:ollama-reasoning.txt",
+  "status": "failed",
+  "result": null,
+  "error": "The engine's countermodel failed the steelman check (weak): no-named-premises: no premise, evidence, mechanism, or data named; restates-conclusion: 75% content-word overlap, no contrast language. The collision would be theater; the run is invalid.",
+  "stats": {},
+  "started": 1795378568.4422963,
+  "finished": 1795378699.0670917
+}

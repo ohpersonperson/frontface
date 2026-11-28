@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "e154e53ad5241557253c97697f0a7d60351411f455352b3be49f14b84ea6e045",
+  "ts": "2026-11-27T04:41:39.093066+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "1b6be8e1-0a3d-4178-9979-be21c0ec7c03",
+  "input_digest": "8bc39c5b5d196fbbbb0ba2f89edcd0e4696d90b8e91acc04f5892a098fe9edf4",
+  "summary": {
+    "command": "capture",
+    "domain": "reference",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 Inspiration, in my own terms\n\ndomain: reference\nheading: 2026-11-27T04:41:39.092706+00:00\nbytes_written: 1140\nbypassed_check: False\nentry_sha256: 2b28bd1f77512b1c70484837d0127c9c89008fce1a2fdf953978e5667ccf9672\n",
+  "artifact_path": "reference/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "1b6be8e1-0a3d-4178-9979-be21c0ec7c03",
+    "envelope_id": "07b470595225bea8cfa542a251d23955432926ef28b364c4a9601b15edccc82a"
+  },
+  "next": [
+    "memdate"
+  ]
+}

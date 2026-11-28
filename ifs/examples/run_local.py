@@ -6,6 +6,8 @@ Usage:
 
 Backends (in order of preference):
     --ollama           local Ollama server, fully offline (default model llama3.1)
+    --inhouse          in-house layer-loading backend: local Heretic file,
+                       queued, slow (~10 min), valid JSON or nothing
     (default)          OpenRouter — needs OPENROUTER_API_KEY and OPENROUTER_MODEL set
     --model MODEL      pick the OpenRouter model explicitly
 
@@ -46,6 +48,8 @@ def main() -> int:
     ap.add_argument("--model", default=None, help="OpenRouter model id")
     ap.add_argument("--ollama", action="store_true", help="use local Ollama")
     ap.add_argument("--ollama-model", default="llama3.1")
+    ap.add_argument("--inhouse", action="store_true",
+                    help="use the in-house layer-loading backend (local Heretic)")
     ap.add_argument("--prior", default=None,
                     help="path to a prior state artifact for session 2+")
     args = ap.parse_args()
@@ -55,7 +59,12 @@ def main() -> int:
         print("Field file is empty.", file=sys.stderr)
         return 2
 
-    if args.ollama:
+    if args.inhouse:
+        import sys as _sys
+        _sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
+        from inhouse.layerload import LayerLoadBackend
+        backend = LayerLoadBackend(max_tokens=1024)
+    elif args.ollama:
         backend = OllamaBackend(model=args.ollama_model)
     elif args.model or os.environ.get("OPENROUTER_MODEL"):
         backend = OpenRouterBackend(model=args.model)

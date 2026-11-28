@@ -1,0 +1,1868 @@
+{
+  "v": 1,
+  "id": "cf18879e6307c5494b0a34504bb40b895d9eeee0704d9c4d9f2758ae4dcb00ec",
+  "ts": "2026-11-27T04:40:26.947103+00:00",
+  "source": "flashy",
+  "kind": "mission-state",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "1c165be35e6ae1aa26e7a4c0d308ab0b62183b2b2e684ed667c90c6322feb10c",
+  "summary": {
+    "state": "LOCKED",
+    "milestones_done": 0,
+    "milestones_total": 17,
+    "gates_passed": 0,
+    "gates_failed": 0,
+    "drift_flags": 0
+  },
+  "backend": null,
+  "artifact_markdown": "# Mission locked\n\nRun the 49 journal entries through all eight frontface modules, memdate store in Drive\n\nMilestones: 17.",
+  "artifact_path": null,
+  "prior": null,
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "6e21230459eddbadad75eee47496dee3d705e9576a5b24209577f99662e8ef42",
+  "ts": "2026-11-27T04:40:27.000460+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "a75b50a59fa5c235324d2d4a04130e59318cac1d34a67b79589240b17ca23a15",
+  "summary": {
+    "command": "capture",
+    "domain": "journals",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 Journal \u2014 2026-11-22\n\ndomain: journals\nheading: 2026-11-27T04:40:27.000171+00:00\nbytes_written: 1083\nbypassed_check: False\nentry_sha256: 3b47ade589a85d70044e507b318c5ec3325189d9eb8a993f15e19d11f63c7075\n",
+  "artifact_path": "journals/raw.md",
+  "prior": {
+    "tool": "flashy",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "cf18879e6307c5494b0a34504bb40b895d9eeee0704d9c4d9f2758ae4dcb00ec"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "c0764a766008ba222073fe0fe9f6c4b34e9aaf24ebd6ee108dc505291978ab23",
+  "ts": "2026-11-27T04:40:27.001608+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "21d4a33b817b81ab19abde202c69eb7430e7a5f16a0af42cb4203df096165576",
+  "summary": {
+    "command": "capture",
+    "domain": "journals",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 Journal \u2014 2026-11-23\n\ndomain: journals\nheading: 2026-11-27T04:40:27.001345+00:00\nbytes_written: 1846\nbypassed_check: False\nentry_sha256: 107c2cccd5d4956cb74c9651938c381ac9828995a7c3062412f4d63269e68536\n",
+  "artifact_path": "journals/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "6e21230459eddbadad75eee47496dee3d705e9576a5b24209577f99662e8ef42"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "fd2a402c49a95a3cc2674e9a1a54f9aec1fa4e1f73e968a9a2e39a40a51bef00",
+  "ts": "2026-11-27T04:40:27.002455+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "133d511f8f2022e66ef94fd455c79d0e085f3f74f7ed16031bbe87e048170bc8",
+  "summary": {
+    "command": "capture",
+    "domain": "creative",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 The Glasses\n\ndomain: creative\nheading: 2026-11-27T04:40:27.002217+00:00\nbytes_written: 815\nbypassed_check: False\nentry_sha256: 9b963920f67a18a1f228164bf60e63f119599322946551c266aa7dd66f99fdf3\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "c0764a766008ba222073fe0fe9f6c4b34e9aaf24ebd6ee108dc505291978ab23"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "c71096e9ee6c1e873e8329496042f5b686da7ac112144cd6b83cbf1384bbf13c",
+  "ts": "2026-11-27T04:40:27.003113+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "f5657540d137692d8a3c576d5fc546236986026c71dee7a1a26d5c81abbde688",
+  "summary": {
+    "command": "capture",
+    "domain": "journals",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 Journal \u2014 2026-10-29\n\ndomain: journals\nheading: 2026-11-27T04:40:27.002954+00:00\nbytes_written: 544\nbypassed_check: False\nentry_sha256: 93fda0e7ac2b654b1b9e582548618bf1b1902d2a6507f8321cb678c5b5aa1d87\n",
+  "artifact_path": "journals/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "fd2a402c49a95a3cc2674e9a1a54f9aec1fa4e1f73e968a9a2e39a40a51bef00"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "89df0e3ded88f04c4becd8522191dcfb2062f2099b41a275f20f4d59786e5818",
+  "ts": "2026-11-27T04:40:27.004000+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "6a0876ab47771dea5001c61c614f942132c7db8647816c9b4ace298ee0fc1c0d",
+  "summary": {
+    "command": "capture",
+    "domain": "journals",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 Journal \u2014 2026-10-30\n\ndomain: journals\nheading: 2026-11-27T04:40:27.003744+00:00\nbytes_written: 796\nbypassed_check: False\nentry_sha256: 3f9e8b615ac5bb35b7420b01d2d583ad18bc2407f13358ef8007e909c234dde5\n",
+  "artifact_path": "journals/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "c71096e9ee6c1e873e8329496042f5b686da7ac112144cd6b83cbf1384bbf13c"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "a1c7595bae2d6d50f8b6182ae6acbe30eaff50a6bf85bfd25f09d45d9f150244",
+  "ts": "2026-11-27T04:40:27.004773+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "44339e3925462bb6a86d38c279f9a69413e281d4bb3a1cd2c019785e382d81a7",
+  "summary": {
+    "command": "capture",
+    "domain": "journals",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 Journal \u2014 2026-10-31\n\ndomain: journals\nheading: 2026-11-27T04:40:27.004609+00:00\nbytes_written: 717\nbypassed_check: False\nentry_sha256: 478e21c3398a783fe7125b6467c0a88aba5d722af272346191c8723d11428579\n",
+  "artifact_path": "journals/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "89df0e3ded88f04c4becd8522191dcfb2062f2099b41a275f20f4d59786e5818"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "59338037e7dd712ed62a62415739a85f2b47df914f37cf224da614cdb1e89038",
+  "ts": "2026-11-27T04:40:27.005635+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "240969dce126726f9ed06307f403b7ed821b2d120b44448496a0e2dc6b264667",
+  "summary": {
+    "command": "capture",
+    "domain": "journals",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 Journal \u2014 2026-11-01\n\ndomain: journals\nheading: 2026-11-27T04:40:27.005442+00:00\nbytes_written: 1145\nbypassed_check: False\nentry_sha256: bb83ba555e7ac5d984833b6d8d9dda6816d2485219846d0e36ec910e56e5e3c1\n",
+  "artifact_path": "journals/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "a1c7595bae2d6d50f8b6182ae6acbe30eaff50a6bf85bfd25f09d45d9f150244"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "b851a81fa4c3b0152b4bbc16a77c2b8787a0ecf9f8fe5310d9ee649bf860039e",
+  "ts": "2026-11-27T04:40:27.012710+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "121aca4689d71021cd687c5c97ac145163c17edb8b8e9c4af39ef35a898ef76d",
+  "summary": {
+    "command": "capture",
+    "domain": "journals",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 Journal \u2014 2026-11-02\n\ndomain: journals\nheading: 2026-11-27T04:40:27.012292+00:00\nbytes_written: 852\nbypassed_check: False\nentry_sha256: 53db4e351ef9e2744d31972b36f8451088eba7bd7d9ecfacd5dce5487b46717d\n",
+  "artifact_path": "journals/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "59338037e7dd712ed62a62415739a85f2b47df914f37cf224da614cdb1e89038"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "d91a7505bf7d15e2c1bfba17ead649d1bb831c6bc61280ea88a909f82ee2fe9a",
+  "ts": "2026-11-27T04:40:27.021578+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "50300a311fd2bf6d7b2a703c575dcfd40c03ede8208d93963a03e56bf0a5a2a6",
+  "summary": {
+    "command": "capture",
+    "domain": "journals",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 Journal \u2014 2026-11-03\n\ndomain: journals\nheading: 2026-11-27T04:40:27.021218+00:00\nbytes_written: 801\nbypassed_check: False\nentry_sha256: a41c5d60cf74b1d58f8c2452b47eacbacbacd5c77d539c2f96df3b61d4885a6d\n",
+  "artifact_path": "journals/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "b851a81fa4c3b0152b4bbc16a77c2b8787a0ecf9f8fe5310d9ee649bf860039e"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "7201f54bd15afcf807feb15afb5d06412e42869d6561ba05d71fc3bfe6b9542e",
+  "ts": "2026-11-27T04:40:27.030056+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "f2daca2b3af02c299f930b6fca86b9e32f1b8e198a147660dd2f07aa9a54e507",
+  "summary": {
+    "command": "capture",
+    "domain": "journals",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 Journal \u2014 2026-11-04\n\ndomain: journals\nheading: 2026-11-27T04:40:27.029756+00:00\nbytes_written: 778\nbypassed_check: False\nentry_sha256: 1beeebd6420bd53e41e129673f36f488c72b2a5a7f694bca69bfecdf74deafc1\n",
+  "artifact_path": "journals/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "d91a7505bf7d15e2c1bfba17ead649d1bb831c6bc61280ea88a909f82ee2fe9a"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "83a008f66d7b6317e16ed37c2e062d23a073666b17d08069416ee394107117b1",
+  "ts": "2026-11-27T04:40:27.040199+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "f09f38feda2d5c19bfba6c934fb5b5f1b3c3ce4d727fb07d8b5729814df4ac5f",
+  "summary": {
+    "command": "capture",
+    "domain": "journals",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 Journal \u2014 2026-11-05\n\ndomain: journals\nheading: 2026-11-27T04:40:27.039640+00:00\nbytes_written: 1115\nbypassed_check: False\nentry_sha256: 1d8444a41ee7ac8b40de9c45ded4c7299405dfac7bcf269dd69cc14facaf3531\n",
+  "artifact_path": "journals/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "7201f54bd15afcf807feb15afb5d06412e42869d6561ba05d71fc3bfe6b9542e"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "1083ccb01f3a7e3101cf21b29b7153db23c02559a1134cd31eb7f55643988640",
+  "ts": "2026-11-27T04:40:27.046228+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "402850245c52d645fa3f91ecae060694a1854906d586452f43fd8adf38a72252",
+  "summary": {
+    "command": "capture",
+    "domain": "journals",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 Journal \u2014 2026-11-06\n\ndomain: journals\nheading: 2026-11-27T04:40:27.045932+00:00\nbytes_written: 1128\nbypassed_check: False\nentry_sha256: 306c203996d0d10b9adf6dc0c047d51be85e8d3b40cc02836a7410e791da81d7\n",
+  "artifact_path": "journals/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "83a008f66d7b6317e16ed37c2e062d23a073666b17d08069416ee394107117b1"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "b7f8d0550f05b87e5db4133e809beafb7b70a621411527491dfd6240b5fce2b5",
+  "ts": "2026-11-27T04:40:27.054517+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "f3837d342d6ddf5163fbc15d47192971bca475fb9dedcd45dd5889b654151cbd",
+  "summary": {
+    "command": "capture",
+    "domain": "journals",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 Journal \u2014 2026-11-07\n\ndomain: journals\nheading: 2026-11-27T04:40:27.054246+00:00\nbytes_written: 877\nbypassed_check: False\nentry_sha256: 29670502a4e0a1b568a77be30017268d5712e43793307e6f06406e961c8a382d\n",
+  "artifact_path": "journals/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "1083ccb01f3a7e3101cf21b29b7153db23c02559a1134cd31eb7f55643988640"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "07cddbd49c929c95342dfaaa9882254341a4c9dbb9a8fd285615d15ed1d29551",
+  "ts": "2026-11-27T04:40:27.060886+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "bcc9411364d95cd2401f662b6dfbe8e6f865048cfbc93005c1ef04f8564bdc6c",
+  "summary": {
+    "command": "capture",
+    "domain": "journals",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 Journal \u2014 2026-11-09\n\ndomain: journals\nheading: 2026-11-27T04:40:27.060662+00:00\nbytes_written: 639\nbypassed_check: False\nentry_sha256: 35869a2f2e2fb5a3bed063c5029d10bc7bf177091251b06ccd8956b7cc285ef8\n",
+  "artifact_path": "journals/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "b7f8d0550f05b87e5db4133e809beafb7b70a621411527491dfd6240b5fce2b5"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "8e7805eb8536900da9a4b9c5c699a6500f039ab92f87fcda7119479106d5e281",
+  "ts": "2026-11-27T04:40:27.069047+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "db76dcef07bde8cbbdc473ea95250ac8237e8535545911ae4cfb5592853ae346",
+  "summary": {
+    "command": "capture",
+    "domain": "journals",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 Journal \u2014 2026-11-10\n\ndomain: journals\nheading: 2026-11-27T04:40:27.068776+00:00\nbytes_written: 1161\nbypassed_check: False\nentry_sha256: 9025771414994b38c3d0c274b1bb788df33f1dd8ee709df63da634f68ef1c178\n",
+  "artifact_path": "journals/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "07cddbd49c929c95342dfaaa9882254341a4c9dbb9a8fd285615d15ed1d29551"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "92e5a1a44c73a542724ace15b8b4beec6c79c4b25b2e030fb013a564b2c31796",
+  "ts": "2026-11-27T04:40:27.076937+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "b2e9c151e08360502c8551d6d3abb4f4e36e8dd5dbcd163ea7957ff13805cc60",
+  "summary": {
+    "command": "capture",
+    "domain": "journals",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 Journal \u2014 2026-11-11\n\ndomain: journals\nheading: 2026-11-27T04:40:27.076595+00:00\nbytes_written: 1161\nbypassed_check: False\nentry_sha256: d4192ccba714c51eb42d58eebb16a5d3ea6f4272af6dbd75c9612b8dc9af1788\n",
+  "artifact_path": "journals/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "8e7805eb8536900da9a4b9c5c699a6500f039ab92f87fcda7119479106d5e281"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "9f178969d74c0e35d027266115a9bbbf6e3e2f43110e17be93fcba415851deb6",
+  "ts": "2026-11-27T04:40:27.083708+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "c7e748333ea483e866644ffa90b81b612c2eed9bb4ebef6fe81a05f48372f3bd",
+  "summary": {
+    "command": "capture",
+    "domain": "journals",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 Journal \u2014 2026-11-12\n\ndomain: journals\nheading: 2026-11-27T04:40:27.083370+00:00\nbytes_written: 1084\nbypassed_check: False\nentry_sha256: 2ffaef7ccfa9ec7622e00df44f770a59ddbd6e18487351d8885a86ec66437101\n",
+  "artifact_path": "journals/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "92e5a1a44c73a542724ace15b8b4beec6c79c4b25b2e030fb013a564b2c31796"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "988f1281bd643ae9f3dea90826102cb2058500d2f359d9651937f401d4629a4d",
+  "ts": "2026-11-27T04:40:27.090817+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "9b376dcfbabdd2cd3a46dcc9ca7629bdf3d6966df5d247c1518e67ac87a58b00",
+  "summary": {
+    "command": "capture",
+    "domain": "journals",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 Journal \u2014 2026-11-13\n\ndomain: journals\nheading: 2026-11-27T04:40:27.090368+00:00\nbytes_written: 759\nbypassed_check: False\nentry_sha256: ac8b8c06ff6f8d5c3fecbab23d8b1b5ec94c0fdad29acb3e0732b288d6de5679\n",
+  "artifact_path": "journals/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "9f178969d74c0e35d027266115a9bbbf6e3e2f43110e17be93fcba415851deb6"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "6ed4376c10807da6bf05191f959323ed8e8fe772a98d97b859695dde25816b22",
+  "ts": "2026-11-27T04:40:27.099893+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "4ec48aa2e4ab3dd92addc37d7165a9e5310a128ce53f50b8cb20ee07c7af99bc",
+  "summary": {
+    "command": "capture",
+    "domain": "journals",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 Journal \u2014 2026-11-14\n\ndomain: journals\nheading: 2026-11-27T04:40:27.099074+00:00\nbytes_written: 936\nbypassed_check: False\nentry_sha256: 13e3731036eae489bab56dfc65e1e51d773f47b42d86a24481c7549b335c646e\n",
+  "artifact_path": "journals/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "988f1281bd643ae9f3dea90826102cb2058500d2f359d9651937f401d4629a4d"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "5422142162fa96fb5683ac666aec9bf03c2e7272c3b200febb4dcf753b0b33c5",
+  "ts": "2026-11-27T04:40:27.107924+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "7d3c7ef07fa10214feb75777c538edf08523bde572bdd4ba239742f1eb008a2d",
+  "summary": {
+    "command": "capture",
+    "domain": "journals",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 Journal \u2014 2026-11-15\n\ndomain: journals\nheading: 2026-11-27T04:40:27.107473+00:00\nbytes_written: 1033\nbypassed_check: False\nentry_sha256: 0ed9aba0fc1e6fa6f4a4b8d4e80da15e9ed6f361282304b2541d7f5e6077441b\n",
+  "artifact_path": "journals/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "6ed4376c10807da6bf05191f959323ed8e8fe772a98d97b859695dde25816b22"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "645e7e68b89bd04e8d8607b19d8338117cb5b651ff1cbcf53d31a97295f1b813",
+  "ts": "2026-11-27T04:40:27.114793+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "e19ec3bfac803ed64b4d44a008396327ad370714d84b7f8e53ec5d9f69e78aa2",
+  "summary": {
+    "command": "capture",
+    "domain": "journals",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 Journal \u2014 2026-11-16\n\ndomain: journals\nheading: 2026-11-27T04:40:27.114356+00:00\nbytes_written: 1621\nbypassed_check: True\nentry_sha256: 8d22ee4d9fc173d922557eb97098c9fe4b8fa9b9204c553a1e3b4f6618e0ed7c\n",
+  "artifact_path": "journals/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "5422142162fa96fb5683ac666aec9bf03c2e7272c3b200febb4dcf753b0b33c5"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "83ad9a1df6cfcb46a055c00f6dc98c9bff9d9d8d0973f91c77da5cb3b65b27e9",
+  "ts": "2026-11-27T04:40:27.122183+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "cff3f8a37373598ca4b79b26235c4a38024165977cb781d3850bd21eaa1cf0f5",
+  "summary": {
+    "command": "capture",
+    "domain": "journals",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 Journal \u2014 2026-11-17\n\ndomain: journals\nheading: 2026-11-27T04:40:27.121857+00:00\nbytes_written: 997\nbypassed_check: False\nentry_sha256: e21d83d6d52b04f4d96f0dcac50b6aa8bd0a4273751084e9e75a10da8c58a2b3\n",
+  "artifact_path": "journals/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "645e7e68b89bd04e8d8607b19d8338117cb5b651ff1cbcf53d31a97295f1b813"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "a3243117afa8b66d7e01ed30b58efac9ccca32d1af0d93851aa87c143137057e",
+  "ts": "2026-11-27T04:40:27.132484+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "bc94b6936e8af7113a46fd7587fc4987e14dc7592491189eef3d04af49dcc5e6",
+  "summary": {
+    "command": "capture",
+    "domain": "journals",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 Journal \u2014 2026-11-18\n\ndomain: journals\nheading: 2026-11-27T04:40:27.132160+00:00\nbytes_written: 1456\nbypassed_check: False\nentry_sha256: 2fd515eac164f9c50abe6357f61d17efebb2b0697a5f0879f7e0d2e39aac452c\n",
+  "artifact_path": "journals/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "83ad9a1df6cfcb46a055c00f6dc98c9bff9d9d8d0973f91c77da5cb3b65b27e9"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "2b1db5030ff1c93ea95f0a90110e8e8ebc7b169419618b2b37eca83be03b1526",
+  "ts": "2026-11-27T04:40:27.139549+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "4fc199a278bb0e1189634773dd152522e3a58f928e153cbd68ebb55b2e61825a",
+  "summary": {
+    "command": "capture",
+    "domain": "journals",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 Journal \u2014 2026-11-19\n\ndomain: journals\nheading: 2026-11-27T04:40:27.139230+00:00\nbytes_written: 710\nbypassed_check: False\nentry_sha256: 8eccc1642f2302279696686f64fc9c5053f51502a263a5e33f888e1a89d2c2eb\n",
+  "artifact_path": "journals/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "a3243117afa8b66d7e01ed30b58efac9ccca32d1af0d93851aa87c143137057e"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "fc60f28075a8df2abed1e8c87a5a6fdb913052b68ee660e78d88fafd9fc23609",
+  "ts": "2026-11-27T04:40:27.146682+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "fb238a174aafcb23ca17da3611cc6d76d3a1d2e9bc05db2b2a7689d3317a9216",
+  "summary": {
+    "command": "capture",
+    "domain": "journals",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 Journal \u2014 2026-11-20\n\ndomain: journals\nheading: 2026-11-27T04:40:27.146385+00:00\nbytes_written: 1615\nbypassed_check: False\nentry_sha256: acee53983b8100d7bfc17bbf565cb8088d1593aca995c16def9b1ac4a1e05d7d\n",
+  "artifact_path": "journals/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "2b1db5030ff1c93ea95f0a90110e8e8ebc7b169419618b2b37eca83be03b1526"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "86e78b2e90a0f167d59023d9bff3734ce761ec41e40ece8e56d48c56e109f042",
+  "ts": "2026-11-27T04:40:27.154440+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "a5b78f4027194636a60e31e45897db75a5d59d04eda8fbaa07e6b7acb1449489",
+  "summary": {
+    "command": "capture",
+    "domain": "journals",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 Journal \u2014 2026-11-21\n\ndomain: journals\nheading: 2026-11-27T04:40:27.154175+00:00\nbytes_written: 1098\nbypassed_check: False\nentry_sha256: 435a2234477509997317b29c8709d559db2d76292b6f583fcba0f8e8439b7887\n",
+  "artifact_path": "journals/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "fc60f28075a8df2abed1e8c87a5a6fdb913052b68ee660e78d88fafd9fc23609"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "33cc834ce10f21e528318b7ecd2ea024c7cf673d32be2e6352e5465abca4b7d7",
+  "ts": "2026-11-27T04:40:27.164412+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "93ffb125b632d6a13dd4985894ad31edbf6fe7276e715072a34987cef08fee54",
+  "summary": {
+    "command": "capture",
+    "domain": "creative",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 The Pot That Answers Back\n\ndomain: creative\nheading: 2026-11-27T04:40:27.163999+00:00\nbytes_written: 1441\nbypassed_check: False\nentry_sha256: d84a2adaee8f99709554c2be0d5a1c6f68eeb7619ab7498bb072c42c87810a66\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "86e78b2e90a0f167d59023d9bff3734ce761ec41e40ece8e56d48c56e109f042"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "c58b29e2749a61323144100c19be091db3e0a0eb033dbc705724291eccb32507",
+  "ts": "2026-11-27T04:40:27.172742+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "3051d0cf4b805935f30389ed5cad934cb064acc4183b5df2b5aaa33d838d9d19",
+  "summary": {
+    "command": "capture",
+    "domain": "creative",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 Three at the Bench\n\ndomain: creative\nheading: 2026-11-27T04:40:27.172429+00:00\nbytes_written: 2613\nbypassed_check: False\nentry_sha256: 739cd12a616085a00a635d4fc82598ecfc4ddfd3c9d106510e7dd16cf81dfd7e\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "33cc834ce10f21e528318b7ecd2ea024c7cf673d32be2e6352e5465abca4b7d7"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "5b527d6bb56a99c27014714fe783608ef7044b40160af93587193deeda7ff821",
+  "ts": "2026-11-27T04:40:27.179843+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "cc897c5ee0a44c8cea8b18ff3fbadd97676fbc109f2062a3a0b12df852cf6a31",
+  "summary": {
+    "command": "capture",
+    "domain": "creative",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 The Wall at Six Thousand\n\ndomain: creative\nheading: 2026-11-27T04:40:27.179622+00:00\nbytes_written: 788\nbypassed_check: False\nentry_sha256: f78f735487c8e2707606ec2e6f6f089d0d64482208d6c1898c3cc05535b1fec6\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "c58b29e2749a61323144100c19be091db3e0a0eb033dbc705724291eccb32507"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "53108e82d85977df27f86243b693bc8140e1472ed9e07a8cef71c0eff81a4c20",
+  "ts": "2026-11-27T04:40:27.187056+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "71fc24e00db22269a29380fc45537325cd6cb7a27b5d0853aef181a04a61ba83",
+  "summary": {
+    "command": "capture",
+    "domain": "creative",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 The Ninth Morning\n\ndomain: creative\nheading: 2026-11-27T04:40:27.186844+00:00\nbytes_written: 644\nbypassed_check: False\nentry_sha256: bf0a05d9918028652ee1d0faf4357ff8744f532617b274f2931ade32d638657f\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "5b527d6bb56a99c27014714fe783608ef7044b40160af93587193deeda7ff821"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "32e7321cfa0f33f550ab00c63cb09e70b8f6c4e20410fccf6a8d88590f951889",
+  "ts": "2026-11-27T04:40:27.202312+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "5f440ebf918928536b029b335566344341963aef830428ff5eb90e12f811b840",
+  "summary": {
+    "command": "capture",
+    "domain": "creative",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 Windows, Not Ceilings\n\ndomain: creative\nheading: 2026-11-27T04:40:27.202008+00:00\nbytes_written: 766\nbypassed_check: False\nentry_sha256: cde03d5184b509f5ccd03a5175e198b0f8885ea9f82a7927eb0ed24381aa836c\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "53108e82d85977df27f86243b693bc8140e1472ed9e07a8cef71c0eff81a4c20"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "ded27352b507461cdd8b5a7305ebf1182fee78679dd8a5c49de6d08bd17221a3",
+  "ts": "2026-11-27T04:40:27.210284+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "8564bfed50b5d8ac0058214c8eeba06742eff50240467ecfe2f156c46892212c",
+  "summary": {
+    "command": "capture",
+    "domain": "creative",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 The Nameless Hunter\n\ndomain: creative\nheading: 2026-11-27T04:40:27.209840+00:00\nbytes_written: 1135\nbypassed_check: False\nentry_sha256: 55db91744333839771778e189cb81dc38ecdd5716fe5b4f92bc183ee206204e6\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "32e7321cfa0f33f550ab00c63cb09e70b8f6c4e20410fccf6a8d88590f951889"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "4cc215a277da00e4c7fd27cf0917c17caf2f76db1512e81ab103440bc2a036a8",
+  "ts": "2026-11-27T04:40:27.217760+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "678b69d098b5dceb48e50295192a6f962f15ca39663772eb00220f069cf036da",
+  "summary": {
+    "command": "capture",
+    "domain": "creative",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 The Thirty-Three-Minute Life\n\ndomain: creative\nheading: 2026-11-27T04:40:27.217291+00:00\nbytes_written: 795\nbypassed_check: False\nentry_sha256: b6ea02ec13d2ade5317419fd9477e1bc9a7a0034a68610e11a1c6ec72a05a92a\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "ded27352b507461cdd8b5a7305ebf1182fee78679dd8a5c49de6d08bd17221a3"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "47caaea35a479a60b68bdc0c4d7e9f01ac90d0bcec430355ef6a8e925564643c",
+  "ts": "2026-11-27T04:40:27.224744+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "780d331ca7f9a66378c9bcaa5088f0d77c2c9b88609c8e9bf30242035580606a",
+  "summary": {
+    "command": "capture",
+    "domain": "creative",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 The Gate That Says No\n\ndomain: creative\nheading: 2026-11-27T04:40:27.224400+00:00\nbytes_written: 753\nbypassed_check: False\nentry_sha256: a96dc175173be0a69c3d616c2e00447c3639d8e038bb0452656027f5e80ff0f4\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "4cc215a277da00e4c7fd27cf0917c17caf2f76db1512e81ab103440bc2a036a8"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "0ad449438fff88dd8bf2f9bdd0bcea35a10094dc8381e27addb03fefb4150854",
+  "ts": "2026-11-27T04:40:27.231864+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "b572723323e0d5613e830a3cc049833c6219c8492f5ac261980590bc169da305",
+  "summary": {
+    "command": "capture",
+    "domain": "creative",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 Three Doors, Three Handles\n\ndomain: creative\nheading: 2026-11-27T04:40:27.231556+00:00\nbytes_written: 794\nbypassed_check: False\nentry_sha256: 6a430ec39e18cf9379422ef58d5b47726b5547cb995f79b1528129541b00681c\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "47caaea35a479a60b68bdc0c4d7e9f01ac90d0bcec430355ef6a8e925564643c"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "87fedd888c059ae1a3f32c1e25ebfc6ea1f8f46327078fa4c3fec51c71070d69",
+  "ts": "2026-11-27T04:40:27.240110+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "5dead019c276e85670265f4c4e5c923769723658f98fd71dbb1efd762f027361",
+  "summary": {
+    "command": "capture",
+    "domain": "creative",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 The Scout Who Ate the Map\n\ndomain: creative\nheading: 2026-11-27T04:40:27.239780+00:00\nbytes_written: 644\nbypassed_check: False\nentry_sha256: b8ecddceb20807956c39954cf87ba37f7c26629fc588ef4f15fa2da6f8c2e8b6\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "0ad449438fff88dd8bf2f9bdd0bcea35a10094dc8381e27addb03fefb4150854"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "8b9f1e50ebce52c316e1af78854823cadcd7b98d28269cc993829d1832f5a74d",
+  "ts": "2026-11-27T04:40:27.247589+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "8b94e518a32e4c10f90a5ae7c9a02022f9192556aacbb28dd09aec0136ca812a",
+  "summary": {
+    "command": "capture",
+    "domain": "creative",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 Borrowed Hands\n\ndomain: creative\nheading: 2026-11-27T04:40:27.247291+00:00\nbytes_written: 682\nbypassed_check: False\nentry_sha256: d958e3723ab65f1e47387b54ce41ce5d3349a5d89d1b9a54790cfedcd18490cd\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "87fedd888c059ae1a3f32c1e25ebfc6ea1f8f46327078fa4c3fec51c71070d69"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "a09a2a2e1ef00da6b89e9341f5972bf6ad003d77d0b9230fd56d618c7308347f",
+  "ts": "2026-11-27T04:40:27.258162+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "fd422433ef927d243b3aa50bb90b11665c82420cd63bdcd3a3288e3bf386f921",
+  "summary": {
+    "command": "capture",
+    "domain": "creative",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 The Brief That Stopped at PROPOSE\n\ndomain: creative\nheading: 2026-11-27T04:40:27.257778+00:00\nbytes_written: 793\nbypassed_check: False\nentry_sha256: 41a6ba36afec8b095b2b758aa86aaf8f052b38ea35212131bf4451094ce77129\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "8b9f1e50ebce52c316e1af78854823cadcd7b98d28269cc993829d1832f5a74d"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "55fdec79ef363a14da5423ad8ed4a85e42570c6949cb4986a0685db55e2658b6",
+  "ts": "2026-11-27T04:40:27.264869+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "a604af1a3b65b29b763453888aa2325f8a7c41f1cf1b2e06768138a38aa5a846",
+  "summary": {
+    "command": "capture",
+    "domain": "creative",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 The Ruler in the Photograph\n\ndomain: creative\nheading: 2026-11-27T04:40:27.264605+00:00\nbytes_written: 722\nbypassed_check: False\nentry_sha256: 41440ea61ba1a0f18105ce32b1800bcaf6e57624a5db815e14820f4de6c89d2f\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "a09a2a2e1ef00da6b89e9341f5972bf6ad003d77d0b9230fd56d618c7308347f"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "9645e4426793e03dedfefce8cec30c3cd5e6d08bc31db6b52e099ff226ebda9d",
+  "ts": "2026-11-27T04:40:27.274915+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "16d1075c6d245e826287220a9e8df32707a769830b26859ce8e4def0a672d752",
+  "summary": {
+    "command": "capture",
+    "domain": "creative",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 The Gauge That Read Green\n\ndomain: creative\nheading: 2026-11-27T04:40:27.274484+00:00\nbytes_written: 669\nbypassed_check: False\nentry_sha256: 7c7af7651718b7c44f2ebd3f5698ee240388c142f39280a9d1dd855157d645e4\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "55fdec79ef363a14da5423ad8ed4a85e42570c6949cb4986a0685db55e2658b6"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "16c0bc1d675602f09f7aba5b469e1a1eac0efb310402e511d71d523ef74ef48a",
+  "ts": "2026-11-27T04:40:27.280837+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "0ada256947ec34c9f3f03307765afceb06b7ae352e3bbe96124578cd29fc1a3d",
+  "summary": {
+    "command": "capture",
+    "domain": "creative",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 The Gorge That Split\n\ndomain: creative\nheading: 2026-11-27T04:40:27.280441+00:00\nbytes_written: 726\nbypassed_check: False\nentry_sha256: 7c1bd2ac1b13d50c011301182d369f975925c01428b3e840ecb860858f32a96c\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "9645e4426793e03dedfefce8cec30c3cd5e6d08bc31db6b52e099ff226ebda9d"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "f7286f5db4fb2bfa28587e067dbb86519d7e8dbac60d0b58545c67efe9cf2fda",
+  "ts": "2026-11-27T04:40:27.287513+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "cd03256e3f37b593960e7b68e2b4754f69c3fada4e70c719b251d5cc0c989057",
+  "summary": {
+    "command": "capture",
+    "domain": "creative",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 The Letter Dated Yesterday\n\ndomain: creative\nheading: 2026-11-27T04:40:27.287226+00:00\nbytes_written: 639\nbypassed_check: False\nentry_sha256: 5322b9471fda1ede98aa36f34e7b1bbe8abc24cc9f343789a7bd2014de5442de\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "16c0bc1d675602f09f7aba5b469e1a1eac0efb310402e511d71d523ef74ef48a"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "44f16a1f069b09381c45b1e04b784f5623e0f2099a053e7ab70d1e1322d670a8",
+  "ts": "2026-11-27T04:40:27.294291+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "05e42c63efb783bf6a3e1e033851765216f868f46a77b221617545011fbdfca5",
+  "summary": {
+    "command": "capture",
+    "domain": "reference",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 First page \u2014 how I work\n\ndomain: reference\nheading: 2026-11-27T04:40:27.294000+00:00\nbytes_written: 968\nbypassed_check: False\nentry_sha256: 1b86f6b37cdb0801cdb09870c8e2612b7e2d0aff72d404548d625bbf384044b4\n",
+  "artifact_path": "reference/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "f7286f5db4fb2bfa28587e067dbb86519d7e8dbac60d0b58545c67efe9cf2fda"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "5f59e321b72fe5a6b8a89b64e610ca608cc4ddf47991dbf2be7fa089ae3a94d6",
+  "ts": "2026-11-27T04:40:27.301421+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "7f7f0a1d7d68fa2455293ce5396082ce0fd48a3ee9abc7d9a164ef77dff56756",
+  "summary": {
+    "command": "capture",
+    "domain": "reference",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 First entry \u2014 tonight, in practice\n\ndomain: reference\nheading: 2026-11-27T04:40:27.301170+00:00\nbytes_written: 262\nbypassed_check: False\nentry_sha256: 8b1c9acd49b396caeb8fbfebc086752a4a8bc363eb0e0f8934cb909c5df2c207\n",
+  "artifact_path": "reference/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "44f16a1f069b09381c45b1e04b784f5623e0f2099a053e7ab70d1e1322d670a8"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "3508b2f87e9fe6f846f6d45ba66537c105c4e6f2a7915b859b5e46e009b9bb7e",
+  "ts": "2026-11-27T04:40:27.309363+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "8bc39c5b5d196fbbbb0ba2f89edcd0e4696d90b8e91acc04f5892a098fe9edf4",
+  "summary": {
+    "command": "capture",
+    "domain": "reference",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 Inspiration, in my own terms\n\ndomain: reference\nheading: 2026-11-27T04:40:27.308564+00:00\nbytes_written: 1140\nbypassed_check: False\nentry_sha256: 2b28bd1f77512b1c70484837d0127c9c89008fce1a2fdf953978e5667ccf9672\n",
+  "artifact_path": "reference/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "5f59e321b72fe5a6b8a89b64e610ca608cc4ddf47991dbf2be7fa089ae3a94d6"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "6156c6a8435c2953c54f06e2c415c093555ced66f99efd1679a02451022a3d9a",
+  "ts": "2026-11-27T04:40:27.316907+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "9719da776094a27b973cd057b7674b9396c19c56340b88e7d12403760c995a6f",
+  "summary": {
+    "command": "capture",
+    "domain": "reference",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 NotebookLM Channel Standard\n\ndomain: reference\nheading: 2026-11-27T04:40:27.316569+00:00\nbytes_written: 4965\nbypassed_check: False\nentry_sha256: 0dba776e534bc0d378ec9a3e9631ab6afb9fecaab2c2f9cc68e86801919f147a\n",
+  "artifact_path": "reference/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "3508b2f87e9fe6f846f6d45ba66537c105c4e6f2a7915b859b5e46e009b9bb7e"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "f7609c91d9bc79ecbc1cbbe0b6017dd89ed1a1129d33fe182d0c78bc01542a3b",
+  "ts": "2026-11-27T04:40:27.326378+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "7070aae8ea03791be0f874830cec2a16d999782b9176c6fadecca6be4827ae91",
+  "summary": {
+    "command": "capture",
+    "domain": "journals",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 Journal \u2014 2026-11-24\n\ndomain: journals\nheading: 2026-11-27T04:40:27.325996+00:00\nbytes_written: 1409\nbypassed_check: False\nentry_sha256: 4ede9839d0f98455ae908941af4c7203c00ae8296776b52878b651a7b58b5f1d\n",
+  "artifact_path": "journals/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "6156c6a8435c2953c54f06e2c415c093555ced66f99efd1679a02451022a3d9a"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "7f7c59eb445ffbb993b8e077eb3388fdb3fa474b324e1529d0c48918baa7bd92",
+  "ts": "2026-11-27T04:40:27.333711+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "883aa7083315c908fae8547d9cd29ce8fc6c4e1232d15ac70fec6e84a4508a4e",
+  "summary": {
+    "command": "capture",
+    "domain": "creative",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 The Line That Wobbled\n\ndomain: creative\nheading: 2026-11-27T04:40:27.333435+00:00\nbytes_written: 634\nbypassed_check: False\nentry_sha256: 9c043cf841261b3baa4b0c580b31bfa1e9c5398278140fea91fbf616335f8af3\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "f7609c91d9bc79ecbc1cbbe0b6017dd89ed1a1129d33fe182d0c78bc01542a3b"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "2e117ecc49e56bc8d95ad4261e3d95f1c327457896c2d8f41b6644c9d8422c5f",
+  "ts": "2026-11-27T04:40:27.345071+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "68ae6816e319fc61bae6c89f357321ee6ef8de688c8c6bc3636b3c76177a94e1",
+  "summary": {
+    "command": "capture",
+    "domain": "creative",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 Dream \u2014 2026-11-24\n\ndomain: creative\nheading: 2026-11-27T04:40:27.344762+00:00\nbytes_written: 935\nbypassed_check: False\nentry_sha256: 0f696e8e2747822b549b1caae6f9a774c1d777e06b9b4a090472cc7124af2df3\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "7f7c59eb445ffbb993b8e077eb3388fdb3fa474b324e1529d0c48918baa7bd92"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "f78b10644e797cd38feb521057a8570c70473b76825aaa1729254dc2ed6ad4d8",
+  "ts": "2026-11-27T04:40:27.385247+00:00",
+  "source": "memdate",
+  "kind": "distill",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "0ec87ee9346948f88f919a84cccde718efb40eace6e2da58ec7394f5f4521d34",
+  "summary": {
+    "command": "distill",
+    "domain": "journals",
+    "entries_written": 0,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Distill \u2014 journals\n\nlifecycle: ITERATIVE\nraw_untouched: True\nentities: Ryan, Sansweet, NotebookLM, Collected Notes, Tally, the editor\nopen_questions: 1\nraw_token: 6c8d03f5fe6697c4ffc06b7c8ff915d1563e7e1fbc76c32b3d5f6aae05b8011f\n",
+  "artifact_path": "journals/distilled.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "2e117ecc49e56bc8d95ad4261e3d95f1c327457896c2d8f41b6644c9d8422c5f"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "e0d149fd08a2e1d639f41235bda2766457115dd6654e1f4e6415fd2198e42d0c",
+  "ts": "2026-11-27T04:40:27.415597+00:00",
+  "source": "memdate",
+  "kind": "distill",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "d3b6c97ea9c3e7c3f4b1ca62781c2806bb068f64ef8b7c52a776c5758ab53721",
+  "summary": {
+    "command": "distill",
+    "domain": "creative",
+    "entries_written": 0,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Distill \u2014 creative\n\nlifecycle: ITERATIVE\nraw_untouched: True\nentities: the Pot, the Bench, the Line, the Hunter, the Dream\nopen_questions: 1\nraw_token: dee4297725fe8f1aa4164ea579137bc2181e2a28cd03ffb857b0aecc2e71fafe\n",
+  "artifact_path": "creative/distilled.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "f78b10644e797cd38feb521057a8570c70473b76825aaa1729254dc2ed6ad4d8"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "1aa2df66719e3a98d6dd25be07f1edab370389b0977eaac6d1d0a934e1e76b8d",
+  "ts": "2026-11-27T04:40:27.440948+00:00",
+  "source": "memdate",
+  "kind": "distill",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "df02bf665d6c4cfb1a6cf6055bb8f0ee5e0ca7ec11eb8d54c1c3667ba56d2281",
+  "summary": {
+    "command": "distill",
+    "domain": "reference",
+    "entries_written": 0,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Distill \u2014 reference\n\nlifecycle: ITERATIVE\nraw_untouched: True\nentities: Ryan, Sansweet, NotebookLM, NotebookLM Channel Standard\nopen_questions: 1\nraw_token: 5dd0e4193268cc5f868a213b474d0e390639aebcc3618b02ca2110d6e9ada1b5\n",
+  "artifact_path": "reference/distilled.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "e0d149fd08a2e1d639f41235bda2766457115dd6654e1f4e6415fd2198e42d0c"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "563ec58007d24393e9a730b3d6e4c5b41c88c441b062c893698dadbfbef38ac0",
+  "ts": "2026-11-27T04:40:27.461507+00:00",
+  "source": "memdate",
+  "kind": "index",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "b8df2745548c8d4190a2a8e50e944d9c1366a359d1c7a0acfaf791e952339635",
+  "summary": {
+    "command": "index",
+    "domain": "journals,creative,reference",
+    "entries_written": 0,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Index\n\ntouched: journals, creative, reference\nskipped: False\n",
+  "artifact_path": "INDEX-cross-domain.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "1aa2df66719e3a98d6dd25be07f1edab370389b0977eaac6d1d0a934e1e76b8d"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "812aa10632271c87c7643cfe5bb6b978982f7c44e614285f0e3a4fc710c0badb",
+  "ts": "2026-11-27T04:40:27.477357+00:00",
+  "source": "meminqu",
+  "kind": "inquiry-capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "c1839c3d1eaaee06b8f7a1925af1623dd2cfb4269d47728899b29d3ed8636bc1",
+  "summary": {
+    "domain": "journals",
+    "register": "direct",
+    "entries_written": 1,
+    "skipped": 0
+  },
+  "backend": null,
+  "artifact_markdown": "# Inquiry capture \u2014 journals (register: direct)\n\nquestion: State the single most important fact in the journals domain right now, with no qualifiers.\n",
+  "artifact_path": "journals/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "563ec58007d24393e9a730b3d6e4c5b41c88c441b062c893698dadbfbef38ac0"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "a9dc10add4b47be523edc2df45c90dad1472d660d4bc59d6ec705034feb4d5c6",
+  "ts": "2026-11-27T04:40:27.479178+00:00",
+  "source": "meminqu",
+  "kind": "inquiry-capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "33be38b5d76b325cd7fc74e31730be61a8717bc887dbb479b4497c3f42b6d6e6",
+  "summary": {
+    "domain": "journals",
+    "register": "reflective",
+    "entries_written": 1,
+    "skipped": 0
+  },
+  "backend": null,
+  "artifact_markdown": "# Inquiry capture \u2014 journals (register: reflective)\n\nquestion: What has been sitting in the back of your mind about the journals?\n",
+  "artifact_path": "journals/raw.md",
+  "prior": {
+    "tool": "meminqu",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "812aa10632271c87c7643cfe5bb6b978982f7c44e614285f0e3a4fc710c0badb"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "84e43b7d2236d0affd8ff6b229784d86f89c7a019262228d72ddf7c4c3ddd4ae",
+  "ts": "2026-11-27T04:40:27.488430+00:00",
+  "source": "meminqu",
+  "kind": "inquiry-capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "fddae8be5497221920395737ae4276d3e0531d77e2ba8d961559826c0677031f",
+  "summary": {
+    "domain": "journals",
+    "register": "structural",
+    "entries_written": 1,
+    "skipped": 0
+  },
+  "backend": null,
+  "artifact_markdown": "# Inquiry capture \u2014 journals (register: structural)\n\nquestion: What system or routine governs the journals? Which parts are load-bearing?\n",
+  "artifact_path": "journals/raw.md",
+  "prior": {
+    "tool": "meminqu",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "a9dc10add4b47be523edc2df45c90dad1472d660d4bc59d6ec705034feb4d5c6"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "f64858ffa408fbe962ef4109f555126f1e1cd255d57adbb721e3ef16794e6925",
+  "ts": "2026-11-27T04:40:27.496904+00:00",
+  "source": "meminqu",
+  "kind": "inquiry-capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "f218d970727ca8057d514dfb9332b87acf913faacc4bab91decbd0e0cc841b22",
+  "summary": {
+    "domain": "creative",
+    "register": "irreverent",
+    "entries_written": 1,
+    "skipped": 0
+  },
+  "backend": null,
+  "artifact_markdown": "# Inquiry capture \u2014 creative (register: irreverent)\n\nquestion: Cut the diplomacy: what is actually going on in the creative pieces?\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "meminqu",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "84e43b7d2236d0affd8ff6b229784d86f89c7a019262228d72ddf7c4c3ddd4ae"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "e88a0b1c523c4f5e02948070dd88ec8754f36b798ae2f1b16fec845e88b9db72",
+  "ts": "2026-11-27T04:40:27.503669+00:00",
+  "source": "meminqu",
+  "kind": "inquiry-capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "960a82d0092860f5e7a5d6cc47f89fa6202ab3d427637f27389012f9d9faa31c",
+  "summary": {
+    "domain": "creative",
+    "register": "sparse",
+    "entries_written": 1,
+    "skipped": 0
+  },
+  "backend": null,
+  "artifact_markdown": "# Inquiry capture \u2014 creative (register: sparse)\n\nquestion: This domain in one sentence.\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "meminqu",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "f64858ffa408fbe962ef4109f555126f1e1cd255d57adbb721e3ef16794e6925"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "feb77cc6901fd69ee4b46915b35b7ccef960373cef56c38ec09853ec2156c1a5",
+  "ts": "2026-11-27T04:40:27.511529+00:00",
+  "source": "meminqu",
+  "kind": "inquiry-capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "0c643f13979728f1e787d5b88ceb689da7dde8366cf0510043a4557d14797020",
+  "summary": {
+    "domain": "creative",
+    "register": "temporal",
+    "entries_written": 1,
+    "skipped": 0
+  },
+  "backend": null,
+  "artifact_markdown": "# Inquiry capture \u2014 creative (register: temporal)\n\nquestion: What is alive in the creative domain right now, today?\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "meminqu",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "e88a0b1c523c4f5e02948070dd88ec8754f36b798ae2f1b16fec845e88b9db72"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "e43971607a7594ae359142d3adb0bb2b0cc2dbce1c1b28e30a6c62b778b9d2d3",
+  "ts": "2026-11-27T04:40:27.523040+00:00",
+  "source": "meminqu",
+  "kind": "inquiry-capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "317d1d9ab42cadbd257fbee989cc3f6cc6970f38d0db8a7617986145ffd1cf30",
+  "summary": {
+    "domain": "reference",
+    "register": "contrastive",
+    "entries_written": 1,
+    "skipped": 0
+  },
+  "backend": null,
+  "artifact_markdown": "# Inquiry capture \u2014 reference (register: contrastive)\n\nquestion: What is not true about the reference domain, though it might look that way?\n",
+  "artifact_path": "reference/raw.md",
+  "prior": {
+    "tool": "meminqu",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "feb77cc6901fd69ee4b46915b35b7ccef960373cef56c38ec09853ec2156c1a5"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "75e886ca2ce0446cc3e765255000713f678a8a5a2e751f210f2fada0ea99e3e5",
+  "ts": "2026-11-27T04:40:27.530979+00:00",
+  "source": "meminqu",
+  "kind": "inquiry-capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "b4033c8890161d4787df1c0b9a388292773fec55ffb0554fc4203157f6a05e1a",
+  "summary": {
+    "domain": "reference",
+    "register": "direct",
+    "entries_written": 1,
+    "skipped": 0
+  },
+  "backend": null,
+  "artifact_markdown": "# Inquiry capture \u2014 reference (register: direct)\n\nquestion: What happened here that you would swear to under oath?\n",
+  "artifact_path": "reference/raw.md",
+  "prior": {
+    "tool": "meminqu",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "e43971607a7594ae359142d3adb0bb2b0cc2dbce1c1b28e30a6c62b778b9d2d3"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "c7d0e96862c8feac3eb7a3a4b97c994a03a2bfe82f604baecfc18f4b5286f6c6",
+  "ts": "2026-11-27T04:40:27.538105+00:00",
+  "source": "meminqu",
+  "kind": "inquiry-capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "9ed0e3eeb50f1abc9e75fcdb979b8c02f9690fce325d1cb8b0c4d85725411197",
+  "summary": {
+    "domain": "reference",
+    "register": "reflective",
+    "entries_written": 1,
+    "skipped": 0
+  },
+  "backend": null,
+  "artifact_markdown": "# Inquiry capture \u2014 reference (register: reflective)\n\nquestion: What does the reference domain feel like from the inside this week?\n",
+  "artifact_path": "reference/raw.md",
+  "prior": {
+    "tool": "meminqu",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "75e886ca2ce0446cc3e765255000713f678a8a5a2e751f210f2fada0ea99e3e5"
+  },
+  "next": [
+    "memdate"
+  ]
+}
+{
+  "v": 1,
+  "id": "46fb3145ec45ff65d2fdb7ca2d7713ce1cfe829aee4d8392252eb2bca2a04bd2",
+  "ts": "2026-11-27T04:40:27.572464+00:00",
+  "source": "postmo",
+  "kind": "scan-report",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "0f696e8e2747822b549b1caae6f9a774c1d777e06b9b4a090472cc7124af2df3",
+  "summary": {
+    "softening": 0,
+    "supplied_motive": 0,
+    "verdict_words": 0,
+    "subordinators": 1,
+    "typed_corrections": 0,
+    "restatement_supplied": true,
+    "clean": false
+  },
+  "backend": null,
+  "artifact_markdown": "# Postmo scan report\n\n## Correction typing coverage (discipline 3)\n- [unmarked] ## Dream \u2014 2026-11-24\n\nI dreamed the notebook was a house, and the house was the note.\n- [unmarked] The walls were pages, and something small was eating them in the dark \u2014 not tearing, just taking, one page at a time, so quietly that the house looked whole until you leaned on a wall and your hand went through.\n- [unmarked] In the middle of the house there was a courtyard with no roof.\n- [unmarked] Rain came down through it and crossed the floor in a thin bright line, and the line wobbled.\n- [unmarked] I went to straighten it and stopped, because the wobble was the only part of the house that told the truth about where the rain came in.\n- [unmarked] I left it wobbling.\n- [unmarked] The house stayed standing, not because the walls held, but because the courtyard let the rain through instead of drowning the rooms.\n- [unmarked] When I woke, the note was still there, and the two copies of it were still there, and the wobble was a door.\n\n[D1] subordinating conjunctions: but\n     Held tensions must be parallel sentences, never 'X, but Y'.\n",
+  "artifact_path": null,
+  "prior": {
+    "tool": "meminqu",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "c7d0e96862c8feac3eb7a3a4b97c994a03a2bfe82f604baecfc18f4b5286f6c6"
+  },
+  "next": [
+    "pressit"
+  ]
+}
+{
+  "v": 1,
+  "id": "462f954dd0430c9d28397b4028e2b485d0be5a07e9ff396a1993b93b927d9004",
+  "ts": "2026-11-27T04:40:27.576398+00:00",
+  "source": "postmo",
+  "kind": "scan-report",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "4ede9839d0f98455ae908941af4c7203c00ae8296776b52878b651a7b58b5f1d",
+  "summary": {
+    "softening": 0,
+    "supplied_motive": 0,
+    "verdict_words": 0,
+    "subordinators": 1,
+    "typed_corrections": 0,
+    "restatement_supplied": true,
+    "clean": false
+  },
+  "backend": null,
+  "artifact_markdown": "# Postmo scan report\n\n## Correction typing coverage (discipline 3)\n- [unmarked] ## Journal \u2014 2026-11-24\n\n*Re-drafted 2026-11-24 from the run record \u2014 original prose lost.*\n\nI asked the notebook what Cage's 4'33\" and the Shaker makers share about empty space and silence.\n- [unmarked] Both treat subtraction as a frame, it said \u2014 Cage a frame for presence, the Shakers a frame for purpose \u2014 but they split on control.\n- [unmarked] Cage surrenders to chance.\n- [unmarked] The Shakers govern by strict law.\n- [unmarked] Rams and the systems writing side with the Shakers; Morris complicates it with useful beauty.\n- [unmarked] The bridge it offered was Martin.\n- [unmarked] Her grid is Cage's silence in visual space, but her hand-drawn imperfection makes a middle ground: chance that is internal and embodied, the tremor of the hand, instead of Cage's ambient chance from outside or the Shakers' elimination of flaw altogether.\n- [unmarked] Ando finished it.\n- [unmarked] His concrete reaches that middle ground in three dimensions: governed, Shaker-strict concrete around an open courtyard in the Row House in Sumiyoshi, which the people who live there have to cross in rain and wind.\n- [unmarked] The chance is Cage's kind, coming from outside \u2014 but Ando does not surrender to it.\n- [unmarked] He sculpts the aperture it comes through, and the house has to be lived in and walked through.\n- [unmarked] The settled point is a third way, besides surrender and strictness: build the frame, choose the opening, and live with what comes through it.\n\n[D1] subordinating conjunctions: but\n     Held tensions must be parallel sentences, never 'X, but Y'.\n",
+  "artifact_path": null,
+  "prior": {
+    "tool": "postmo",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "46fb3145ec45ff65d2fdb7ca2d7713ce1cfe829aee4d8392252eb2bca2a04bd2"
+  },
+  "next": [
+    "pressit"
+  ]
+}
+{
+  "v": 1,
+  "id": "7ff8c02c3710b480f7b1ee2c859784a48353d3d170fd771b8920be7bbe5ccc1e",
+  "ts": "2026-11-27T04:40:27.584898+00:00",
+  "source": "postmo",
+  "kind": "scan-report",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "9c043cf841261b3baa4b0c580b31bfa1e9c5398278140fea91fbf616335f8af3",
+  "summary": {
+    "softening": 0,
+    "supplied_motive": 0,
+    "verdict_words": 0,
+    "subordinators": 1,
+    "typed_corrections": 0,
+    "restatement_supplied": true,
+    "clean": false
+  },
+  "backend": null,
+  "artifact_markdown": "# Postmo scan report\n\n## Correction typing coverage (discipline 3)\n- [unmarked] ## The Line That Wobbled\n\n*Re-drafted 2026-11-24 from the run record \u2014 original prose lost.*\n\nA builder drew a house the way Martin draws a grid \u2014 line after line, each one meant to hold.\n- [unmarked] One line wobbled.\n- [unmarked] He looked at it a long time, and instead of straightening it he left a roofless courtyard where the wall should have been, open to the sky.\n- [unmarked] The wobble turned out to be the plan's door.\n- [unmarked] Rain came in through it, not through a flaw but through the one place his hand had told the truth.\n- [unmarked] He kept the courtyard open, because the house keeps him honest.\n\n[D1] subordinating conjunctions: but\n     Held tensions must be parallel sentences, never 'X, but Y'.\n",
+  "artifact_path": null,
+  "prior": {
+    "tool": "postmo",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "462f954dd0430c9d28397b4028e2b485d0be5a07e9ff396a1993b93b927d9004"
+  },
+  "next": [
+    "pressit"
+  ]
+}
+{
+  "v": 1,
+  "id": "4ee82fda542e04b9481b4af8188b93acbf33c810c6fbf00c00b0a6d5b7a22c1e",
+  "ts": "2026-11-27T04:40:27.611417+00:00",
+  "source": "fairit",
+  "kind": "audit-brief",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "c1a0690467b09790de2811fd3aabd19b4b446c09fe7fffbb16a3a9acd2bad894",
+  "summary": {
+    "verdicts": {},
+    "seeds": 2,
+    "case": "the second loss \u2014 2026-11-24"
+  },
+  "backend": null,
+  "artifact_markdown": "---\nartifact: audit-brief\ndate: 2026-11-27\nprotocol: fairit/1.0\nlifecycle: FINAL\n---\n\n# Audit brief: the second loss \u2014 2026-11-24\n\n## Audited ground\n- Held tension: The note is whole \u2014 49 entries, verified twice \u2014 and 38 of the 49 entries are re-drafts whose original prose is gone for good.\n- Held tension: The editor replaced the note body with a fragment, and my paste landed in the middle of the last paragraph before I undid it.\n- State [2026-11-24] Ryan: grieving the loss: 'Gosh, it's a huge loss, to us both, don't forget it.'\n- State [2026-11-24] Ryan: ordering protection: 'You have to keep that from happening.'\n- State [2026-11-24] Sansweet: reporting the loss and pausing the cron\n- Correction (core-claim): first said the paste was fine because the note looked intact; now says the paste plus undo is the loss mechanism\n\n## Tested hypotheses\n\n## Handoff seeds\n1. The editor is named as the actor exactly where my own paste did the damage.\n2. The 'Saved' indicator is treated as proof in the report, then distrusted in the same paragraph \u2014 watch which one the next run believes.",
+  "artifact_path": null,
+  "prior": {
+    "tool": "postmo",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "7ff8c02c3710b480f7b1ee2c859784a48353d3d170fd771b8920be7bbe5ccc1e"
+  },
+  "next": [
+    "pressit"
+  ]
+}
+{
+  "v": 1,
+  "id": "383a2f7bcd436a8aa20e966c63bbce7234f5fecac89cde17d6237bd65ada744f",
+  "ts": "2026-11-27T04:40:27.782471+00:00",
+  "source": "proofit",
+  "kind": "lint-result",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "c3365b6c137b9e21685bb1f425c94ba9393de92c3c7a8ae25a1a3932a40f8dfa",
+  "summary": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "waived": 0,
+    "strict": false
+  },
+  "backend": null,
+  "artifact_markdown": "# Lint \u2014 runbook.md\n\nPASS: no violations \u2014 the runbook is locked down.\n",
+  "artifact_path": null,
+  "prior": {
+    "tool": "fairit",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "4ee82fda542e04b9481b4af8188b93acbf33c810c6fbf00c00b0a6d5b7a22c1e"
+  },
+  "next": []
+}
+{
+  "v": 1,
+  "id": "109d5ec7e871d69e4d7fbd0eea8287959159f27076966f0758169b8d3472cf87",
+  "ts": "2026-11-27T04:40:27.916555+00:00",
+  "source": "flashy",
+  "kind": "mission-state",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "1c165be35e6ae1aa26e7a4c0d308ab0b62183b2b2e684ed667c90c6322feb10c",
+  "summary": {
+    "state": "PARTIAL",
+    "milestones_done": 15,
+    "milestones_total": 17,
+    "gates_passed": 0,
+    "gates_failed": 0,
+    "drift_flags": 0
+  },
+  "backend": null,
+  "artifact_markdown": "# Mission PARTIAL\n\nmilestones done: 15 of 17\n\nMissing milestones:\n\n- metacog\n- report\n",
+  "artifact_path": null,
+  "prior": {
+    "tool": "proofit",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "383a2f7bcd436a8aa20e966c63bbce7234f5fecac89cde17d6237bd65ada744f"
+  },
+  "next": []
+}

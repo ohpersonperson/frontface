@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "7dfd190211abdfb6d9aea8fa5c8f00cb84f02a6050c496bdad16e40589e8ac52",
+  "ts": "2026-11-28T06:51:45.171444+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "5ea0d3c2-c78b-4916-be5d-3122ea07eb7d",
+  "input_digest": "133d511f8f2022e66ef94fd455c79d0e085f3f74f7ed16031bbe87e048170bc8",
+  "summary": {
+    "command": "capture",
+    "domain": "creative",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 The Glasses\n\ndomain: creative\nheading: 2026-11-28T06:51:45.171268+00:00\nbytes_written: 815\nbypassed_check: False\nentry_sha256: 9b963920f67a18a1f228164bf60e63f119599322946551c266aa7dd66f99fdf3\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "5ea0d3c2-c78b-4916-be5d-3122ea07eb7d",
+    "envelope_id": "de5148061af7f8eb1bae9720d5d626bf6f3277fb31767cdf91ddde8933c76f4c"
+  },
+  "next": [
+    "memdate"
+  ]
+}

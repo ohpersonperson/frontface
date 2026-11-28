@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from datetime import datetime
 
 from .adapters import StorageAdapter, default_adapter
-from .capture import CaptureError, InterpretationError, capture, scan_interpretation
+from .capture import CaptureError, InterpretationError, Provenance, capture, scan_interpretation
 from .config import ConfigError, MemoryConfig
 
 
@@ -44,9 +44,17 @@ def sweep_new(
     config: MemoryConfig,
     *,
     now: datetime | None = None,
+    provenance: Provenance | str = Provenance.PASTED,
     adapter: StorageAdapter | None = None,
 ) -> list[SweepItem]:
-    """Route every file in DROP/NEW/. Returns one item per file."""
+    """Route every file in DROP/NEW/. Returns one item per file.
+
+    ``provenance`` is explicit and defaults to PASTED: drop files arrive
+    from anywhere — a phone note, an export, a paste — and the sweep
+    receives no origin from the filesystem, so it must not claim SAID
+    by default. Pass SAID only when the operator knows the files are
+    Ryan's own words.
+    """
     store = adapter or default_adapter(config.root)
     ensure_layout(config, adapter=store)
     ts = (now or datetime.now().astimezone()).strftime("%Y%m%d-%H%M%S")
@@ -87,7 +95,7 @@ def sweep_new(
         try:
             result = capture(config, name, body,
                              source=f"DROP/NEW/{filename}",
-                             now=now, adapter=store)
+                             now=now, provenance=provenance, adapter=store)
         except (CaptureError, InterpretationError) as exc:
             _quarantine(store, src, filename, ts, str(exc))
             results.append(SweepItem(filename, "quarantined",

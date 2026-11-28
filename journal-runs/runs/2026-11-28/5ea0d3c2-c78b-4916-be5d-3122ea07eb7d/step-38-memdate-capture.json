@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "207d3abe60e16a7de8703b97d37e516076c3ca80d7dc31a952d6bf9f668d4a3f",
+  "ts": "2026-11-28T06:51:45.493311+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "5ea0d3c2-c78b-4916-be5d-3122ea07eb7d",
+  "input_digest": "8b94e518a32e4c10f90a5ae7c9a02022f9192556aacbb28dd09aec0136ca812a",
+  "summary": {
+    "command": "capture",
+    "domain": "creative",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 Borrowed Hands\n\ndomain: creative\nheading: 2026-11-28T06:51:45.492988+00:00\nbytes_written: 682\nbypassed_check: False\nentry_sha256: d958e3723ab65f1e47387b54ce41ce5d3349a5d89d1b9a54790cfedcd18490cd\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "5ea0d3c2-c78b-4916-be5d-3122ea07eb7d",
+    "envelope_id": "91b32ac180d8c6b0b5aa05e8d5135d66ae4364db58501f6861a8c87ec7c38137"
+  },
+  "next": [
+    "memdate"
+  ]
+}

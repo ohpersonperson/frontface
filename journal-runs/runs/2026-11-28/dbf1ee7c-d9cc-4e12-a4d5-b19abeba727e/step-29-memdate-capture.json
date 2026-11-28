@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "981ddbea58c966dec58593b6d5cd853162772909ec7c073a7951333be942ed4c",
+  "ts": "2026-11-28T06:53:37.578846+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "dbf1ee7c-d9cc-4e12-a4d5-b19abeba727e",
+  "input_digest": "3051d0cf4b805935f30389ed5cad934cb064acc4183b5df2b5aaa33d838d9d19",
+  "summary": {
+    "command": "capture",
+    "domain": "creative",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 Three at the Bench\n\ndomain: creative\nheading: 2026-11-28T06:53:37.578544+00:00\nbytes_written: 2613\nbypassed_check: False\nentry_sha256: 739cd12a616085a00a635d4fc82598ecfc4ddfd3c9d106510e7dd16cf81dfd7e\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "dbf1ee7c-d9cc-4e12-a4d5-b19abeba727e",
+    "envelope_id": "76a2a374736c1a409af2fc03fd895ae7bdd85f5ddc1b600b46cd5cfb4650c5dc"
+  },
+  "next": [
+    "memdate"
+  ]
+}

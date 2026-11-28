@@ -5,6 +5,27 @@ All notable changes. The package converts the `memdate-v2` skill
 This changelog doubles as the decoupling record: every entry names what
 was changed and why.
 
+## Unreleased
+
+- `memdate` console script + `python -m memdate` entry point
+  (`memdate.__main__`, `[project.scripts]`). The README quickstart was
+  clone-only — `examples/run_local.py` does not ship in the wheel, so a
+  stranger following it from a PyPI install got "No such file or
+  directory" at the first command. `examples/run_local.py` is now a thin
+  wrapper over the installed CLI; the README leads with
+  `pip install memdate` + `memdate --root ...`.
+- README quickstart now completes as printed: it distills two domains
+  before indexing (the index raises unless at least two domains hold
+  distilled files) and creates the distill body files with printf first
+  (the old text referenced `/tmp/work-distilled.md` without creating it).
+- `PROTOCOL_VERSION` is `memdate/1.2.1`, tracking the package version
+  (was `memdate/1.0.0`, which read as a stale version on every artifact
+  a 1.2.1 install wrote). Readers only require the field be present, so
+  files stamped 1.0.0 still read.
+- CLI tests, including one that executes the exact commands printed in
+  the README quickstart, and a test pinning the protocol stamp to
+  `memdate.__version__`.
+
 ## 1.2.1 — 2026-11-11
 
 - Uniform version bump to 1.2.1 (uniform versioning across all eight packages). No code changes in this package; the release carries the proofit template fix.

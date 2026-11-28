@@ -1,0 +1,32 @@
+[
+  {
+    "variant": "A baseline (no prefix, enable_thinking False)",
+    "wall_s": 24.0,
+    "prompt_tokens": 31,
+    "completion_tokens": 60,
+    "tok_s": 2.5,
+    "reasoning_chars": 212,
+    "content": "",
+    "finish_reason": "length"
+  },
+  {
+    "variant": "B /no_think only",
+    "wall_s": 3.6,
+    "prompt_tokens": 35,
+    "completion_tokens": 7,
+    "tok_s": 1.95,
+    "reasoning_chars": 0,
+    "content": "Hello!",
+    "finish_reason": "stop"
+  },
+  {
+    "variant": "C /no_think + enable_thinking False",
+    "wall_s": 2.6,
+    "prompt_tokens": 35,
+    "completion_tokens": 7,
+    "tok_s": 2.72,
+    "reasoning_chars": 0,
+    "content": "Hello!",
+    "finish_reason": "stop"
+  }
+]

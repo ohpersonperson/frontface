@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "8c75c084bcbe26f8d7d7a28f68000807a6f9a39b0f6360469d030c0fe7e27298",
+  "ts": "2026-11-27T04:40:28.694568+00:00",
+  "source": "meminqu",
+  "kind": "inquiry-capture",
+  "tool_version": "1.2.1",
+  "run_id": "6a861b6e-12e9-4e65-890e-4bfcf08e8982",
+  "input_digest": "0c643f13979728f1e787d5b88ceb689da7dde8366cf0510043a4557d14797020",
+  "summary": {
+    "domain": "creative",
+    "register": "temporal",
+    "entries_written": 1,
+    "skipped": 0
+  },
+  "backend": null,
+  "artifact_markdown": "# Inquiry capture \u2014 creative (register: temporal)\n\nquestion: What is alive in the creative domain right now, today?\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "meminqu",
+    "run_id": "6a861b6e-12e9-4e65-890e-4bfcf08e8982",
+    "envelope_id": "1f67038c99d5ee892256eab1be77a11a33ef5b0121bd0dd30cc6e1661b8c0066"
+  },
+  "next": [
+    "memdate"
+  ]
+}

@@ -1,0 +1,1053 @@
+{
+  "run_id": "7bc77913-14fd-42b6-9034-a382aefde1c4",
+  "date": "2026-11-26",
+  "run_dir": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4",
+  "next_step": 75,
+  "prior": {
+    "tool": "flashy",
+    "run_id": "7bc77913-14fd-42b6-9034-a382aefde1c4",
+    "envelope_id": "1c7daa8f9ec91a42b04040af424769e5bcfe9f6079f3f1ba5681c9579e76e319"
+  },
+  "envelopes": [
+    {
+      "step": 1,
+      "id": "bce5436117f45023b19b89b830e925b952cb29f1c36505e5eb5f9301f0a1ae48",
+      "source": "flashy",
+      "kind": "mission-state",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-1-flashy-mission-state.json"
+    },
+    {
+      "step": 2,
+      "id": "0e1fcbcf0a0adbe5e6f7bc48c38e1da97d7c592b3fa49853d1c190e159eb1168",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-2-memdate-capture.json"
+    },
+    {
+      "step": 3,
+      "id": "30094008710edc975c4e8b2437be4da612e89903fae9903791c46615c1fd9134",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-3-memdate-capture.json"
+    },
+    {
+      "step": 4,
+      "id": "7aed57d74814143d3cdc372405c88d9b4e05f4550ff8ade2486fe790e82a30ea",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-4-memdate-capture.json"
+    },
+    {
+      "step": 5,
+      "id": "0901b8c2387d9f96fb13684f7257892a9afc1cb86d2af7a1043221467b877ce8",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-5-memdate-capture.json"
+    },
+    {
+      "step": 6,
+      "id": "5a97622e9bd28089bcc109e70c60090778f7ee66c7b41ee53e8532c9dbe5890c",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-6-memdate-capture.json"
+    },
+    {
+      "step": 7,
+      "id": "f548bf6d9beaac0b174be706e9f3150f96b4f4cc05c462b57dddd7b4a1230f83",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-7-memdate-capture.json"
+    },
+    {
+      "step": 8,
+      "id": "35620c87dc105b354fb6c1d671f626e4f015bf4775343bd58dea5c86a028ffb6",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-8-memdate-capture.json"
+    },
+    {
+      "step": 9,
+      "id": "f88e13c98565b308ad06871f0b22516e6c32867b637c26663ebae5dd6a000eee",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-9-memdate-capture.json"
+    },
+    {
+      "step": 10,
+      "id": "bf52211b529c2d90f99d34d72c88efde0ad67f96472cb1f3f452e4ae4f96c9ac",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-10-memdate-capture.json"
+    },
+    {
+      "step": 11,
+      "id": "694f945fa0417a1d654d1ddbeea8992e68160363cd73f7d58e79029adbe5f75b",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-11-memdate-capture.json"
+    },
+    {
+      "step": 12,
+      "id": "fed123efbebaa0b75d50e0afcba67709824dcd82af953387eecf4e5c95059213",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-12-memdate-capture.json"
+    },
+    {
+      "step": 13,
+      "id": "c993923b24b664e3ad6771b5538dea409fc142c1f3bdd63cb05675ff0354e53a",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-13-memdate-capture.json"
+    },
+    {
+      "step": 14,
+      "id": "3ff34d4cd47b1ba13b74d306e68da0ea96aba52e1f1f0ae7ba5688a3124efdc8",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-14-memdate-capture.json"
+    },
+    {
+      "step": 15,
+      "id": "35dd9dadbee61669ef3eceb146414932408d6c7b6daa9a323b0e3fd3bbc466b2",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-15-memdate-capture.json"
+    },
+    {
+      "step": 16,
+      "id": "2e2b9784711628a9accd30e22ff191df426a71ca99b5b3483376933405713868",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-16-memdate-capture.json"
+    },
+    {
+      "step": 17,
+      "id": "539a6f57efb102754e25eaff01fde38e50b915ba77fc593cc3924e62268eae41",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-17-memdate-capture.json"
+    },
+    {
+      "step": 18,
+      "id": "191d78e293f65c82c9714ec2463e32c6de6b3922c80b7cab6f8815927f3bc69f",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-18-memdate-capture.json"
+    },
+    {
+      "step": 19,
+      "id": "f6540265e1b9fe827728ffac5f085f804962d468e13917ce0c7fdd004148befe",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-19-memdate-capture.json"
+    },
+    {
+      "step": 20,
+      "id": "72804d2d72cf67618696791a1b4e208af7a86a6686645a1d1e9f89d1733b93bf",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-20-memdate-capture.json"
+    },
+    {
+      "step": 21,
+      "id": "de478cf3edbb8967e8b9588a29d6e1900ccf59c8a7326119f1733f5a5264fd1a",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-21-memdate-capture.json"
+    },
+    {
+      "step": 22,
+      "id": "fd9456c6eab5f781e3dbc024a5649ac47d3a1bfd686f54bd3c6f7aed45d419e6",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-22-memdate-capture.json"
+    },
+    {
+      "step": 23,
+      "id": "b60c836de69be13c51fd92866297e1e4ae1e31b20660367967728b4087cc2e4d",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-23-memdate-capture.json"
+    },
+    {
+      "step": 24,
+      "id": "ab0fe2056cc2e84f263c65f783ab911f5d19c887335899f943cf31812a51e754",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-24-memdate-capture.json"
+    },
+    {
+      "step": 25,
+      "id": "68044f8e713c1de1865ba96b5bc47d8a51cd7db7df069302ae624260703d11b8",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-25-memdate-capture.json"
+    },
+    {
+      "step": 26,
+      "id": "b1c91a202e6074eb4adcdd8477bbef5f7b84f45b9e60713bd3cacfaac720de74",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-26-memdate-capture.json"
+    },
+    {
+      "step": 27,
+      "id": "39af515981f2635ef3b51b6d8548196b61047c6fa2ce9343a65f13adceaa52c2",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-27-memdate-capture.json"
+    },
+    {
+      "step": 28,
+      "id": "ddf7f3218776b69c9cdf8566064355819365d92d1a64f94f53ae1ecd5854af4d",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-28-memdate-capture.json"
+    },
+    {
+      "step": 29,
+      "id": "096be07db9fd8939176100291d5f41e63b9f4b10f9d874f410d97f2909670084",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-29-memdate-capture.json"
+    },
+    {
+      "step": 30,
+      "id": "afbdae91374a757062e86c3eec36467dbf50a8f5c315574264ac5f80f7cd8bca",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-30-memdate-capture.json"
+    },
+    {
+      "step": 31,
+      "id": "22e9276a37d1cffdab6e5f3328502e69a768aa74f9c4860418aa21e686f1f035",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-31-memdate-capture.json"
+    },
+    {
+      "step": 32,
+      "id": "01106bd07c72c949009395c959693ccaf607a2b503f836e8abb08cfeaeb44630",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-32-memdate-capture.json"
+    },
+    {
+      "step": 33,
+      "id": "570b68e92d02e4d9f2888a8b067f7605710d07b3f08019f74ba63da48d4fbb55",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-33-memdate-capture.json"
+    },
+    {
+      "step": 34,
+      "id": "56cc3752354d4ffd5039467baa4ef983e33efeb553d225ba74fe0a0900a75614",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-34-memdate-capture.json"
+    },
+    {
+      "step": 35,
+      "id": "d1d54f7d1299a0c491c92fdef5be12ae99692391ca63e433e79612d7a3126ea6",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-35-memdate-capture.json"
+    },
+    {
+      "step": 36,
+      "id": "6b4c83ed84dc8a27a5f2e1ed5455cfc5ac0c4ecb6dce27835bfe9d8dba8b186f",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-36-memdate-capture.json"
+    },
+    {
+      "step": 37,
+      "id": "4e9497a39ec2b49b712599107c159180295ed0fc831cc21973f9cb6b0476b809",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-37-memdate-capture.json"
+    },
+    {
+      "step": 38,
+      "id": "ced192ed9c4eb6b0a818974bce921917c75f6edccd5151480027037a216f490d",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-38-memdate-capture.json"
+    },
+    {
+      "step": 39,
+      "id": "264c8f58d53d4f93d4626be901ab8b42451e13db3ab76c9bb37d8c3c51282a73",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-39-memdate-capture.json"
+    },
+    {
+      "step": 40,
+      "id": "dd6d8c19af0b6e71d0b0d378ea62b5939422a8679643babcce1cd5639c4bba59",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-40-memdate-capture.json"
+    },
+    {
+      "step": 41,
+      "id": "a0ae69237bb6e5afceb8be16d97b572ab68e0386fdfcc6c7553d0927be69f98f",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-41-memdate-capture.json"
+    },
+    {
+      "step": 42,
+      "id": "06fb1f92751f45ae06847c89b25d4f964b015d71dac0926ccac91b7a1d2ba92c",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-42-memdate-capture.json"
+    },
+    {
+      "step": 43,
+      "id": "7c8badd35ffde321483961fa6206e11fb80d14d837f13cc899f1ff9aa35c12ff",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-43-memdate-capture.json"
+    },
+    {
+      "step": 44,
+      "id": "444acc45a067e2afe4ddd0653427bfee7b7911e8359ddd9535674ae3a6356102",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-44-memdate-capture.json"
+    },
+    {
+      "step": 45,
+      "id": "9b0265c2a6c27bb0c52f51f51d5da256a7ff2797102858b44e9a9bc19d6b7903",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-45-memdate-capture.json"
+    },
+    {
+      "step": 46,
+      "id": "83334d5abeb4c0ee5625bcfb570a6c8a11e7b7ce014a9a8a0bee623607136ee8",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-46-memdate-capture.json"
+    },
+    {
+      "step": 47,
+      "id": "3a7f4d756ef62676e3743dd5b782e6aec28bd7b3325e5f2df561b7515b4cb1bd",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-47-memdate-capture.json"
+    },
+    {
+      "step": 48,
+      "id": "32fecabb5eb7049dca4483a1012f1186d2b31868dc303f8c23a40fcbe594e888",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-48-memdate-capture.json"
+    },
+    {
+      "step": 49,
+      "id": "6d1ea086ec3bccc53784aa2e1c94fa1918efcac8930b1838e04730671a0dd061",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-49-memdate-capture.json"
+    },
+    {
+      "step": 50,
+      "id": "27d30f2fb74e1b0b6639c39c87e2b1796a0460236e382b30dfea735b46d4345a",
+      "source": "memdate",
+      "kind": "capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-50-memdate-capture.json"
+    },
+    {
+      "step": 51,
+      "id": "7cc71d4b04e90ecebaccc65009987f520069d71b56dc97c67bf8a55c984a691f",
+      "source": "memdate",
+      "kind": "distill",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-51-memdate-distill.json"
+    },
+    {
+      "step": 52,
+      "id": "ff792cf781dc6cb0dfa1db00b41f1b96436f1ca39c167d922be4465562bf6828",
+      "source": "memdate",
+      "kind": "distill",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-52-memdate-distill.json"
+    },
+    {
+      "step": 53,
+      "id": "4efeaa755298909acdb2c3926886a384440e1b80de887225e87984144affafcb",
+      "source": "memdate",
+      "kind": "distill",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-53-memdate-distill.json"
+    },
+    {
+      "step": 54,
+      "id": "47d6ec7f447059d023fee2d0bf4a2388b3a88ec244f2957d8281be9d54d5ca23",
+      "source": "memdate",
+      "kind": "index",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-54-memdate-index.json"
+    },
+    {
+      "step": 55,
+      "id": "ebfed605b3600c3a18c75a780db8f4e46fbbf83a0bc823b84370db2d535bd4ef",
+      "source": "meminqu",
+      "kind": "inquiry-capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-55-meminqu-inquiry-capture.json"
+    },
+    {
+      "step": 56,
+      "id": "74049b4d6e1e8ea0c6351413917ee9a69a2d4f79a737ae80b9523f8d059b89ee",
+      "source": "meminqu",
+      "kind": "inquiry-capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-56-meminqu-inquiry-capture.json"
+    },
+    {
+      "step": 57,
+      "id": "21a36e40642066c0bc5cb35442437ef14809184a2401a09787eb4db821c0cf9f",
+      "source": "meminqu",
+      "kind": "inquiry-capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-57-meminqu-inquiry-capture.json"
+    },
+    {
+      "step": 58,
+      "id": "d23c9e516892e1a46294ab468aeed690a4b1f43aab6530ed259eb78d7470f38d",
+      "source": "meminqu",
+      "kind": "inquiry-capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-58-meminqu-inquiry-capture.json"
+    },
+    {
+      "step": 59,
+      "id": "f3087842bbead64da19473e44705c24ff901a5952e1f90c018bce5c0095973b3",
+      "source": "meminqu",
+      "kind": "inquiry-capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-59-meminqu-inquiry-capture.json"
+    },
+    {
+      "step": 60,
+      "id": "dcc295a00a903bc78b8a7d1dfc60ec00f0beaf9180f5ab816a8b04f13aed9935",
+      "source": "meminqu",
+      "kind": "inquiry-capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-60-meminqu-inquiry-capture.json"
+    },
+    {
+      "step": 61,
+      "id": "cd7cb1dd95b456fe9b02c7a0ce53b53599f3ca35a9a984ab3a0c1c3797fc8ad9",
+      "source": "meminqu",
+      "kind": "inquiry-capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-61-meminqu-inquiry-capture.json"
+    },
+    {
+      "step": 62,
+      "id": "0b6c057d342eb2e01747fcbd888d727deebaafa6f9f9b992cfdf3c2fa496f883",
+      "source": "meminqu",
+      "kind": "inquiry-capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-62-meminqu-inquiry-capture.json"
+    },
+    {
+      "step": 63,
+      "id": "d159cbe304444df1b9a5ac8e7d6a80cb80083469fdbf57bbc3d19ab77aa30d81",
+      "source": "meminqu",
+      "kind": "inquiry-capture",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-63-meminqu-inquiry-capture.json"
+    },
+    {
+      "step": 64,
+      "id": "244b681912b729f9c07976db67b99ce92964fa8c54c38492349087f8c58e8c04",
+      "source": "postmo",
+      "kind": "scan-report",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-64-postmo-scan-report.json"
+    },
+    {
+      "step": 65,
+      "id": "4c5fb3d7f975a384da66145781cd61df6f33ece53c06517c1cd651ff08229f93",
+      "source": "postmo",
+      "kind": "scan-report",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-65-postmo-scan-report.json"
+    },
+    {
+      "step": 66,
+      "id": "275847f9d905c597a26737f37072c06ef362c5e1f509f49e47b6966ce46ce327",
+      "source": "postmo",
+      "kind": "scan-report",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-66-postmo-scan-report.json"
+    },
+    {
+      "step": 67,
+      "id": "4e206a21e1a35065314abf378bae6f621f1ca038a2ed0d3c0b73a482fe1685a3",
+      "source": "fairit",
+      "kind": "audit-brief",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-67-fairit-audit-brief.json"
+    },
+    {
+      "step": 68,
+      "id": "79dca4ed90159544e0fce1f6d4b30e66ad3b9a18ab1d819c8ff6baad772cb052",
+      "source": "pressit",
+      "kind": "state-artifact",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-68-pressit-state-artifact.json"
+    },
+    {
+      "step": 69,
+      "id": "252d7bd84e34c0d1956a0facf06df78916c2e4f9ca7d2db45db5ca1e4456983d",
+      "source": "pressit",
+      "kind": "state-artifact",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-69-pressit-state-artifact.json"
+    },
+    {
+      "step": 70,
+      "id": "3cf9d56aae6cba4205cc8cbb354af58163efdd9c3ca31aaeec8fbe0c752200e1",
+      "source": "metacog",
+      "kind": "collision-record",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-70-metacog-collision-record.json"
+    },
+    {
+      "step": 71,
+      "id": "072f49caf3cba5e58617653f3269962f3e4f44eda90182b31e8d3ce498834ac1",
+      "source": "metacog",
+      "kind": "collision-record",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-71-metacog-collision-record.json"
+    },
+    {
+      "step": 72,
+      "id": "06aab3262ee30c73319e718863f0b7647b2c085032c03d1a03206bebb20cf5c6",
+      "source": "metacog",
+      "kind": "collision-record",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-72-metacog-collision-record.json"
+    },
+    {
+      "step": 73,
+      "id": "4992f80feafefc73411d71a02094f8aa2f312da461f1d96271fc1c9b384acfcf",
+      "source": "proofit",
+      "kind": "lint-result",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-73-proofit-lint-result.json"
+    },
+    {
+      "step": 74,
+      "id": "1c7daa8f9ec91a42b04040af424769e5bcfe9f6079f3f1ba5681c9579e76e319",
+      "source": "flashy",
+      "kind": "mission-state",
+      "path": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/step-74-flashy-mission-state.json"
+    }
+  ],
+  "milestones": {
+    "lock": {
+      "done": true,
+      "evidence_run_id": "7bc77913-14fd-42b6-9034-a382aefde1c4"
+    },
+    "canon": {
+      "done": true,
+      "evidence_run_id": "7bc77913-14fd-42b6-9034-a382aefde1c4"
+    },
+    "drive-folder": {
+      "done": true,
+      "evidence_run_id": "7bc77913-14fd-42b6-9034-a382aefde1c4"
+    },
+    "capture": {
+      "done": true,
+      "evidence_run_id": "7bc77913-14fd-42b6-9034-a382aefde1c4"
+    },
+    "distill-journals": {
+      "done": true,
+      "evidence_run_id": "7bc77913-14fd-42b6-9034-a382aefde1c4"
+    },
+    "distill-creative": {
+      "done": true,
+      "evidence_run_id": "7bc77913-14fd-42b6-9034-a382aefde1c4"
+    },
+    "distill-reference": {
+      "done": true,
+      "evidence_run_id": "7bc77913-14fd-42b6-9034-a382aefde1c4"
+    },
+    "index": {
+      "done": true,
+      "evidence_run_id": "7bc77913-14fd-42b6-9034-a382aefde1c4"
+    },
+    "meminqu": {
+      "done": true,
+      "evidence_run_id": "7bc77913-14fd-42b6-9034-a382aefde1c4"
+    },
+    "postmo": {
+      "done": true,
+      "evidence_run_id": "7bc77913-14fd-42b6-9034-a382aefde1c4"
+    },
+    "fairit": {
+      "done": true,
+      "evidence_run_id": "7bc77913-14fd-42b6-9034-a382aefde1c4"
+    },
+    "pressit-direct": {
+      "done": true,
+      "evidence_run_id": "7bc77913-14fd-42b6-9034-a382aefde1c4"
+    },
+    "pressit-fairit": {
+      "done": true,
+      "evidence_run_id": "7bc77913-14fd-42b6-9034-a382aefde1c4"
+    },
+    "pressit-postmo": {
+      "done": true,
+      "evidence_run_id": "7bc77913-14fd-42b6-9034-a382aefde1c4"
+    },
+    "metacog": {
+      "done": true,
+      "evidence_run_id": "7bc77913-14fd-42b6-9034-a382aefde1c4"
+    },
+    "proofit-lint": {
+      "done": true,
+      "evidence_run_id": "7bc77913-14fd-42b6-9034-a382aefde1c4"
+    },
+    "report": {
+      "done": true,
+      "evidence_run_id": "7bc77913-14fd-42b6-9034-a382aefde1c4"
+    }
+  },
+  "adapter_logs": [
+    {
+      "step": 69,
+      "evidence_count": 2,
+      "withheld_obfuscation": 0,
+      "overlay": false
+    },
+    {
+      "step": 70,
+      "draft": "49-dream-2026-11-24.md",
+      "subordinators": [
+        "but"
+      ],
+      "verdict_words": [],
+      "motive_flags": 0,
+      "motive_guesses": 0,
+      "typed_detail": 0,
+      "typed_core_claim": 0,
+      "d5_checked": true,
+      "d5_flags": 0,
+      "withheld_verdict_sentences": 0,
+      "untyped_correction_candidates": 0,
+      "field_sentences": 5,
+      "evidence_count": 0,
+      "overlay": false
+    },
+    {
+      "step": 70,
+      "draft": "49-dream-2026-11-24.md",
+      "subordinators": [
+        "but"
+      ],
+      "verdict_words": [],
+      "motive_flags": 0,
+      "motive_guesses": 0,
+      "typed_detail": 0,
+      "typed_core_claim": 0,
+      "d5_checked": true,
+      "d5_flags": 0,
+      "withheld_verdict_sentences": 0,
+      "untyped_correction_candidates": 0,
+      "field_sentences": 5,
+      "evidence_count": 0,
+      "overlay": false
+    },
+    {
+      "step": 70,
+      "draft": "49-dream-2026-11-24.md",
+      "subordinators": [
+        "but"
+      ],
+      "verdict_words": [],
+      "motive_flags": 0,
+      "motive_guesses": 0,
+      "typed_detail": 0,
+      "typed_core_claim": 0,
+      "d5_checked": true,
+      "d5_flags": 0,
+      "withheld_verdict_sentences": 0,
+      "untyped_correction_candidates": 0,
+      "field_sentences": 5,
+      "evidence_count": 0,
+      "overlay": false
+    },
+    {
+      "step": 70,
+      "draft": "49-dream-2026-11-24.md",
+      "engine_failed": "pressit run failed: The engine returned 0 valid Takes; the protocol requires 2-3."
+    },
+    {
+      "step": 70,
+      "draft": "47-journal-2026-11-24.md",
+      "subordinators": [
+        "but"
+      ],
+      "verdict_words": [],
+      "motive_flags": 0,
+      "motive_guesses": 0,
+      "typed_detail": 0,
+      "typed_core_claim": 0,
+      "d5_checked": true,
+      "d5_flags": 0,
+      "withheld_verdict_sentences": 0,
+      "untyped_correction_candidates": 0,
+      "field_sentences": 6,
+      "evidence_count": 0,
+      "overlay": false
+    },
+    {
+      "step": 70,
+      "draft": "47-journal-2026-11-24.md",
+      "engine_failed": "pressit run failed: The engine returned 0 valid Takes; the protocol requires 2-3."
+    },
+    {
+      "step": 70,
+      "draft": "48-the-line-that-wobbled.md",
+      "subordinators": [
+        "but"
+      ],
+      "verdict_words": [],
+      "motive_flags": 0,
+      "motive_guesses": 0,
+      "typed_detail": 0,
+      "typed_core_claim": 0,
+      "d5_checked": true,
+      "d5_flags": 0,
+      "withheld_verdict_sentences": 0,
+      "untyped_correction_candidates": 0,
+      "field_sentences": 4,
+      "evidence_count": 0,
+      "overlay": false
+    },
+    {
+      "step": 70,
+      "draft": "48-the-line-that-wobbled.md",
+      "engine_failed": "pressit run failed: The engine returned 0 valid Takes; the protocol requires 2-3."
+    },
+    {
+      "step": 70,
+      "leg": "postmo->pressit",
+      "reason": "no draft yielded a press"
+    },
+    {
+      "step": 70,
+      "key": 1,
+      "key_statement": "The third way's coherence depends on whether 'living with what comes through' is a continuous absorptive capacity or a post-hoc description of survival.",
+      "classification": "STRONGLY INFERRED",
+      "confidence": "HIGH",
+      "stated_confidence": 85,
+      "evidence_count": 1,
+      "falsifier": "Demonstration that all purported cases of framed permeability either rigidify (become strictness) or dissolve (become surrender) under sustained pressure.",
+      "trigger": "contradiction-present"
+    },
+    {
+      "step": 71,
+      "key": 2,
+      "key_statement": "The agency implied by 'build,' 'choose,' and 'live with' is either external to the frame (reintroducing a sovereign) or internal (making agency an effect of the frame).",
+      "classification": "ESTABLISHED",
+      "confidence": "HIGH",
+      "stated_confidence": 85,
+      "evidence_count": 3,
+      "falsifier": "A model where frame and agent co-constitute without temporal priority \u2014 e.g., autopoietic systems where boundary and identity arise together.",
+      "trigger": "contradiction-present"
+    },
+    {
+      "step": 72,
+      "key": 6,
+      "key_statement": "The editor is blamed at the exact point where the user's paste caused damage",
+      "classification": "ESTABLISHED",
+      "confidence": "HIGH",
+      "stated_confidence": 85,
+      "evidence_count": 1,
+      "falsifier": "The report names a different actor (e.g., 'the paste operation' or 'the user') at the damage point",
+      "trigger": "contradiction-present"
+    }
+  ],
+  "stops": [
+    {
+      "step": 70,
+      "leg": "pressit-postmo",
+      "status": "stopped-no-press",
+      "reason": "no postmo draft yielded a press; per-draft outcomes in adapter_logs"
+    },
+    {
+      "step": 72,
+      "leg": "metacog",
+      "key": 3,
+      "status": "failed",
+      "reason": "The engine's countermodel failed the steelman check (weak): no-named-premises: no premise, evidence, mechanism, or data named. The collision would be theater; the run is invalid."
+    },
+    {
+      "step": 72,
+      "leg": "metacog",
+      "key": 4,
+      "status": "failed",
+      "reason": "The engine's countermodel failed the steelman check (weak): no-named-premises: no premise, evidence, mechanism, or data named. The collision would be theater; the run is invalid."
+    },
+    {
+      "step": 72,
+      "leg": "metacog",
+      "key": 5,
+      "status": "envelope-failed",
+      "reason": "Placeholder text found in countermodel: '\\\\.\\\\.\\\\.'"
+    },
+    {
+      "step": 73,
+      "leg": "metacog",
+      "key": 7,
+      "status": "failed",
+      "reason": "Collision targets non-load-bearing assumption: 'The contradiction is functional/intentional rather than incidental'. Only load-bearing assumptions change conclusions."
+    },
+    {
+      "step": 73,
+      "leg": "metacog",
+      "key": 8,
+      "status": "failed",
+      "reason": "The engine's countermodel failed the steelman check (weak): no-named-premises: no premise, evidence, mechanism, or data named. The collision would be theater; the run is invalid."
+    }
+  ],
+  "forced_captures": [
+    "Journal \u2014 2026-11-16"
+  ],
+  "distill_tokens": {
+    "journals": "5d5c90cd439c9d73f3d33e629254543526370dfc7d0b83d1f624992fada6c31b",
+    "creative": "06d6de56ccd9f0a9f7930fa95fa525dc85d5be238c51c2e648833eff0c083916",
+    "reference": "2278fa60894f56730b4326cc0ea1b1c8121e7c74fb9b7ca517f2b64dcd974b5f"
+  },
+  "pressit_artifacts": [
+    {
+      "step": 68,
+      "artifact": {
+        "meta": {
+          "field": "Third-way framing: build the frame, choose the opening, live with what comes through",
+          "status": "INITIAL",
+          "session": 1
+        },
+        "field": {
+          "objective": "Interrogate the claim that a coherent third stance exists between surrender (no frame) and strictness (closed frame), characterized by deliberate frame-building, selective opening, and acceptance of uncontrolled consequences.",
+          "scope": "Conceptual structure of the proposed third way; its distinction from the two poles; internal coherence; conditions for viability."
+        },
+        "priorState": {
+          "reference": null,
+          "evaluations": []
+        },
+        "evidence": {
+          "facts": [],
+          "claims": [
+            {
+              "text": "A third way exists besides surrender and strictness: build the frame, choose the opening, and live with what comes through it.",
+              "tag": "CLAIM"
+            }
+          ],
+          "unknowns": [
+            {
+              "text": "What constitutes 'the frame' \u2014 its material, boundaries, and degree of fixity.",
+              "tag": "UNKNOWN"
+            },
+            {
+              "text": "What 'choose the opening' entails \u2014 criteria, agency, reversibility.",
+              "tag": "UNKNOWN"
+            },
+            {
+              "text": "What 'live with what comes through' requires \u2014 absorption capacity, transformation vs. damage, feedback to frame.",
+              "tag": "UNKNOWN"
+            },
+            {
+              "text": "Whether surrender and strictness are exhaustive poles or a false dichotomy.",
+              "tag": "UNKNOWN"
+            },
+            {
+              "text": "Whether the third way is a stable attractor or a transient negotiation.",
+              "tag": "UNKNOWN"
+            }
+          ]
+        },
+        "probe": null,
+        "takes": [
+          {
+            "id": "A",
+            "title": "The third way is a coherent, distinct stance: framed permeability",
+            "argument": "The claim describes a real architectural pattern: a structure that is neither absent (surrender) nor impermeable (strictness). The frame provides identity and constraint; the opening admits novelty; living with consequences means the frame is not a shield but a metabolizing membrane. This appears in biological membranes (selective permeability), institutional charters with amendment processes, psychological boundaries that allow intimacy without enmeshment, and software APIs with versioned contracts. The three clauses are load-bearing: without the frame, it's surrender; without the chosen opening, it's strictness; without living with consequences, it's simulation. The stance is distinct because it treats the frame as constructed and revisable, not given or absolute."
+          },
+          {
+            "id": "B",
+            "title": "The third way collapses into oscillation or hidden strictness",
+            "argument": "The formulation smuggles in a controller who 'builds,' 'chooses,' and 'lives with' \u2014 but that controller either stands outside the frame (reintroducing a strict sovereign) or is constituted by the frame (making 'choice' illusory). If the frame is built, it has a builder; if the opening is chosen, there is a chooser; if consequences are lived with, there is a survivor. Each clause assumes an agent with prior coherence. In practice, 'living with what comes through' either means the frame holds (strictness by another name) or the frame breaks (surrender by another name). The middle ground is a temporal oscillation: strictness when the frame holds, surrender when it fails. No stable third attractor exists \u2014 only a rhetoric of balance that masks the inevitable decision points where one pole wins."
+          }
+        ],
+        "collisions": [
+          {
+            "pair": "A/B",
+            "contradiction": "Take A treats the frame as a constructed membrane that metabolizes; Take B treats the frame as a decision boundary that either holds or breaks. A sees permeability as the essence; B sees permeability as a transitional state between holding and breaking.",
+            "premiseFailure": "The collision turns on whether 'living with what comes through' is a continuous metabolic capacity (A) or a binary outcome of frame-integrity (B). If metabolic, the third way is a mode of being. If binary, it is a description of the interval between decisions.",
+            "discriminator": "Empirical cases where a frame absorbs repeated, heterogeneous shocks without either rigidifying or dissolving \u2014 e.g., a constitution surviving amendments and crises, a cell membrane maintaining selectivity across environments, a therapeutic alliance holding projective identification. Absence of such cases favors B; presence favors A."
+          }
+        ],
+        "keys": [
+          {
+            "statement": "The third way's coherence depends on whether 'living with what comes through' is a continuous absorptive capacity or a post-hoc description of survival.",
+            "classification": "STRONGLY INFERRED",
+            "evidence": "Collision A/B: the two takes diverge precisely on the ontology of the third clause. Take A requires metabolic continuity; Take B reduces it to binary outcome.",
+            "confidence": "HIGH",
+            "vulnerability": "No empirical cases have been examined; the inference rests on logical structure of the takes alone.",
+            "falsifier": "Demonstration that all purported cases of framed permeability either rigidify (become strictness) or dissolve (become surrender) under sustained pressure."
+          },
+          {
+            "statement": "The agency implied by 'build,' 'choose,' and 'live with' is either external to the frame (reintroducing a sovereign) or internal (making agency an effect of the frame).",
+            "classification": "ESTABLISHED",
+            "evidence": "Take B's argument: the three verbs each presuppose an agent. If the agent is prior to the frame, the frame is not fundamental. If the agent emerges from the frame, the verbs are retrospective narratives.",
+            "confidence": "HIGH",
+            "vulnerability": "Assumes agency must be either wholly prior or wholly emergent; a co-constitutive relation is not ruled out.",
+            "falsifier": "A model where frame and agent co-constitute without temporal priority \u2014 e.g., autopoietic systems where boundary and identity arise together."
+          },
+          {
+            "statement": "Surrender and strictness may not be exhaustive poles; the dichotomy itself could be a framing artifact.",
+            "classification": "PLAUSIBLE",
+            "evidence": "Field statement posits them as the two alternatives. Take A's examples (membranes, charters, boundaries, APIs) suggest a spectrum of permeability, not a binary. Take B's collapse argument assumes the binary is real.",
+            "confidence": "MODERATE",
+            "vulnerability": "No analysis of the genealogy of the surrender/strictness dichotomy; it may map a real phenomenology.",
+            "falsifier": "Phenomenological evidence that agents experience only two stances: total openness or total control, with no stable intermediate."
+          },
+          {
+            "statement": "The third way, if coherent, requires the frame to be revisable from within \u2014 not by an external builder, but by the frame's own response to what comes through.",
+            "classification": "SPECULATIVE",
+            "evidence": "Synthesis of Take A's 'constructed and revisable' with Take B's critique of the external builder. Points toward autopoietic or adaptive-frame models.",
+            "confidence": "LOW",
+            "vulnerability": "No mechanism specified for internal revisability that doesn't either become rigid (strictness) or unbounded (surrender).",
+            "falsifier": "Proof that any self-revising frame either converges to fixed rules or diverges to formlessness."
+          }
+        ],
+        "surprise": "The collision reveals that the third way's viability hinges not on the frame or the opening, but on the metaphysics of 'living with' \u2014 whether consequence-absorption is a continuous metabolic act or a binary survival test. The frame and opening are distractions; the real question is the ontology of endurance.",
+        "synthesis": {
+          "establishedGround": "The claim proposes a three-clause structure (frame, opening, endurance). The agency presupposed by the verbs is either external (reintroducing sovereignty) or internal (making agency an effect). The surrender/strictness dichotomy is unexamined.",
+          "survivingModel": "A framed-permeability model where the frame is a metabolizing membrane, not a decision boundary \u2014 but this model survives only if 'living with' is a continuous capacity, not a binary outcome.",
+          "remainingUncertainties": "Whether any real system exhibits continuous metabolic endurance without eventual rigidification or dissolution. Whether the agency problem is resolvable via co-constitution. Whether the surrender/strictness poles are phenomenologically real or analytically imposed.",
+          "primaryNextTarget": "Empirical test: identify candidate systems (biological, institutional, psychological, technical) that maintain selective permeability under sustained heterogeneous pressure, and trace whether their frames metabolize or merely survive."
+        },
+        "overlay": false
+      }
+    },
+    {
+      "step": 69,
+      "artifact": {
+        "meta": {
+          "field": "editor-saved-indicator-contradiction",
+          "status": "INITIAL",
+          "session": 1
+        },
+        "field": {
+          "objective": "Determine the nature of the contradiction where an editor is blamed for paste damage while a 'Saved' indicator is simultaneously treated as proof and distrusted in the same report",
+          "scope": "Single report/paragraph containing contradictory treatment of the Saved indicator; no prior artifact; evasion-probe overlay OFF"
+        },
+        "priorState": {
+          "reference": null,
+          "evaluations": []
+        },
+        "evidence": {
+          "facts": [],
+          "claims": [
+            {
+              "text": "The editor is named as the actor exactly where the user's own paste did the damage",
+              "tag": "OBSERVATION"
+            },
+            {
+              "text": "The 'Saved' indicator is treated as proof in the report",
+              "tag": "OBSERVATION"
+            },
+            {
+              "text": "The 'Saved' indicator is distrusted in the same paragraph",
+              "tag": "OBSERVATION"
+            },
+            {
+              "text": "The next run will believe one treatment or the other",
+              "tag": "HYPOTHESIS"
+            }
+          ],
+          "unknowns": [
+            {
+              "text": "Whether 'editor' refers to software or a human editor",
+              "tag": "UNKNOWN"
+            },
+            {
+              "text": "What 'damage' the paste caused (data loss, corruption, unintended change)",
+              "tag": "UNKNOWN"
+            },
+            {
+              "text": "What the 'Saved' indicator actually signifies (persisted to disk, synced, validated)",
+              "tag": "UNKNOWN"
+            },
+            {
+              "text": "Whether the report is a bug report, post-mortem, audit log, or human accountability document",
+              "tag": "UNKNOWN"
+            },
+            {
+              "text": "What 'next run' refers to (test suite, CI pipeline, human review cycle)",
+              "tag": "UNKNOWN"
+            }
+          ]
+        },
+        "probe": null,
+        "takes": [
+          {
+            "id": "A",
+            "title": "Unreliable persistence indicator in software editor",
+            "argument": "The field describes a software bug where a text editor's 'Saved' indicator shows success after a paste operation, but the paste actually corrupted or lost data. The report cites 'Saved' as proof the operation completed, then immediately distrusts it because the damage is evident. The editor (software) is named as the actor because it accepted the paste and reported success. The 'next run' is a test or CI cycle that will either pass (believing Saved) or fail (revealing the damage)."
+          },
+          {
+            "id": "B",
+            "title": "Human accountability deflection via contradictory evidence",
+            "argument": "The field describes a human process where a person pasted destructive content, the system correctly persisted it (Saved = true), and the report tries to blame the editor (software or human reviewer) by citing Saved as proof the system worked, then distrusting Saved to imply the editor should have caught the damage. The contradiction is rhetorical: Saved proves the paste was accepted, but the report wants the editor to have prevented it. The 'next run' is a human review that will either accept the deflection or reject it."
+          }
+        ],
+        "collisions": [
+          {
+            "pair": "A/B",
+            "contradiction": "Take A treats the Saved indicator as a software defect (false positive); Take B treats it as a correctly functioning signal being rhetorically manipulated. In A the editor is the faulty component; in B the editor is the scapegoat for user error.",
+            "premiseFailure": "Both takes assume the 'editor' and 'Saved' indicator refer to the same system boundary. If 'editor' is a human and 'Saved' is an automated status, or vice versa, the actor/indicator relationship collapses in both models.",
+            "discriminator": "Source of the report: a bug tracker issue (supports A) vs. a post-incident review or audit log (supports B). Also: does the paste damage appear in version history as a committed change (Saved worked) or as lost/uncommitted data (Saved failed)?"
+          }
+        ],
+        "keys": [
+          {
+            "statement": "The report contains a direct contradiction: the Saved indicator is simultaneously cited as evidence of correct operation and dismissed as unreliable",
+            "classification": "ESTABLISHED",
+            "evidence": "OBSERVATION: 'The Saved indicator is treated as proof in the report, then distrusted in the same paragraph'",
+            "confidence": "HIGH",
+            "vulnerability": "Only the user's characterization of the report; the actual report text is not provided",
+            "falsifier": "The actual report shows sequential rather than simultaneous treatment (e.g., Saved cited as proof, then later investigation reveals it was wrong)"
+          },
+          {
+            "statement": "The editor is blamed at the exact point where the user's paste caused damage",
+            "classification": "ESTABLISHED",
+            "evidence": "OBSERVATION: 'The editor is named as the actor exactly where my own paste did the damage'",
+            "confidence": "HIGH",
+            "vulnerability": "Ambiguous whether 'editor' = software or human; 'damage' is undefined",
+            "falsifier": "The report names a different actor (e.g., 'the paste operation' or 'the user') at the damage point"
+          },
+          {
+            "statement": "The contradiction serves to obscure whether the Saved indicator is a genuine software defect or a correctly captured user error",
+            "classification": "STRONGLY INFERRED",
+            "evidence": "INFERENCE from collision: both takes explain the contradiction but assign fault oppositely; the report's structure prevents distinguishing",
+            "confidence": "MODERATE",
+            "vulnerability": "Assumes the contradiction is functional (serves a purpose) rather than incidental (sloppy writing)",
+            "falsifier": "The report author acknowledges the contradiction and clarifies intent"
+          },
+          {
+            "statement": "The 'next run' will resolve the contradiction by producing an outcome that validates one interpretation",
+            "classification": "PLAUSIBLE",
+            "evidence": "HYPOTHESIS: 'watch which one the next run believes'",
+            "confidence": "MODERATE",
+            "vulnerability": "Assumes the next run is deterministic and interpretable; could be flaky or ambiguous itself",
+            "falsifier": "The next run produces no clear signal (e.g., intermittent failure, no Saved indicator shown)"
+          }
+        ],
+        "surprise": "The field's central contradiction (Saved as proof AND untrustworthy) is not a bug in the report \u2014 it is the report's load-bearing structure. Both Takes require the contradiction to exist; neither works if the report is internally consistent. The contradiction isn't noise, it's the signal.",
+        "synthesis": {
+          "establishedGround": "The report contradicts itself on the Saved indicator's reliability at the exact moment the editor is blamed for paste damage. The referents (editor, Saved, damage, next run) are all underspecified.",
+          "survivingModel": "Dual-model: either a software persistence bug (A) or a human accountability deflection (B). The contradiction is structural in both.",
+          "remainingUncertainties": "What 'editor', 'Saved', 'damage', and 'next run' concretely refer to. Whether the report is machine-generated or human-written. Whether the paste damage is visible in history.",
+          "primaryNextTarget": "Obtain the actual report text and system context (editor type, Saved indicator semantics, paste operation logs) to ground the referents and test which Take's discriminators fire."
+        },
+        "overlay": false
+      }
+    }
+  ],
+  "fairit_brief_file": "/home/hatch/workspace/frontface/journal-runs/runs/2026-11-26/7bc77913-14fd-42b6-9034-a382aefde1c4/fairit-brief.json",
+  "metacog_done": [
+    4,
+    5,
+    6,
+    7
+  ]
+}

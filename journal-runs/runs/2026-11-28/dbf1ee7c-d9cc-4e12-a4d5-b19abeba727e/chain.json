@@ -1,0 +1,12 @@
+{
+  "chain": "journal-frontface-2026-11-26",
+  "steps": [],
+  "run_id": "dbf1ee7c-d9cc-4e12-a4d5-b19abeba727e",
+  "status": "partial",
+  "adapter": [],
+  "envelopes": [],
+  "stopped_at_step": null,
+  "error": "state file could not be loaded: no run-state.json found",
+  "stops": [],
+  "ts": "2026-11-28T06:53:38.327686+00:00"
+}

@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "267e9b337c0ed04a929c7b8b6ea1a0ee857dc33d315dde484fde2d9bf8d67d45",
+  "ts": "2026-11-27T04:41:33.106635+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "8b275698-2216-48cc-9480-fc780e689771",
+  "input_digest": "cc897c5ee0a44c8cea8b18ff3fbadd97676fbc109f2062a3a0b12df852cf6a31",
+  "summary": {
+    "command": "capture",
+    "domain": "creative",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 The Wall at Six Thousand\n\ndomain: creative\nheading: 2026-11-27T04:41:33.106428+00:00\nbytes_written: 788\nbypassed_check: False\nentry_sha256: f78f735487c8e2707606ec2e6f6f089d0d64482208d6c1898c3cc05535b1fec6\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "8b275698-2216-48cc-9480-fc780e689771",
+    "envelope_id": "d824f50b018b8d4d9a88807567cd9204f55b27ec207d7971c19999db3233d1b9"
+  },
+  "next": [
+    "memdate"
+  ]
+}

@@ -291,5 +291,85 @@ class TestOffCycleCapture(SessionTestCase):
             )
 
 
+class TestReportOverFullStore(SessionTestCase):
+    """A fresh session over a full store must not read as an empty one.
+
+    The old wording — "Nothing captured." / "Untouched: work" — told a
+    stranger the store was empty when it only meant this session added
+    nothing. The report is session-scoped in wording now, and names
+    the domains the store already holds entries in.
+    """
+
+    def _seed_entries(self, domain="work"):
+        capture(self.config, domain, "Seeded entry, already in the store.")
+
+    def test_fresh_session_names_prior_entries(self):
+        self._seed_entries("work")
+        session = InterviewSession(self.config, domains=("work",))
+        text = session.render_report()
+        self.assertIn("Nothing captured in this session.", text)
+        self.assertIn("Store already holds entries in: work.", text)
+        self.assertIn("Untouched in this session: work", text)
+        self.assertNotIn("Nothing captured.\n", text)
+        self.assertEqual(
+            session.completion_report()["store_has_entries"], ["work"]
+        )
+
+    def test_empty_store_reports_no_prior_entries(self):
+        session = InterviewSession(self.config, domains=("work",))
+        text = session.render_report()
+        self.assertIn("Nothing captured in this session.", text)
+        self.assertNotIn("Store already holds entries", text)
+        self.assertEqual(
+            session.completion_report()["store_has_entries"], []
+        )
+
+    def test_session_that_captures_does_not_restate_prior(self):
+        self._seed_entries("work")
+        session = InterviewSession(self.config, domains=("work",))
+        registers = session.start_domain("work")
+        session.submit_answers(
+            "work", responses_for(registers), capture_mode="VERBATIM"
+        )
+        text = session.render_report()
+        self.assertIn("Captured:", text)
+        # Work was captured this session, so its prior entries are not
+        # restated as "already holds" — no redundant line.
+        self.assertNotIn("Store already holds entries", text)
+
+
+class TestReadmeQuickstart(SessionTestCase):
+    """The exact quickstart printed in README.md runs clean.
+
+    Guards the original break: the printed snippet once called
+    submit_answers without capture_mode and died with ValueError.
+    The block is extracted from the README and executed, so a future
+    README edit that breaks the snippet fails here, not for a stranger.
+    """
+
+    def test_readme_quickstart_block_executes(self):
+        readme = os.path.join(
+            os.path.dirname(os.path.abspath(__file__)), "..", "README.md"
+        )
+        with open(readme, encoding="utf-8") as f:
+            text = f.read()
+        start = text.index("## Quickstart")
+        fence = text.index("```python", start)
+        end = text.index("```", fence + len("```python"))
+        block = text[fence + len("```python"):end]
+        self.assertIn("capture_mode=", block)
+        namespace: dict = {}
+        cwd = os.getcwd()
+        try:
+            os.chdir(self.tmp.name)
+            exec(compile(block, "README.md quickstart", "exec"), namespace)
+        finally:
+            os.chdir(cwd)
+        # The snippet ran against ./my-memory under the temp cwd.
+        store = os.path.join(self.tmp.name, "my-memory")
+        self.assertTrue(os.path.isdir(store))
+        self.assertTrue(os.path.isfile(os.path.join(store, "work", "raw.md")))
+
+
 if __name__ == "__main__":
     unittest.main()

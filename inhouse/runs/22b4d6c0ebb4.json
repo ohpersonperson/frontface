@@ -1,0 +1,10 @@
+{
+  "job_id": "22b4d6c0ebb4",
+  "name": "metacog:ollama-reasoning.txt",
+  "status": "failed",
+  "result": null,
+  "error": "Collision targets non-load-bearing assumption: \"The server's timezone is correctly set to ET\". Only load-bearing assumptions change conclusions.",
+  "stats": {},
+  "started": 1795379289.3274229,
+  "finished": 1795379435.8318088
+}

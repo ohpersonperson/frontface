@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "5ce29c75433ae6d27ecd89b1b474fdac415c3f471f60c12332f099f177a229ef",
+  "ts": "2026-11-26T20:21:14.133380+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "76821a9b-2dbc-4e47-86b3-aae4ea82097a",
+  "input_digest": "7f7f0a1d7d68fa2455293ce5396082ce0fd48a3ee9abc7d9a164ef77dff56756",
+  "summary": {
+    "command": "capture",
+    "domain": "reference",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 First entry \u2014 tonight, in practice\n\ndomain: reference\nheading: 2026-11-26T20:21:14.133151+00:00\nbytes_written: 262\nbypassed_check: False\nentry_sha256: 8b1c9acd49b396caeb8fbfebc086752a4a8bc363eb0e0f8934cb909c5df2c207\n",
+  "artifact_path": "reference/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "76821a9b-2dbc-4e47-86b3-aae4ea82097a",
+    "envelope_id": "e47c6c2ef2e064df1ca2e50fb6e23435d303ae16029d346da4bbcd7ff7a06606"
+  },
+  "next": [
+    "memdate"
+  ]
+}

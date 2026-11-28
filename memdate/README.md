@@ -71,30 +71,42 @@ code, not just in prose:
 Zero dependencies beyond Python 3.10+.
 
 ```bash
-cd memdate
-PYTHONPATH=src python3 -m unittest discover -s tests   # 79 offline tests
-```
-
-```bash
-export PYTHONPATH=src
-python3 examples/run_local.py --root /tmp/memo init
-python3 examples/run_local.py --root /tmp/memo capture \
+pip install memdate
+memdate --root /tmp/memo init
+memdate --root /tmp/memo capture \
     --domain work --text "Acme Corp emailed: contract renews March 1." --source email
-python3 examples/run_local.py --root /tmp/memo capture \
+memdate --root /tmp/memo capture \
     --domain work --text "In summary, the deal is safe."
 # InterpretationError: Entry looks like interpretation, not capture —
 # markers found: in summary. Rewrite as raw record, or pass force=True
 # to record the bypass explicitly.
+memdate --root /tmp/memo capture \
+    --domain personal --text "Priya confirmed she handles the paperwork."
 ```
 
-Distill from a file holding your consolidated synthesis:
+Distill from files holding your consolidated synthesis — write the two
+bodies first, then distill each domain, then regenerate the index (it
+needs at least two distilled domains):
 
 ```bash
-python3 examples/run_local.py --root /tmp/memo distill --domain work \
+printf 'Acme Corp: contract renews March 1.\n' > /tmp/work-distilled.md
+printf 'Priya handles the paperwork.\n' > /tmp/personal-distilled.md
+memdate --root /tmp/memo distill --domain work \
     --file /tmp/work-distilled.md \
     --entities "Acme Corp,Priya" --informs personal \
     --questions "Does the freeze delay the paperwork?"
-python3 examples/run_local.py --root /tmp/memo index --touched work,personal
+memdate --root /tmp/memo distill --domain personal \
+    --file /tmp/personal-distilled.md \
+    --entities "Priya" --informs work
+memdate --root /tmp/memo index --touched work,personal
+```
+
+From a repo checkout the same commands run as `python -m memdate`
+(with `PYTHONPATH=src`), and the suite runs offline:
+
+```bash
+cd memdate
+PYTHONPATH=src python3 -m unittest discover -s tests   # 79 offline tests
 ```
 
 Or use it as a library:
@@ -120,7 +132,7 @@ with a reason file if it's unroutable or reads like synthesis:
 
 ```bash
 printf 'domain: work\n\nFixed the flaky test.\n' > /tmp/memo/DROP/NEW/note.md
-python3 examples/run_local.py --root /tmp/memo sweep
+memdate --root /tmp/memo sweep
 ```
 
 ## Inputs, outputs

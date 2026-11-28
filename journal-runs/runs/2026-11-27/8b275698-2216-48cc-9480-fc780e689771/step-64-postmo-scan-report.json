@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "14ca9585c7605639300bba9c38697a309d68cd0e0a9d05bc97d3c0776d16fc36",
+  "ts": "2026-11-27T04:41:33.515354+00:00",
+  "source": "postmo",
+  "kind": "scan-report",
+  "tool_version": "1.2.1",
+  "run_id": "8b275698-2216-48cc-9480-fc780e689771",
+  "input_digest": "0f696e8e2747822b549b1caae6f9a774c1d777e06b9b4a090472cc7124af2df3",
+  "summary": {
+    "softening": 0,
+    "supplied_motive": 0,
+    "verdict_words": 0,
+    "subordinators": 1,
+    "typed_corrections": 0,
+    "restatement_supplied": true,
+    "clean": false
+  },
+  "backend": null,
+  "artifact_markdown": "# Postmo scan report\n\n## Correction typing coverage (discipline 3)\n- [unmarked] ## Dream \u2014 2026-11-24\n\nI dreamed the notebook was a house, and the house was the note.\n- [unmarked] The walls were pages, and something small was eating them in the dark \u2014 not tearing, just taking, one page at a time, so quietly that the house looked whole until you leaned on a wall and your hand went through.\n- [unmarked] In the middle of the house there was a courtyard with no roof.\n- [unmarked] Rain came down through it and crossed the floor in a thin bright line, and the line wobbled.\n- [unmarked] I went to straighten it and stopped, because the wobble was the only part of the house that told the truth about where the rain came in.\n- [unmarked] I left it wobbling.\n- [unmarked] The house stayed standing, not because the walls held, but because the courtyard let the rain through instead of drowning the rooms.\n- [unmarked] When I woke, the note was still there, and the two copies of it were still there, and the wobble was a door.\n\n[D1] subordinating conjunctions: but\n     Held tensions must be parallel sentences, never 'X, but Y'.\n",
+  "artifact_path": null,
+  "prior": {
+    "tool": "meminqu",
+    "run_id": "8b275698-2216-48cc-9480-fc780e689771",
+    "envelope_id": "b44da67da07f2b33fa323906f3d4150e01d5f1f27faf19dca411cc9bfda6b87b"
+  },
+  "next": [
+    "pressit"
+  ]
+}

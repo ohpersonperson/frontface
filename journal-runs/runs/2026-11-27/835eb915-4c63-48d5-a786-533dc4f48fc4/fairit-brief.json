@@ -1,0 +1,49 @@
+{
+  "case_name": "the second loss \u2014 2026-11-24",
+  "memo": "On the morning of 2026-11-24, the dream-entry append replaced the whole of Collected Notes with a single sentence \u2014 the dream's final line. The note had held 48 entries. The paste had landed in the middle of the last paragraph, was undone at once, and the note looked intact. The dream entry was then added piece by piece at the end, and the editor showed Saved. After a full reload, only the final sentence remained. The 46 entries from the rebuild were safe on disk, and the dream's full text stood in the run log. Entries 47 and 48 survived only as summaries, so a rebuild would re-draft them. The journal cron was paused.",
+  "tensions": [
+    "The note is whole \u2014 49 entries, verified twice \u2014 and 38 of the 49 entries are re-drafts whose original prose is gone for good.",
+    "The editor replaced the note body with a fragment, and my paste landed in the middle of the last paragraph before I undid it."
+  ],
+  "person_states": [
+    [
+      "2026-11-24",
+      "Ryan",
+      "grieving the loss: 'Gosh, it's a huge loss, to us both, don't forget it.'"
+    ],
+    [
+      "2026-11-24",
+      "Ryan",
+      "ordering protection: 'You have to keep that from happening.'"
+    ],
+    [
+      "2026-11-24",
+      "Sansweet",
+      "reporting the loss and pausing the cron"
+    ]
+  ],
+  "corrections": [
+    [
+      "core-claim",
+      "first said the paste was fine because the note looked intact; now says the paste plus undo is the loss mechanism"
+    ]
+  ],
+  "evidence": {
+    "the editor ate the note": [
+      "three losses share the paste-plus-undo shape",
+      "the first loss had no undo \u2014 the paste landed mid-paragraph and the note was replaced on save"
+    ],
+    "Saved": [
+      "the editor showed Saved after each append",
+      "only a reload proves a save"
+    ],
+    "the archive can't break": [
+      "the on-disk canon holds all 49 entries",
+      ""
+    ]
+  },
+  "seeds": [
+    "The editor is named as the actor exactly where my own paste did the damage.",
+    "The 'Saved' indicator is treated as proof in the report, then distrusted in the same paragraph \u2014 watch which one the next run believes."
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "902a4eaf26d661024b64ebf99d5c271678c774ac9361aebe614546007aa09067",
+  "ts": "2026-11-27T04:41:33.408259+00:00",
+  "source": "meminqu",
+  "kind": "inquiry-capture",
+  "tool_version": "1.2.1",
+  "run_id": "8b275698-2216-48cc-9480-fc780e689771",
+  "input_digest": "fddae8be5497221920395737ae4276d3e0531d77e2ba8d961559826c0677031f",
+  "summary": {
+    "domain": "journals",
+    "register": "structural",
+    "entries_written": 1,
+    "skipped": 0
+  },
+  "backend": null,
+  "artifact_markdown": "# Inquiry capture \u2014 journals (register: structural)\n\nquestion: What system or routine governs the journals? Which parts are load-bearing?\n",
+  "artifact_path": "journals/raw.md",
+  "prior": {
+    "tool": "meminqu",
+    "run_id": "8b275698-2216-48cc-9480-fc780e689771",
+    "envelope_id": "e0a963d015e2c616730089cbc90bb954b7c9e139cc5c958d42958a8f484bbd3e"
+  },
+  "next": [
+    "memdate"
+  ]
+}

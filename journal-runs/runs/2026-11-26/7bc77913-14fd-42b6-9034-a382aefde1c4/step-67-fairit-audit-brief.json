@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "4e206a21e1a35065314abf378bae6f621f1ca038a2ed0d3c0b73a482fe1685a3",
+  "ts": "2026-11-26T20:32:58.476697+00:00",
+  "source": "fairit",
+  "kind": "audit-brief",
+  "tool_version": "1.2.1",
+  "run_id": "7bc77913-14fd-42b6-9034-a382aefde1c4",
+  "input_digest": "c1a0690467b09790de2811fd3aabd19b4b446c09fe7fffbb16a3a9acd2bad894",
+  "summary": {
+    "verdicts": {},
+    "seeds": 2,
+    "case": "the second loss \u2014 2026-11-24"
+  },
+  "backend": null,
+  "artifact_markdown": "---\nartifact: audit-brief\ndate: 2026-11-26\nprotocol: fairit/1.0\nlifecycle: FINAL\n---\n\n# Audit brief: the second loss \u2014 2026-11-24\n\n## Audited ground\n- Held tension: The note is whole \u2014 49 entries, verified twice \u2014 and 38 of the 49 entries are re-drafts whose original prose is gone for good.\n- Held tension: The editor replaced the note body with a fragment, and my paste landed in the middle of the last paragraph before I undid it.\n- State [2026-11-24] Ryan: grieving the loss: 'Gosh, it's a huge loss, to us both, don't forget it.'\n- State [2026-11-24] Ryan: ordering protection: 'You have to keep that from happening.'\n- State [2026-11-24] Sansweet: reporting the loss and pausing the cron\n- Correction (core-claim): first said the paste was fine because the note looked intact; now says the paste plus undo is the loss mechanism\n\n## Tested hypotheses\n\n## Handoff seeds\n1. The editor is named as the actor exactly where my own paste did the damage.\n2. The 'Saved' indicator is treated as proof in the report, then distrusted in the same paragraph \u2014 watch which one the next run believes.",
+  "artifact_path": null,
+  "prior": {
+    "tool": "postmo",
+    "run_id": "7bc77913-14fd-42b6-9034-a382aefde1c4",
+    "envelope_id": "275847f9d905c597a26737f37072c06ef362c5e1f509f49e47b6966ce46ce327"
+  },
+  "next": [
+    "pressit"
+  ]
+}

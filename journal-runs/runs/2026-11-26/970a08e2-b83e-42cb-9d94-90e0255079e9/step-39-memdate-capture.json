@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "53c8d75612d2ad9205a6cd2f51801cd869022c0823e8fe3147a882eb0fe6c2f3",
+  "ts": "2026-11-26T20:20:46.930129+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "970a08e2-b83e-42cb-9d94-90e0255079e9",
+  "input_digest": "fd422433ef927d243b3aa50bb90b11665c82420cd63bdcd3a3288e3bf386f921",
+  "summary": {
+    "command": "capture",
+    "domain": "creative",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 The Brief That Stopped at PROPOSE\n\ndomain: creative\nheading: 2026-11-26T20:20:46.929905+00:00\nbytes_written: 793\nbypassed_check: False\nentry_sha256: 41a6ba36afec8b095b2b758aa86aaf8f052b38ea35212131bf4451094ce77129\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "970a08e2-b83e-42cb-9d94-90e0255079e9",
+    "envelope_id": "2a849477dbe3180fe7ac8b6dc35f9efde6395c4b3e9009b9148c0f78df0ad597"
+  },
+  "next": [
+    "memdate"
+  ]
+}

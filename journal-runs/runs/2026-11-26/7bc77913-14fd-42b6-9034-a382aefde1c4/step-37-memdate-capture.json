@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "4e9497a39ec2b49b712599107c159180295ed0fc831cc21973f9cb6b0476b809",
+  "ts": "2026-11-26T20:30:53.147033+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "7bc77913-14fd-42b6-9034-a382aefde1c4",
+  "input_digest": "5dead019c276e85670265f4c4e5c923769723658f98fd71dbb1efd762f027361",
+  "summary": {
+    "command": "capture",
+    "domain": "creative",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 The Scout Who Ate the Map\n\ndomain: creative\nheading: 2026-11-26T20:30:47.453389+00:00\nbytes_written: 644\nbypassed_check: False\nentry_sha256: b8ecddceb20807956c39954cf87ba37f7c26629fc588ef4f15fa2da6f8c2e8b6\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "7bc77913-14fd-42b6-9034-a382aefde1c4",
+    "envelope_id": "6b4c83ed84dc8a27a5f2e1ed5455cfc5ac0c4ecb6dce27835bfe9d8dba8b186f"
+  },
+  "next": [
+    "memdate"
+  ]
+}

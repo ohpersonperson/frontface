@@ -99,7 +99,13 @@ class OllamaBackend:
             "prompt": user,
             "stream": False,
             "format": "json",
-            "options": {"temperature": 0.2},
+            # Bounded for small local models on a constrained VM
+            # (2026-11-22, llama3.2:1b on this VM): a 4096-token
+            # default context let one call ramble past the 300 s
+            # request timeout. 2048 context + 512 max new tokens
+            # keeps each call inside the timeout.
+            "options": {"temperature": 0.2, "num_ctx": 2048,
+                        "num_predict": 512},
         }).encode()
         req = urllib.request.Request(
             f"{self.base_url}/api/generate", data=payload,

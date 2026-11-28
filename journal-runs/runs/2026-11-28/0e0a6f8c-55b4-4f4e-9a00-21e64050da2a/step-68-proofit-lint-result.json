@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "8524b853016d80856cdd3eab80b3aa18b8274558ea2f10498453fbf142def651",
+  "ts": "2026-11-28T06:51:05.958892+00:00",
+  "source": "proofit",
+  "kind": "lint-result",
+  "tool_version": "1.2.1",
+  "run_id": "0e0a6f8c-55b4-4f4e-9a00-21e64050da2a",
+  "input_digest": "228a849e1fa4bccfe2579237ef9d42f6c74ac537509f13ee6d203bcd11fcbe71",
+  "summary": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "waived": 0,
+    "strict": false
+  },
+  "backend": null,
+  "artifact_markdown": "# Lint \u2014 runbook.md\n\nPASS: no violations \u2014 the runbook is locked down.\n",
+  "artifact_path": null,
+  "prior": {
+    "tool": "fairit",
+    "run_id": "0e0a6f8c-55b4-4f4e-9a00-21e64050da2a",
+    "envelope_id": "5a76e1ad290c4817b1b55457bc91fdf27d0f1c4464565f6df219febc564befa7"
+  },
+  "next": []
+}

@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "c05ceebb19faaef318a4dc19c7f22d5d7ec0d21dcb87fbd7cd9a9a23020f512f",
+  "ts": "2026-11-27T04:41:50.549901+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "da61cf3b-962b-4e75-8a3b-60b1dcdefd95",
+  "input_digest": "883aa7083315c908fae8547d9cd29ce8fc6c4e1232d15ac70fec6e84a4508a4e",
+  "summary": {
+    "command": "capture",
+    "domain": "creative",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 The Line That Wobbled\n\ndomain: creative\nheading: 2026-11-27T04:41:50.549646+00:00\nbytes_written: 634\nbypassed_check: False\nentry_sha256: 9c043cf841261b3baa4b0c580b31bfa1e9c5398278140fea91fbf616335f8af3\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "da61cf3b-962b-4e75-8a3b-60b1dcdefd95",
+    "envelope_id": "8701456ad7f9f7ce4534f69b4c1342c191d59f20dc824ee20fe23d5d1aec3102"
+  },
+  "next": [
+    "memdate"
+  ]
+}

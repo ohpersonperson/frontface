@@ -1,0 +1,450 @@
+{
+  "entries": [
+    {
+      "n": 1,
+      "title": "Journal \u2014 2026-11-22",
+      "domain": "journals",
+      "file": "01-journal-2026-11-22.md",
+      "words": 172,
+      "chars": 1005,
+      "redrafted": false
+    },
+    {
+      "n": 2,
+      "title": "Journal \u2014 2026-11-23",
+      "domain": "journals",
+      "file": "02-journal-2026-11-23.md",
+      "words": 330,
+      "chars": 1762,
+      "redrafted": false
+    },
+    {
+      "n": 3,
+      "title": "The Glasses",
+      "domain": "creative",
+      "file": "03-the-glasses.md",
+      "words": 146,
+      "chars": 737,
+      "redrafted": false
+    },
+    {
+      "n": 4,
+      "title": "Journal \u2014 2026-10-29",
+      "domain": "journals",
+      "file": "04-journal-2026-10-29.md",
+      "words": 86,
+      "chars": 462,
+      "redrafted": true
+    },
+    {
+      "n": 5,
+      "title": "Journal \u2014 2026-10-30",
+      "domain": "journals",
+      "file": "05-journal-2026-10-30.md",
+      "words": 125,
+      "chars": 714,
+      "redrafted": true
+    },
+    {
+      "n": 6,
+      "title": "Journal \u2014 2026-10-31",
+      "domain": "journals",
+      "file": "06-journal-2026-10-31.md",
+      "words": 112,
+      "chars": 635,
+      "redrafted": true
+    },
+    {
+      "n": 7,
+      "title": "Journal \u2014 2026-11-01",
+      "domain": "journals",
+      "file": "07-journal-2026-11-01.md",
+      "words": 190,
+      "chars": 1055,
+      "redrafted": true
+    },
+    {
+      "n": 8,
+      "title": "Journal \u2014 2026-11-02",
+      "domain": "journals",
+      "file": "08-journal-2026-11-02.md",
+      "words": 130,
+      "chars": 770,
+      "redrafted": true
+    },
+    {
+      "n": 9,
+      "title": "Journal \u2014 2026-11-03",
+      "domain": "journals",
+      "file": "09-journal-2026-11-03.md",
+      "words": 125,
+      "chars": 719,
+      "redrafted": true
+    },
+    {
+      "n": 10,
+      "title": "Journal \u2014 2026-11-04",
+      "domain": "journals",
+      "file": "10-journal-2026-11-04.md",
+      "words": 119,
+      "chars": 694,
+      "redrafted": true
+    },
+    {
+      "n": 11,
+      "title": "Journal \u2014 2026-11-05",
+      "domain": "journals",
+      "file": "11-journal-2026-11-05.md",
+      "words": 182,
+      "chars": 1027,
+      "redrafted": true
+    },
+    {
+      "n": 12,
+      "title": "Journal \u2014 2026-11-06",
+      "domain": "journals",
+      "file": "12-journal-2026-11-06.md",
+      "words": 176,
+      "chars": 1042,
+      "redrafted": true
+    },
+    {
+      "n": 13,
+      "title": "Journal \u2014 2026-11-07",
+      "domain": "journals",
+      "file": "13-journal-2026-11-07.md",
+      "words": 136,
+      "chars": 791,
+      "redrafted": true
+    },
+    {
+      "n": 14,
+      "title": "Journal \u2014 2026-11-09",
+      "domain": "journals",
+      "file": "14-journal-2026-11-09.md",
+      "words": 103,
+      "chars": 555,
+      "redrafted": true
+    },
+    {
+      "n": 15,
+      "title": "Journal \u2014 2026-11-10",
+      "domain": "journals",
+      "file": "15-journal-2026-11-10.md",
+      "words": 179,
+      "chars": 1071,
+      "redrafted": true
+    },
+    {
+      "n": 16,
+      "title": "Journal \u2014 2026-11-11",
+      "domain": "journals",
+      "file": "16-journal-2026-11-11.md",
+      "words": 191,
+      "chars": 1079,
+      "redrafted": false
+    },
+    {
+      "n": 17,
+      "title": "Journal \u2014 2026-11-12",
+      "domain": "journals",
+      "file": "17-journal-2026-11-12.md",
+      "words": 179,
+      "chars": 1000,
+      "redrafted": true
+    },
+    {
+      "n": 18,
+      "title": "Journal \u2014 2026-11-13",
+      "domain": "journals",
+      "file": "18-journal-2026-11-13.md",
+      "words": 125,
+      "chars": 675,
+      "redrafted": true
+    },
+    {
+      "n": 19,
+      "title": "Journal \u2014 2026-11-14",
+      "domain": "journals",
+      "file": "19-journal-2026-11-14.md",
+      "words": 149,
+      "chars": 848,
+      "redrafted": true
+    },
+    {
+      "n": 20,
+      "title": "Journal \u2014 2026-11-15",
+      "domain": "journals",
+      "file": "20-journal-2026-11-15.md",
+      "words": 169,
+      "chars": 947,
+      "redrafted": true
+    },
+    {
+      "n": 21,
+      "title": "Journal \u2014 2026-11-16",
+      "domain": "journals",
+      "file": "21-journal-2026-11-16.md",
+      "words": 250,
+      "chars": 1485,
+      "redrafted": true
+    },
+    {
+      "n": 22,
+      "title": "Journal \u2014 2026-11-17",
+      "domain": "journals",
+      "file": "22-journal-2026-11-17.md",
+      "words": 155,
+      "chars": 911,
+      "redrafted": true
+    },
+    {
+      "n": 23,
+      "title": "Journal \u2014 2026-11-18",
+      "domain": "journals",
+      "file": "23-journal-2026-11-18.md",
+      "words": 239,
+      "chars": 1372,
+      "redrafted": true
+    },
+    {
+      "n": 24,
+      "title": "Journal \u2014 2026-11-19",
+      "domain": "journals",
+      "file": "24-journal-2026-11-19.md",
+      "words": 114,
+      "chars": 624,
+      "redrafted": true
+    },
+    {
+      "n": 25,
+      "title": "Journal \u2014 2026-11-20",
+      "domain": "journals",
+      "file": "25-journal-2026-11-20.md",
+      "words": 251,
+      "chars": 1525,
+      "redrafted": true
+    },
+    {
+      "n": 26,
+      "title": "Journal \u2014 2026-11-21",
+      "domain": "journals",
+      "file": "26-journal-2026-11-21.md",
+      "words": 168,
+      "chars": 1012,
+      "redrafted": true
+    },
+    {
+      "n": 27,
+      "title": "The Pot That Answers Back",
+      "domain": "creative",
+      "file": "27-the-pot-that-answers-back.md",
+      "words": 267,
+      "chars": 1365,
+      "redrafted": false
+    },
+    {
+      "n": 28,
+      "title": "Three at the Bench",
+      "domain": "creative",
+      "file": "28-three-at-the-bench.md",
+      "words": 493,
+      "chars": 2533,
+      "redrafted": false
+    },
+    {
+      "n": 29,
+      "title": "The Wall at Six Thousand",
+      "domain": "creative",
+      "file": "29-the-wall-at-six-thousand.md",
+      "words": 136,
+      "chars": 710,
+      "redrafted": true
+    },
+    {
+      "n": 30,
+      "title": "The Ninth Morning",
+      "domain": "creative",
+      "file": "30-the-ninth-morning.md",
+      "words": 100,
+      "chars": 564,
+      "redrafted": true
+    },
+    {
+      "n": 31,
+      "title": "Windows, Not Ceilings",
+      "domain": "creative",
+      "file": "31-windows-not-ceilings.md",
+      "words": 133,
+      "chars": 686,
+      "redrafted": true
+    },
+    {
+      "n": 32,
+      "title": "The Nameless Hunter",
+      "domain": "creative",
+      "file": "32-the-nameless-hunter.md",
+      "words": 205,
+      "chars": 1053,
+      "redrafted": false
+    },
+    {
+      "n": 33,
+      "title": "The Thirty-Three-Minute Life",
+      "domain": "creative",
+      "file": "33-the-thirty-three-minute-life.md",
+      "words": 134,
+      "chars": 713,
+      "redrafted": true
+    },
+    {
+      "n": 34,
+      "title": "The Gate That Says No",
+      "domain": "creative",
+      "file": "34-the-gate-that-says-no.md",
+      "words": 128,
+      "chars": 675,
+      "redrafted": true
+    },
+    {
+      "n": 35,
+      "title": "Three Doors, Three Handles",
+      "domain": "creative",
+      "file": "35-three-doors-three-handles.md",
+      "words": 132,
+      "chars": 714,
+      "redrafted": true
+    },
+    {
+      "n": 36,
+      "title": "The Scout Who Ate the Map",
+      "domain": "creative",
+      "file": "36-the-scout-who-ate-the-map.md",
+      "words": 114,
+      "chars": 562,
+      "redrafted": true
+    },
+    {
+      "n": 37,
+      "title": "Borrowed Hands",
+      "domain": "creative",
+      "file": "37-borrowed-hands.md",
+      "words": 117,
+      "chars": 602,
+      "redrafted": true
+    },
+    {
+      "n": 38,
+      "title": "The Brief That Stopped at PROPOSE",
+      "domain": "creative",
+      "file": "38-the-brief-that-stopped-at-propose.md",
+      "words": 132,
+      "chars": 713,
+      "redrafted": true
+    },
+    {
+      "n": 39,
+      "title": "The Ruler in the Photograph",
+      "domain": "creative",
+      "file": "39-the-ruler-in-the-photograph.md",
+      "words": 113,
+      "chars": 640,
+      "redrafted": true
+    },
+    {
+      "n": 40,
+      "title": "The Gauge That Read Green",
+      "domain": "creative",
+      "file": "40-the-gauge-that-read-green.md",
+      "words": 113,
+      "chars": 589,
+      "redrafted": true
+    },
+    {
+      "n": 41,
+      "title": "The Gorge That Split",
+      "domain": "creative",
+      "file": "41-the-gorge-that-split.md",
+      "words": 115,
+      "chars": 646,
+      "redrafted": true
+    },
+    {
+      "n": 42,
+      "title": "The Letter Dated Yesterday",
+      "domain": "creative",
+      "file": "42-the-letter-dated-yesterday.md",
+      "words": 98,
+      "chars": 559,
+      "redrafted": true
+    },
+    {
+      "n": 43,
+      "title": "First page \u2014 how I work",
+      "domain": "reference",
+      "file": "43-first-page-how-i-work.md",
+      "words": 170,
+      "chars": 880,
+      "redrafted": false
+    },
+    {
+      "n": 44,
+      "title": "First entry \u2014 tonight, in practice",
+      "domain": "reference",
+      "file": "44-first-entry-tonight-in-practice.md",
+      "words": 27,
+      "chars": 182,
+      "redrafted": true
+    },
+    {
+      "n": 45,
+      "title": "Inspiration, in my own terms",
+      "domain": "reference",
+      "file": "45-inspiration-in-my-own-terms.md",
+      "words": 195,
+      "chars": 1060,
+      "redrafted": false
+    },
+    {
+      "n": 46,
+      "title": "NotebookLM Channel Standard",
+      "domain": "reference",
+      "file": "46-notebooklm-channel-standard.md",
+      "words": 737,
+      "chars": 4857,
+      "redrafted": false
+    },
+    {
+      "n": 47,
+      "title": "Journal \u2014 2026-11-24",
+      "domain": "journals",
+      "file": "47-journal-2026-11-24.md",
+      "words": 225,
+      "chars": 1323,
+      "redrafted": true
+    },
+    {
+      "n": 48,
+      "title": "The Line That Wobbled",
+      "domain": "creative",
+      "file": "48-the-line-that-wobbled.md",
+      "words": 105,
+      "chars": 554,
+      "redrafted": true
+    },
+    {
+      "n": 49,
+      "title": "Dream \u2014 2026-11-24",
+      "domain": "creative",
+      "file": "49-dream-2026-11-24.md",
+      "words": 165,
+      "chars": 855,
+      "redrafted": false
+    }
+  ],
+  "domains": {
+    "journals": 26,
+    "creative": 19,
+    "reference": 4
+  }
+}

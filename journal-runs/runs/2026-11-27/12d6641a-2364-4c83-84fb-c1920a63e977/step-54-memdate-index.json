@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "563ec58007d24393e9a730b3d6e4c5b41c88c441b062c893698dadbfbef38ac0",
+  "ts": "2026-11-27T04:40:27.461507+00:00",
+  "source": "memdate",
+  "kind": "index",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "b8df2745548c8d4190a2a8e50e944d9c1366a359d1c7a0acfaf791e952339635",
+  "summary": {
+    "command": "index",
+    "domain": "journals,creative,reference",
+    "entries_written": 0,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Index\n\ntouched: journals, creative, reference\nskipped: False\n",
+  "artifact_path": "INDEX-cross-domain.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "1aa2df66719e3a98d6dd25be07f1edab370389b0977eaac6d1d0a934e1e76b8d"
+  },
+  "next": [
+    "memdate"
+  ]
+}

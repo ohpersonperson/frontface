@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "2036c9dd3344bc0f1270b34c02edb4e9bdafb0d0cc1e68bfbddef4f5bb6734c3",
+  "ts": "2026-11-26T20:20:46.952612+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "970a08e2-b83e-42cb-9d94-90e0255079e9",
+  "input_digest": "0ada256947ec34c9f3f03307765afceb06b7ae352e3bbe96124578cd29fc1a3d",
+  "summary": {
+    "command": "capture",
+    "domain": "creative",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 The Gorge That Split\n\ndomain: creative\nheading: 2026-11-26T20:20:46.952398+00:00\nbytes_written: 726\nbypassed_check: False\nentry_sha256: 7c1bd2ac1b13d50c011301182d369f975925c01428b3e840ecb860858f32a96c\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "970a08e2-b83e-42cb-9d94-90e0255079e9",
+    "envelope_id": "6ec353913f34d170a27cea3e825509383c2c9969487e82c145443f08221997d8"
+  },
+  "next": [
+    "memdate"
+  ]
+}

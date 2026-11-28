@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "133262f32b95e7eec4a99c017d6fca3ea22d5c73c915013674ac8fb371cd115b",
+  "ts": "2026-11-28T06:50:35.939083+00:00",
+  "source": "memdate",
+  "kind": "capture",
+  "tool_version": "1.2.1",
+  "run_id": "0517d691-c6f1-469c-855d-27baec9ac77f",
+  "input_digest": "cd03256e3f37b593960e7b68e2b4754f69c3fada4e70c719b251d5cc0c989057",
+  "summary": {
+    "command": "capture",
+    "domain": "creative",
+    "entries_written": 1,
+    "files_touched": 1
+  },
+  "backend": null,
+  "artifact_markdown": "# Capture \u2014 The Letter Dated Yesterday\n\ndomain: creative\nheading: 2026-11-28T06:50:35.938868+00:00\nbytes_written: 639\nbypassed_check: False\nentry_sha256: 5322b9471fda1ede98aa36f34e7b1bbe8abc24cc9f343789a7bd2014de5442de\n",
+  "artifact_path": "creative/raw.md",
+  "prior": {
+    "tool": "memdate",
+    "run_id": "0517d691-c6f1-469c-855d-27baec9ac77f",
+    "envelope_id": "c8706fb1dd89d1c369654dff04f74925beda5f65419ea585ccd4e28c46c9706c"
+  },
+  "next": [
+    "memdate"
+  ]
+}

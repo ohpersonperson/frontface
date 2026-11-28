@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "ba827741da080e275cb3ac5884daf7d1fb3dcc16f326fb7364e17ff40fb014e3",
+  "ts": "2026-11-26T20:20:47.136350+00:00",
+  "source": "meminqu",
+  "kind": "inquiry-capture",
+  "tool_version": "1.2.1",
+  "run_id": "970a08e2-b83e-42cb-9d94-90e0255079e9",
+  "input_digest": "33be38b5d76b325cd7fc74e31730be61a8717bc887dbb479b4497c3f42b6d6e6",
+  "summary": {
+    "domain": "journals",
+    "register": "reflective",
+    "entries_written": 1,
+    "skipped": 0
+  },
+  "backend": null,
+  "artifact_markdown": "# Inquiry capture \u2014 journals (register: reflective)\n\nquestion: What has been sitting in the back of your mind about the journals?\n",
+  "artifact_path": "journals/raw.md",
+  "prior": {
+    "tool": "meminqu",
+    "run_id": "970a08e2-b83e-42cb-9d94-90e0255079e9",
+    "envelope_id": "c2717295cc21dc097cb88d0283d4f3f5be10dc289a804f76f4ffb581e0183b15"
+  },
+  "next": [
+    "memdate"
+  ]
+}

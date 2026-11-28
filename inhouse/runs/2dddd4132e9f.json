@@ -1,0 +1,76 @@
+{
+  "job_id": "2dddd4132e9f",
+  "name": "metacog:ollama-reasoning.txt",
+  "status": "done",
+  "result": {
+    "record": {
+      "stand_down": false,
+      "triggers": [
+        "stakes",
+        "confidence-without-evidence"
+      ],
+      "trigger_findings": [
+        "Model reported trigger 'stakes', which the operator did not claim.",
+        "Model reported trigger 'confidence-without-evidence', which the operator did not claim."
+      ],
+      "countermodel": {
+        "text": "Premise: The standup cron runs daily at 07:39 ET. Premise: No brief was ever late or withheld. Evidence: This month's logs show the cron running at 07:39 ET. Mechanism: The cron is a scheduled task that runs at a fixed time. Instead, the countermodel argues that the cron could be affected by system delays, network issues, or other external factors. Rather than being reliable, the delivery might be inconsistent.",
+        "strength": "strong",
+        "flags": []
+      },
+      "assumptions": [
+        {
+          "text": "The standup cron runs daily at 07:39 ET",
+          "kind": "load-bearing"
+        },
+        {
+          "text": "No brief was ever late or withheld",
+          "kind": "load-bearing"
+        }
+      ],
+      "collisions": [
+        {
+          "assumption": "The standup cron runs daily at 07:39 ET",
+          "attack": "The cron could be affected by system delays, network issues, or other external factors.",
+          "result": "weakened"
+        },
+        {
+          "assumption": "No brief was ever late or withheld",
+          "attack": "There could be external factors that caused the brief to be late or withheld.",
+          "result": "weakened"
+        }
+      ],
+      "confidence_before": 90,
+      "confidence_after": 70,
+      "confidence_delta": -20,
+      "demotions": [
+        "The conclusion is weakened"
+      ],
+      "surprise": "The countermodel introduces external factors that could affect the cron's reliability."
+    },
+    "rendered": "---\nartifact: collision-record\ndate: 2026-11-22\nprotocol: metacog/1.0\nlifecycle: INITIAL\n---\n\n# Collision Record\n\nTrigger thresholds tripped: stakes, confidence-without-evidence\n\n## Countermodel\n\nStrength: strong\n\nPremise: The standup cron runs daily at 07:39 ET. Premise: No brief was ever late or withheld. Evidence: This month's logs show the cron running at 07:39 ET. Mechanism: The cron is a scheduled task that runs at a fixed time. Instead, the countermodel argues that the cron could be affected by system delays, network issues, or other external factors. Rather than being reliable, the delivery might be inconsistent.\n\n## Load-Bearing Assumptions\n\n- [load-bearing] The standup cron runs daily at 07:39 ET\n  - collision: weakened\n  - attack: The cron could be affected by system delays, network issues, or other external factors.\n- [load-bearing] No brief was ever late or withheld\n  - collision: weakened\n  - attack: There could be external factors that caused the brief to be late or withheld.\n\n## Confidence\n\nBefore: 90 \u2192 After: 70 (delta -20)\n\n## Demotions\n\n- The conclusion is weakened\n\n## Surprise\n\nThe countermodel introduces external factors that could affect the cron's reliability.\n"
+  },
+  "error": null,
+  "stats": {
+    "stand_down": false,
+    "triggers": [
+      "stakes",
+      "confidence-without-evidence"
+    ],
+    "assumptions": 2,
+    "collisions": 2,
+    "confidence_before": 90,
+    "confidence_after": 70,
+    "backend": {
+      "wall_s": 126.5,
+      "prompt_tokens": 727,
+      "completion_tokens": 314,
+      "tok_s": 2.48,
+      "reasoning_chars": 0,
+      "content_chars": 1216,
+      "finish_reason": "stop"
+    }
+  },
+  "started": 1795379722.3288825,
+  "finished": 1795379849.0361838
+}

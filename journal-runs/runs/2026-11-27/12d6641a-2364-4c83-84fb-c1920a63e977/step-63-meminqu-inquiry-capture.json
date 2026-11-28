@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "c7d0e96862c8feac3eb7a3a4b97c994a03a2bfe82f604baecfc18f4b5286f6c6",
+  "ts": "2026-11-27T04:40:27.538105+00:00",
+  "source": "meminqu",
+  "kind": "inquiry-capture",
+  "tool_version": "1.2.1",
+  "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+  "input_digest": "9ed0e3eeb50f1abc9e75fcdb979b8c02f9690fce325d1cb8b0c4d85725411197",
+  "summary": {
+    "domain": "reference",
+    "register": "reflective",
+    "entries_written": 1,
+    "skipped": 0
+  },
+  "backend": null,
+  "artifact_markdown": "# Inquiry capture \u2014 reference (register: reflective)\n\nquestion: What does the reference domain feel like from the inside this week?\n",
+  "artifact_path": "reference/raw.md",
+  "prior": {
+    "tool": "meminqu",
+    "run_id": "12d6641a-2364-4c83-84fb-c1920a63e977",
+    "envelope_id": "75e886ca2ce0446cc3e765255000713f678a8a5a2e751f210f2fada0ea99e3e5"
+  },
+  "next": [
+    "memdate"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "a9fb20ea34dd38a8b54d6206bd4f57e5b70d3ffcfd51acb6aa1e0e6d6a6e8af7",
+  "ts": "2026-11-27T04:04:08.694629+00:00",
+  "source": "flashy",
+  "kind": "mission-state",
+  "tool_version": "1.2.1",
+  "run_id": "03104627-9398-4cc7-ba5f-a255315b8a23",
+  "input_digest": "c3a4db625b84fb3775849eba77ea1dfd8d0f6c2edb4fb823ae4b586d4bca6486",
+  "summary": {
+    "state": "LOCKED",
+    "milestones_done": 0,
+    "milestones_total": 13,
+    "gates_passed": 0,
+    "gates_failed": 0,
+    "drift_flags": 0
+  },
+  "backend": null,
+  "artifact_markdown": "# Mission locked\n\nRun the second batch \u2014 one new journal entry, Journal \u2014 2026-11-26 \u2014 through the frontface modules, memdate store in Drive\n\nMilestones: 13.",
+  "artifact_path": null,
+  "prior": null,
+  "next": [
+    "memdate"
+  ]
+}

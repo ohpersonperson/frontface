@@ -4,6 +4,8 @@
 Usage:
     python3 examples/run_local.py reasoning.txt            # stub backend (demo)
     python3 examples/run_local.py reasoning.txt --ollama   # local Ollama
+    python3 examples/run_local.py reasoning.txt --inhouse  # in-house Heretic,
+                                                            # queued, slow, valid JSON
     OPENROUTER_API_KEY=... OPENROUTER_MODEL="model-id" \
         python3 examples/run_local.py reasoning.txt --openrouter
 
@@ -66,12 +68,19 @@ def main() -> int:
     ap.add_argument("input", help="Reasoning file (CONCLUSION/REASONING/EVIDENCE/CONFIDENCE).")
     ap.add_argument("--ollama", action="store_true", help="Use local Ollama backend.")
     ap.add_argument("--openrouter", action="store_true", help="Use OpenRouter backend.")
+    ap.add_argument("--inhouse", action="store_true",
+                    help="Use the in-house layer-loading backend (local Heretic).")
     ap.add_argument("--model", default=None, help="Model id (ollama/openrouter).")
     args = ap.parse_args()
 
     from metacog import backends as _b  # noqa: F401  (keeps CLI slim)
 
-    if args.ollama:
+    if args.inhouse:
+        import sys as _sys
+        _sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
+        from inhouse.layerload import LayerLoadBackend
+        backend = LayerLoadBackend(max_tokens=768)
+    elif args.ollama:
         from metacog import OllamaBackend
         backend = OllamaBackend(model=args.model or "llama3.1")
     elif args.openrouter:

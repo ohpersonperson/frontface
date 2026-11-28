@@ -1,0 +1,7 @@
+CONCLUSION: The in-house Heretic backend on this VM is useful for frontface engine calls.
+REASONING: Heretic loads on this VM and generates at about 2 tokens per second, and the /no_think prefix stops Qwen3 thinking from burning the token budget, so the model emits JSON instead of reasoning. A pressit call completed in 386 seconds with valid JSON, 2 takes, 1 collision, and 4 keys. The 8b model does not fit this VM, but the 4b Heretic does, and the job queue lets slow calls finish instead of timing out. The remaining risk is speed: at 2 tokens per second a long call takes minutes, and a user waiting for an interactive answer will not wait.
+EVIDENCE: Pressit via the in-house backend: 1296 prompt tokens, 695 completion tokens, 385.7 s wall, 0 reasoning chars, valid JSON.
+EVIDENCE: Think probe variant C (/no_think + enable_thinking False): 7 tokens, 0 reasoning chars, content "Hello!".
+EVIDENCE: The same Heretic file on the S20 runs at 9.4 tokens per second with a working chat loop.
+EVIDENCE: llama3.2:1b on this VM generated at 1.8 tokens per second and pressit timed out twice at 300 s.
+CONFIDENCE: 65

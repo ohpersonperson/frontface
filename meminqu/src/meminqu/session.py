@@ -19,6 +19,7 @@ try:
         MemoryConfig,
         StorageAdapter,
         capture,
+        default_adapter,
     )
 except ImportError as exc:  # pragma: no cover - dependency wiring
     raise ImportError(
@@ -139,8 +140,27 @@ class InterviewSession:
 
     # -- completion -----------------------------------------------------
 
+    def _store_has_entries(self) -> list[str]:
+        """Cycle domains whose raw.md already holds entries.
+
+        Presence only, not a count: the report needs to say whether
+        the store is empty, not how full it is. Cheap ``exists`` checks
+        against the session adapter (or a default adapter for the
+        config root); a missing root reads as no entries.
+        """
+        store = self.adapter or default_adapter(self.config.root)
+        return [
+            d for d in self.domains if store.exists(f"{d}/raw.md")
+        ]
+
     def completion_report(self) -> dict:
-        """Structured report: what was captured, where, what was skipped."""
+        """Structured report: what was captured, where, what was skipped.
+
+        ``store_has_entries`` names the cycle domains whose raw.md
+        already holds entries — from this session or any earlier one.
+        It is what keeps a fresh session over a full store from
+        reporting as if the store were empty.
+        """
         return {
             "domains_captured": sorted(self._captured),
             "paths": {d: r.path for d, r in sorted(self._captured.items())},
@@ -149,11 +169,19 @@ class InterviewSession:
                 d for d in self.domains
                 if d not in self._captured and d not in self._skipped
             ],
+            "store_has_entries": self._store_has_entries(),
             "next_actions": ["continue", "deepen a domain", "distill", "exit"],
         }
 
     def render_report(self) -> str:
-        """Human-readable completion report."""
+        """Human-readable completion report.
+
+        Every line is scoped to this session: "nothing captured"
+        means nothing captured *in this session*, never that the
+        store is empty. Domains the store already holds entries in
+        are named, so a fresh session over a full store cannot read
+        as an empty one.
+        """
         report = self.completion_report()
         lines = ["Interview complete.", ""]
         if report["domains_captured"]:
@@ -161,11 +189,22 @@ class InterviewSession:
             for d in report["domains_captured"]:
                 lines.append(f"  - {d}: {report['paths'][d]}")
         else:
-            lines.append("Nothing captured.")
+            lines.append("Nothing captured in this session.")
+        prior = [
+            d for d in report["store_has_entries"]
+            if d not in report["domains_captured"]
+        ]
+        if prior:
+            lines.append(
+                "Store already holds entries in: " + ", ".join(prior) + "."
+            )
         if report["domains_skipped"]:
             lines.append("Skipped: " + ", ".join(report["domains_skipped"]))
         if report["domains_untouched"]:
-            lines.append("Untouched: " + ", ".join(report["domains_untouched"]))
+            lines.append(
+                "Untouched in this session: "
+                + ", ".join(report["domains_untouched"])
+            )
         lines.append("")
         lines.append(
             "Next: " + " / ".join(report["next_actions"]) + "."
