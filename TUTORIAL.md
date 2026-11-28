@@ -140,7 +140,7 @@ PYTHONPATH=src python3 -m unittest discover -s tests   # 55 offline tests
 
 ## 10. The ledger (documented, not part of the walkthrough)
 
-Six tools (pressit, proofit, flashy, metacog, fairit, postmo) keep a local append-only ledger at `~/.frontface/<tool>/ledger.jsonl`: one record per run — timestamps, counts, verdicts, confidence deltas. It never stores your input text, only a SHA-256 digest of it. Opt out with `FRONTFACE_NO_LEDGER=1`, or move it with `FRONTFACE_LEDGER_DIR=/path`.
+Six tools (pressit, proofit, flashy, metacog, fairit, postmo) keep a local append-only ledger at `~/.frontface/<tool>/ledger.jsonl`: one record per run — timestamps, counts, verdicts, confidence deltas. It never stores your input text, only a SHA-256 digest of it. Opt out with `FRONTFACE_NO_LEDGER=1`, or move it with `FRONTFACE_LEDGER_DIR=/path`. With the ledger off, nothing is recorded — no audit trail for your runs.
 
 ## Troubleshooting
 
