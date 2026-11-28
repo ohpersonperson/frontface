@@ -20,7 +20,7 @@ from .config import MemoryConfig
 from .distill import ARTIFACT as DISTILL_ARTIFACT, read_distilled
 
 ARTIFACT = "memdate-cross-domain-index"
-PROTOCOL_VERSION = "memdate/1.2.2"
+PROTOCOL_VERSION = "memdate/2.0.0"
 INDEX_PATH = "INDEX-cross-domain.md"
 
 
@@ -78,7 +78,6 @@ def regenerate_index(
     config: MemoryConfig,
     touched: list[str],
     *,
-    today: str | None = None,
     adapter: StorageAdapter | None = None,
 ) -> IndexResult:
     """Rebuild INDEX-cross-domain.md from every domain's distilled.md.
@@ -156,8 +155,9 @@ def regenerate_index(
             detail = "; ".join(f"{d}: {n}" for d, n in sorted(per_domain.items()))
             hot.append(f"[tension] {entity}: differing status notes — {detail}")
 
-    # 6. Write.
-    day = today or date.today().isoformat()
+    # 6. Write. P4 (step 6): the index date is always the clock's
+    # today — the `today` override was removed in 2.0.0.
+    day = date.today().isoformat()
     lifecycle = "FINAL" if not questions else "ITERATIVE"
     lines: list[str] = []
     lines.append("# Cross-domain index")
@@ -211,6 +211,7 @@ def regenerate_index(
     doc = fm.render({
         "artifact": ARTIFACT,
         "date": day,
+        "date_source": "clock",
         "protocol": PROTOCOL_VERSION,
         "lifecycle": lifecycle,
     }) + "\n".join(lines)

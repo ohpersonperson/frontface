@@ -87,6 +87,16 @@ class RawEntry:
     timestamp: str
     provenance: Provenance
     body: str
+    # Tiered decay (design v1.2 §2.2): the kind stamped at capture
+    # time, the named sub-fact for composite bullets, and the evidence
+    # linkage fields. Unstamped (pre-v2) entries read kind "unknown".
+    kind: str = "unknown"
+    sub_fact: str | None = None
+    confirms: str | None = None
+    revives: str | None = None
+    restored_from: str | None = None
+    # Full SHA-256 hex of the entry body (entry_digest(body)).
+    digest: str = ""
 
 
 def entry_digest(body: str) -> str:
@@ -133,11 +143,19 @@ def parse_raw_entries(raw_text: str) -> list[RawEntry]:
             if prov_match
             else Provenance.OBSERVED  # pre-v2 entries carry no stamp
         )
+        fields = _parse_header_fields(rest)
+        body = "\n".join(current_chunk).strip()
         entries.append(
             RawEntry(
                 timestamp=stamp,
                 provenance=prov,
-                body="\n".join(current_chunk).strip(),
+                body=body,
+                kind=fields.get("kind", "unknown"),
+                sub_fact=fields.get("sub_fact"),
+                confirms=fields.get("confirms"),
+                revives=fields.get("revives"),
+                restored_from=fields.get("restored_from"),
+                digest=entry_digest(body),
             )
         )
         current_header, current_rest, current_chunk = None, "", []
@@ -154,67 +172,211 @@ def parse_raw_entries(raw_text: str) -> list[RawEntry]:
     return entries
 
 
+# Header fields ride after the timestamp, separated by " — ".
+# A kind stamp may carry a parenthetical ("kind: unknown (import,
+# unclassified)"); the first word is the kind.
+_FIELD_PREFIXES = (
+    "kind:",
+    "sub-fact:",
+    "confirms:",
+    "revives:",
+    "restored-from:",
+)
+
+
+def _parse_header_fields(rest: str) -> dict[str, str]:
+    """Parse the `` — ``-separated fields of an entry header.
+
+    Unknown fields are ignored (forward-compatible: the P6 import
+    stamp ``imported, original: <date>`` rides here too).
+    """
+    found: dict[str, str] = {}
+    for part in rest.split(" — "):
+        part = part.strip()
+        for prefix in _FIELD_PREFIXES:
+            if part.startswith(prefix):
+                value = part[len(prefix):].strip()
+                key = prefix[:-1].replace("-", "_")
+                if key == "kind":
+                    # First word only: "unknown (import, unclassified)".
+                    value = value.split()[0] if value.split() else value
+                elif key == "confirms":
+                    # "abc123 (strong, judged by op)" -> the digest short.
+                    value = value.split()[0] if value.split() else value
+                found[key] = value
+                break
+    return found
+
+
 def verify_promotion(
     config: MemoryConfig,
     body: str,
     *,
     adapter: StorageAdapter | None = None,
+    context: str = "promotion",
+    target_digest: str | None = None,
 ) -> list[Citation]:
     """Lint every citation in ``body`` against the cited raw.md.
 
-    Returns the verified citations (provenance filled as SAID). Raises
-    ``PromotionError`` on the first citation that does not verify:
-    unknown domain, missing cited entry, digest mismatch (forged), or
-    a cited entry whose provenance is not SAID. A body with no
-    citations returns ``[]``.
+    Two contexts, one verifier (design v1.2 §3.4) — distinct duties:
+
+    - ``context="promotion"`` (default, unchanged behavior): the
+      citation must name a capture that exists in ``raw.md`` with a
+      matching digest, and the cited capture's provenance must be
+      SAID. A forged citation (digest mismatch), a missing citation,
+      or a citation to a PASTED/OBSERVED entry refuses the distill
+      run. A body with no citations returns ``[]``.
+    - ``context="evidence"``: ``body`` must carry exactly one
+      citation, and ``target_digest`` is required — the verifier
+      cannot check a target it is not given, and a call with it
+      omitted is refused. It checks that the citation names a capture
+      that exists in ``raw.md`` with a matching digest, AND that the
+      target fact digest exists in the store (raw entries across all
+      domains). It does NOT check provenance: a restatement recorded
+      in an OBSERVED log is still a restatement, and an evidence
+      record may cite a capture of any provenance. A citation to a
+      nonexistent capture, a digest mismatch, or a nonexistent target
+      fact refuses the recording. The SAID-only rule belongs to
+      promotion, not to evidence, and the two contexts are not
+      confused.
     """
     store = adapter or default_adapter(config.root)
-    verified: list[Citation] = []
-    for cit in parse_citations(body):
-        try:
-            domain = config.require_domain(cit.domain)
-        except ConfigError as exc:
+    if context not in ("promotion", "evidence"):
+        raise PromotionError(
+            f"Unknown verify context {context!r}: use 'promotion' or "
+            f"'evidence'."
+        )
+    citations = parse_citations(body)
+    if context == "evidence":
+        if target_digest is None:
             raise PromotionError(
-                f"Citation {cit.raw!r} cites unknown domain {cit.domain!r}."
-            ) from exc
-        raw_text = store.read(f"{domain}/raw.md")
-        if raw_text is None:
-            raise PromotionError(
-                f"Citation {cit.raw!r}: no raw.md for domain {domain!r} — "
-                f"the cited capture is missing."
+                "verify_promotion(context='evidence') requires "
+                "target_digest — the verifier cannot check a target "
+                "it is not given."
             )
-        matches = [e for e in parse_raw_entries(raw_text)
-                   if e.timestamp == cit.timestamp]
-        if not matches:
+        if len(citations) != 1:
             raise PromotionError(
-                f"Citation {cit.raw!r}: no capture at {cit.timestamp} in "
-                f"domain {domain!r} — the cited capture is missing."
+                f"Evidence verification takes exactly one citation, "
+                f"found {len(citations)}."
             )
-        short = cit.digest_short.lower()
-        digest_matches = [
-            e for e in matches
-            if entry_digest(e.body).startswith(short)
+        cit = citations[0]
+        _verify_citing_capture(config, cit, store)
+        if fact_exists(config, target_digest, adapter=store) is None:
+            raise PromotionError(
+                f"Evidence target {target_digest!r} does not exist in "
+                f"the store — the fact the evidence is about is not "
+                f"there."
+            )
+        return [
+            Citation(
+                raw=cit.raw,
+                domain=cit.domain,
+                timestamp=cit.timestamp,
+                digest_short=cit.digest_short,
+                provenance=_citing_provenance(config, cit, store),
+            )
         ]
-        if not digest_matches:
-            raise PromotionError(
-                f"Citation {cit.raw!r}: digest mismatch — the cited words "
-                f"do not match the capture at {cit.timestamp} (forged "
-                f"citation)."
-            )
-        said = [e for e in digest_matches if e.provenance is Provenance.SAID]
-        if not said:
+    verified: list[Citation] = []
+    for cit in citations:
+        _verify_citing_capture(config, cit, store)
+        said = _citing_provenance(config, cit, store)
+        if said is not Provenance.SAID:
             raise PromotionError(
                 f"Citation {cit.raw!r}: the cited capture is "
-                f"{digest_matches[0].provenance.value}, not SAID — a rule "
-                f"may only rest on a SAID capture."
+                f"{said.value}, not SAID — a rule may only rest on a "
+                f"SAID capture."
             )
         verified.append(
             Citation(
                 raw=cit.raw,
-                domain=domain,
+                domain=cit.domain,
                 timestamp=cit.timestamp,
                 digest_short=cit.digest_short,
                 provenance=Provenance.SAID,
             )
         )
     return verified
+
+
+def _verify_citing_capture(
+    config: MemoryConfig,
+    cit: Citation,
+    store: StorageAdapter,
+) -> None:
+    """Check the citing capture exists with a matching digest.
+
+    Raises ``PromotionError`` on unknown domain, missing raw.md,
+    missing capture at the timestamp, or digest mismatch. Does NOT
+    check provenance (that is the caller's context to decide).
+    """
+    try:
+        domain = config.require_domain(cit.domain)
+    except ConfigError as exc:
+        raise PromotionError(
+            f"Citation {cit.raw!r} cites unknown domain {cit.domain!r}."
+        ) from exc
+    raw_text = store.read(f"{domain}/raw.md")
+    if raw_text is None:
+        raise PromotionError(
+            f"Citation {cit.raw!r}: no raw.md for domain {domain!r} — "
+            f"the cited capture is missing."
+        )
+    matches = [e for e in parse_raw_entries(raw_text)
+               if e.timestamp == cit.timestamp]
+    if not matches:
+        raise PromotionError(
+            f"Citation {cit.raw!r}: no capture at {cit.timestamp} in "
+            f"domain {domain!r} — the cited capture is missing."
+        )
+    short = cit.digest_short.lower()
+    if not any(e.digest.startswith(short) for e in matches):
+        raise PromotionError(
+            f"Citation {cit.raw!r}: digest mismatch — the cited words "
+            f"do not match the capture at {cit.timestamp} (forged "
+            f"citation)."
+        )
+
+
+def _citing_provenance(
+    config: MemoryConfig,
+    cit: Citation,
+    store: StorageAdapter,
+) -> Provenance:
+    """Provenance of the capture a verified citation names."""
+    domain = config.require_domain(cit.domain)
+    raw_text = store.read(f"{domain}/raw.md") or ""
+    short = cit.digest_short.lower()
+    for entry in parse_raw_entries(raw_text):
+        if entry.timestamp == cit.timestamp and entry.digest.startswith(short):
+            return entry.provenance
+    return Provenance.OBSERVED  # unreachable after _verify_citing_capture
+
+
+def fact_exists(
+    config: MemoryConfig,
+    digest: str,
+    *,
+    adapter: StorageAdapter | None = None,
+) -> str | None:
+    """Return the full digest of a fact in the store, or None.
+
+    Searches raw entries across all configured domains for an entry
+    whose digest matches ``digest`` — a full 64-hex digest or a short
+    prefix of at least 7 hex chars (the citation convention). The
+    store is raw.md: raw is append-only and never edited, so a fact
+    that was ever captured is still there, archived or not.
+    """
+    store = adapter or default_adapter(config.root)
+    want = digest.strip().lower()
+    if len(want) < MIN_SHORT_DIGEST_LEN or not all(
+        c in "0123456789abcdef" for c in want
+    ):
+        return None
+    for domain in config.domains:
+        raw_text = store.read(f"{domain}/raw.md")
+        if raw_text is None:
+            continue
+        for entry in parse_raw_entries(raw_text):
+            if entry.digest.startswith(want):
+                return entry.digest
+    return None

@@ -15,7 +15,16 @@ from dataclasses import dataclass, field
 # Neutral defaults. Nothing Ryan-specific ships here.
 DEFAULT_DOMAINS = ("personal", "work", "projects", "reference", "misc")
 
-# Heuristic markers of interpretation inside a capture entry.
+# Tiered-decay config keys (design v1.2 §4.6, adopted on the delegation).
+# line_budget = 250; decay_days_state = 30 (judgment call on a
+# strong-only max of 4 days). decay_days_event is ABSENT by design —
+# the event clock is not set (interim = state clock; 7 days stays a
+# labeled guess, not a config key). There is no decay_days_unknown:
+# unknown never archives by default; unknown_clock = "state" is an
+# explicit per-store opt-in, refused until a kind-pass-complete
+# receipt exists (see evidence.set_unknown_clock / dream()).
+LINE_BUDGET = 250
+DECAY_DAYS_STATE = 30
 # CAPTURE preserves; these phrases suggest the entry is synthesizing.
 DEFAULT_INTERPRETATION_MARKERS = (
     "in summary",
@@ -45,12 +54,30 @@ class MemoryConfig:
     domains: tuple[str, ...] = DEFAULT_DOMAINS
     interpretation_markers: tuple[str, ...] = DEFAULT_INTERPRETATION_MARKERS
     drop_subdirs: tuple[str, ...] = DROP_SUBDIRS
+    # Tiered decay (design v1.2 §4.6). line_budget is the trigger; the
+    # tiers are the selection rule. decay_days_event is deliberately
+    # absent (see the module note above); unknown_clock defaults to
+    # "never" and may be set to "state" only after the kind pass is
+    # complete (evidence.set_unknown_clock enforces the receipt).
+    line_budget: int = LINE_BUDGET
+    decay_days_state: int = DECAY_DAYS_STATE
+    unknown_clock: str = "never"
+    kind_required: bool = False
 
     def __post_init__(self) -> None:
         if not self.root:
             raise ConfigError("Memory root must not be empty.")
         if not self.domains:
             raise ConfigError("Domain list must not be empty.")
+        if self.line_budget <= 0:
+            raise ConfigError("line_budget must be positive.")
+        if self.decay_days_state <= 0:
+            raise ConfigError("decay_days_state must be positive.")
+        if self.unknown_clock not in ("never", "state"):
+            raise ConfigError(
+                f"unknown_clock must be 'never' or 'state', not "
+                f"{self.unknown_clock!r}."
+            )
         seen: set[str] = set()
         for d in self.domains:
             name = d.strip()
@@ -74,6 +101,10 @@ class MemoryConfig:
             interpretation_markers=tuple(
                 data.get("interpretation_markers", DEFAULT_INTERPRETATION_MARKERS)
             ),
+            line_budget=int(data.get("line_budget", LINE_BUDGET)),
+            decay_days_state=int(data.get("decay_days_state", DECAY_DAYS_STATE)),
+            unknown_clock=str(data.get("unknown_clock", "never")),
+            kind_required=bool(data.get("kind_required", False)),
         )
 
     @classmethod

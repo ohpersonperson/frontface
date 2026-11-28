@@ -2,6 +2,7 @@
 
 import tempfile
 import unittest
+from datetime import datetime, timezone
 
 from memdate import frontmatter as fm
 from memdate.adapters import LocalFilesystemAdapter, StorageAdapter
@@ -43,12 +44,20 @@ class DistillTests(unittest.TestCase):
 
     def test_distill_writes_provenance_frontmatter(self):
         result = distill(self.cfg, "work", "Consolidated: two notes exist.",
-                         today="2026-09-24", adapter=self.store)
+                         adapter=self.store)
         text = self.store.read("work/distilled.md")
         fields, body = fm.split(text)
         self.assertEqual(fields["artifact"], ARTIFACT)
         self.assertEqual(fields["domain"], "work")
-        self.assertEqual(fields["date"], "2026-09-24")
+        # P4 (step 6): the date is always clock-sourced — it parses as
+        # an offset-aware ISO-8601 timestamp within a minute of now,
+        # and the frontmatter says so.
+        self.assertEqual(fields["date_source"], "clock")
+        stamped = datetime.fromisoformat(str(fields["date"]))
+        self.assertIsNotNone(stamped.tzinfo)
+        self.assertLess(
+            abs((datetime.now(timezone.utc) - stamped).total_seconds()), 60
+        )
         self.assertIn("protocol", fields)
         self.assertEqual(fields["lifecycle"], "ITERATIVE")
         self.assertIn("Consolidated: two notes exist.", body)

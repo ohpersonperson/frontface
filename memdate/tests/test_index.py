@@ -31,7 +31,7 @@ class IndexTests(unittest.TestCase):
 
     def _seed(self, domain, body, **kw):
         capture(self.cfg, domain, f"seed note for {domain}", adapter=self.store)
-        return distill(self.cfg, domain, body, today="2026-09-24",
+        return distill(self.cfg, domain, body,
                        adapter=self.store, **kw)
 
     def test_single_domain_distill_skips_index(self):
@@ -152,10 +152,10 @@ class IndexTests(unittest.TestCase):
         # Regenerating twice with no new distills produces identical output.
         self._seed("work", "Work body.", entities=["Acme Corp"])
         self._seed("personal", "Personal body.", entities=["Acme Corp"])
-        regenerate_index(self.cfg, ["work", "personal"], today="2026-09-24",
+        regenerate_index(self.cfg, ["work", "personal"],
                          adapter=self.store)
         first = self.store.read(INDEX_PATH)
-        regenerate_index(self.cfg, ["work", "personal"], today="2026-09-24",
+        regenerate_index(self.cfg, ["work", "personal"],
                          adapter=self.store)
         self.assertEqual(first, self.store.read(INDEX_PATH))
 
