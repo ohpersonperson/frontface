@@ -12,6 +12,10 @@ EXAMPLES = os.path.join(PKG, "examples")
 # Isolate the ledger: CLI test runs must not touch the user's real ledger.
 ENV = dict(os.environ, PYTHONPATH=os.path.join(PKG, "src"),
            FRONTFACE_LEDGER_DIR=tempfile.mkdtemp(prefix="proofit-cli-test-"))
+# Isolate the CLI runs from the ambient opt-out: with FRONTFACE_NO_LEDGER=1
+# the ledger records nothing, so test_ledger_records_waiver_metadata would
+# read an empty ledger (R3-1). The opt-out itself is covered by test_ledger.py.
+ENV.pop("FRONTFACE_NO_LEDGER", None)
 
 
 def run_cli(*args):
@@ -200,6 +204,8 @@ class TestWaiverCLI(unittest.TestCase):
         from proofit.ledger import Ledger
         os.environ["FRONTFACE_LEDGER_DIR"] = ENV["FRONTFACE_LEDGER_DIR"]
         records = Ledger("proofit").read()
+        self.assertTrue(records,
+                        "ledger empty — the ledger must be on for this test")
         rec = records[-1]
         self.assertEqual(rec["event"], "lint")
         summary = rec["summary"]
