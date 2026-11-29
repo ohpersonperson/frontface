@@ -19,6 +19,48 @@ history. The mechanism is the whole product.
 skill-suite, MIT. What changed is documented in CHANGELOG.md — the
 decoupling record.)*
 
+## 60 seconds
+
+Zero dependencies beyond Python 3.10+. Start with the library — there's a small CLI too (`init`, `capture`, `distill`, `index`, `sweep`), but this is the product:
+
+```bash
+pip install memdate meminqu
+```
+
+```python
+from memdate import (MemoryConfig, default_adapter, ensure_layout,
+                     capture, distill, regenerate_index, InterpretationError)
+
+cfg = MemoryConfig(root="/tmp/memo")
+store = default_adapter(cfg.root)
+ensure_layout(cfg, adapter=store)
+
+capture(cfg, "work", "Acme Corp emailed: contract renews March 1.", source="email", adapter=store)
+capture(cfg, "work", "Priya moved the deploy to Thursday 10:00.", source="chat", adapter=store)
+
+try:
+    capture(cfg, "work", "In summary, the deal is safe.", adapter=store)
+except InterpretationError as e:
+    print(e)  # Entry looks like interpretation, not capture
+
+capture(cfg, "personal", "Dentist appointment moved to Friday 9:00.", source="email", adapter=store)
+
+distill(cfg, "work", "Acme contract renews March 1; deploy moved to Thursday 10:00.",
+        entities=["Acme Corp", "Priya"], informs=["personal"],
+        open_questions=["Does the freeze delay the paperwork?"],
+        lifecycle="ITERATIVE", adapter=store)
+distill(cfg, "personal", "Dentist appointment moved to Friday 9:00.",
+        entities=[], lifecycle="ITERATIVE", adapter=store)
+regenerate_index(cfg, ["work", "personal"], adapter=store)
+```
+
+Open `/tmp/memo/work/raw.md`, `/tmp/memo/work/distilled.md`, and
+`/tmp/memo/INDEX-cross-domain.md` side by side — that is the whole product.
+
+Two things the quickstart doesn't show: `read_distilled` and `read_index`
+return `(frontmatter_dict, body)` tuples, and meminqu's `render_report()`
+covers the session only, not the whole store.
+
 ## What it does
 
 A memory store is a directory:
