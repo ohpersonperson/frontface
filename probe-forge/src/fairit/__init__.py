@@ -66,4 +66,4 @@ __all__ = [
     "to_envelope", "verify_envelope", "write_envelope",
 ]
 
-__version__ = "1.2.1"
+__version__ = "1.2.2"
