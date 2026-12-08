@@ -1,16 +1,17 @@
 # Frontface cold-start tutorial (Spine 5, revised 2026-12-08)
 
-Zero-assumption walkthrough for a stranger with Python 3.10+ and git. Built only from material verified against the repo source and live runs — every command below was run from the repo at HEAD `cbcbfc4`, and every name, enum, and count was checked against the code, not against a summary.
+Zero-assumption walkthrough for a stranger with Python 3.10+ and git. Built only from material verified against the repo source and live runs — every command below was run from a fresh clone of the repo, and every name, enum, and count was checked against the code, not against a summary.
 
 Revised 2026-12-08 for the frontface-docs-and-examples goal, steps 1–5:
 pressable fields and the thin-input stop (new §10), code-checked names
 (new §10), the harness and receipt ledger first (new §1), the two-seat
 verification bar (§12), and the missing raw-text record, named honestly
 (§12). Test counts re-verified the same day from a fresh GitHub clone
-(HEAD `6efbea0`): 64, 55 + 5 subtests, 52 + 5, 79, 87, 86, 123, 51 —
-597 passed plus 10 subtests. Note: the working copy on disk has more
-tests (1042) from unpushed local work — a stranger cloning from
-GitHub gets 597, and this tutorial quotes what the stranger gets.
+of the default branch (HEAD `d7035bd`): 68, 61 + 5 subtests,
+60 + 5, 208, 91, 90, 123, 59 — 760 passed plus 10 subtests.
+Note: the working copy on disk has more tests (1042) from unpushed
+local work — a stranger cloning from GitHub gets 760, and this
+tutorial quotes what the stranger gets.
 Nothing here needs an account, a key, or an install — except the
 last engine section, which says so up front.
 
@@ -73,16 +74,18 @@ cat /tmp/ff-tutorial-ledger/proofit/ledger.jsonl
 ```
 
 ```text
-{"ts": "2026-12-08T10:52:58.813970+00:00", "tool": "proofit", "tool_version": "1.0.0", "event": "lint", "summary": {"passed": true, "violations": 0, "by_rule": {}, "waivers": 0, "waivers_valid": 0, "waived_violations": 0, "waiver_rules": [], "waiver_detail": []}, "input_digest": "6da604d73fb0a3da0cd324297f8fd195f45203710e2452646b98b799fb483f28"}
+{"ts": "2026-12-08T14:04:25.288074+00:00", "tool": "proofit", "tool_version": "1.2.2", "event": "lint", "summary": {"passed": true, "violations": 0, "by_rule": {}, "waivers": 0, "waivers_valid": 0, "waived_violations": 0, "waiver_rules": [], "waiver_detail": []}, "input_digest": "6da604d73fb0a3da0cd324297f8fd195f45203710e2452646b98b799fb483f28"}
 ```
 
 That is what a receipt looks like: a timestamp, the tool and its
 version, the event, a summary of counts — and an `input_digest`,
-not the runbook text. (`tool_version` reads `1.0.0` here because
-that is the `__version__` in the cloned source; the wheel on PyPI
-is 1.2.2 and `pyproject.toml` says 1.2.1 — the bump lives in the
-packaging, not in `__init__.py`. That drift is a repo wart, not
-your mistake, and not something this tutorial hides.) If you can
+not the runbook text. (`tool_version` reads `1.2.2` here — the `__version__` in the
+cloned source, `pyproject.toml`, and the wheel on PyPI all agree.
+An earlier draft of this tutorial showed `1.0.0` there: the source
+used to lag the packaging, a repo wart fixed on 2026-12-08 when the
+default branch moved to `main`. If a receipt ever shows a version
+that does not match what you installed, that mismatch is real signal,
+not your mistake.) If you can
 read that line, the harness is live. Every section after this one assumes it is. Go back to the
 repo root before the next section:
 
@@ -104,10 +107,11 @@ PYTHONPATH="meminqu/src:memdate/src" python3 -m pytest meminqu/tests/ -q
 ```
 
 Expect eight green summaries, one per package, in this order —
-verified 2026-12-08 from a fresh GitHub clone (HEAD `6efbea0`):
-pressit 64, metacog 55 passed + 5 subtests, flashy 52 passed + 5
-subtests, memdate 79, fairit 87, postmo 86, proofit 123, meminqu 51
-— 597 passed plus 10 subtests in total. If any step is not green,
+verified 2026-12-08 from a fresh GitHub clone of the default
+branch (HEAD `d7035bd`): pressit 68, metacog 61 passed + 5
+subtests, flashy 60 passed + 5 subtests, memdate 208 passed
+(2 skipped), fairit 91, postmo 90, proofit 123, meminqu 59
+— 760 passed plus 10 subtests in total. If any step is not green,
 stop — the rest of this tutorial assumes a green tree.
 
 ## 3. The map (read this before you type `cd`)
