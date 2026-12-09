@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fairit — audit a memo in your browser</title>
+<style>
+  body { font-family: monospace; max-width: 720px; margin: 1em auto; padding: 0 1em; }
+  textarea, input[type=text] { width: 100%; box-sizing: border-box; font-family: monospace; }
+  textarea { height: 120px; }
+  pre { white-space: pre-wrap; background: #f4f1ea; padding: 1em; border: 1px solid #ccc; }
+  button { font-family: monospace; font-size: 1em; padding: .4em 1em; margin: .5em .5em .5em 0; }
+  .note { color: #555; font-size: .9em; }
+  .badge { font-weight: bold; }
+  #status { font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>fairit — audit a memo</h1>
+<p>fairit tests shield vocabulary in a memo against the ground you supply: held tensions, person states, typed corrections, and discriminating evidence per phrase. It runs fully in your browser via Pyodide — no server, no key, nothing leaves the page. First load downloads the Pyodide runtime (~10MB) once.</p>
+<p class="note"><a href="../">← pressit</a> · <a href="../proofit/">proofit →</a></p>
+<p id="status">loading pyodide…</p>
+<p><label><input type="checkbox" id="noleger"> Do not record this run</label> <span class="note">(unchecked: this run is recorded in the ledger, digests only — never the memo text)</span></p>
+
+<h2>See a finished result first — no download needed</h2>
+<p class="note">Canned result: the vendor memo below, audited with fairit 1.2.2 on 2026-11-22. Press "scan and test" once the page is ready for the live version.</p>
+<pre>---
+artifact: audit-brief
+date: 2026-11-22
+protocol: fairit/1.0
+lifecycle: FINAL
+---
+
+# Audit brief: vendor Q3 delivery miss
+
+## Audited ground
+- Held tension: The contract promised delivery September 1. Nothing was delivered by October.
+- Held tension: The memo says the team is committed to excellence. No named person takes responsibility for the miss.
+- State [2026-08-15] vendor PM: assuring: 'on track for September'
+- State [2026-10-03] vendor PM: deflecting: memo issued, no new date
+- Correction (core-claim): first said scoping was complete; now says it failed
+
+## Tested hypotheses
+
+Candidate evasion: the phrase 'circle back' may function as evasion
+Best-supported hypothesis: H-obfuscation
+Discriminating evidence:
+  - [H-obfuscation | operator-paraphrase] used to end the paragraph about the miss without giving a new date
+  (none)
+Key mechanisms:
+  (none)
+
+Candidate evasion: the phrase 'leverage' may function as evasion
+Best-supported hypothesis: insufficient-evidence
+Discriminating evidence:
+  (none)
+Key mechanisms:
+  (none)
+Remaining questions:
+  - What evidence would distinguish obfuscation from genuine use here?
+
+Candidate evasion: the phrase 'mistakes were made' may function as evasion
+Best-supported hypothesis: H-obfuscation
+Discriminating evidence:
+  - [H-obfuscation | operator-paraphrase] the passive phrasing names no actor; internal emails name the PM who cut scoping short
+  (none)
+Key mechanisms:
+  (none)
+
+Candidate evasion: the phrase 'going forward' may function as evasion
+Best-supported hypothesis: insufficient-evidence
+Discriminating evidence:
+  (none)
+Key mechanisms:
+  (none)
+Remaining questions:
+  - What evidence would distinguish obfuscation from genuine use here?
+
+## Handoff seeds
+1. The vendor is managing the relationship, not the delivery: language erases actors exactly where accountability would attach.
+2. The 'learnings' frame converts a missed contract into process improvement — watch whether a new date ever appears.
+
+## Evidence tags
+- [corporate] 'circle back' -> H-obfuscation -> OBFUSCATION
+- [corporate] 'leverage' -> insufficient-evidence -> CLAIM
+- [bureaucratic] 'mistakes were made' -> H-obfuscation -> OBFUSCATION
+- [bureaucratic] 'going forward' -> insufficient-evidence -> CLAIM
+
+## Gate stand-downs
+- Gate stand-down: looks_category_only gate declined for phrase 'used to end the paragraph about the miss without giving a new date': tripwire result=False — phrase passed as evidence. The gate was consulted; this warning is the audit record.
+- Gate stand-down: looks_category_only gate declined for phrase 'the passive phrasing names no actor; internal emails name the PM who cut scoping short': tripwire result=False — phrase passed as evidence. The gate was consulted; this warning is the audit record.</pre>
+
+<h2>1. The memo</h2>
+<textarea id="memo">Regarding the Q3 deliverables: mistakes were made in the scoping phase. We're going to circle back with stakeholders and leverage our learnings going forward. The team remains committed to excellence.</textarea><br>
+<label>case name: <input type="text" id="casename" value="vendor Q3 delivery miss"></label>
+
+<h2>2. The ground</h2>
+<p class="note">Held tensions — one per line, parallel sentences, never "X, but Y".</p>
+<textarea id="tensions" style="height:60px">The contract promised delivery September 1. Nothing was delivered by October.
+The memo says the team is committed to excellence. No named person takes responsibility for the miss.</textarea>
+<p class="note">Person states — one per line, as <code>date | who | state</code>.</p>
+<textarea id="states" style="height:60px">2026-08-15 | vendor PM | assuring: 'on track for September'
+2026-10-03 | vendor PM | deflecting: memo issued, no new date</textarea>
+<p class="note">Typed corrections — one per line, as <code>detail | sentence</code> or <code>core-claim | sentence</code>.</p>
+<textarea id="corrections" style="height:40px">core-claim | first said scoping was complete; now says it failed</textarea>
+
+<h2>3. Discriminating evidence per phrase</h2>
+<p class="note">One per line, as <code>phrase | evidence for obfuscation | evidence for genuine</code>. Either side may be empty — a phrase with no evidence either way gets insufficient-evidence, never a conviction on detection alone.</p>
+<textarea id="evidence" style="height:80px">mistakes were made | the passive phrasing names no actor; internal emails name the PM who cut scoping short |
+circle back | used to end the paragraph about the miss without giving a new date |
+going forward | |</textarea>
+
+<h2>4. Handoff seeds</h2>
+<p class="note">2–3 handoff frames, one per line. They feed the pressit interrogation, they are not conclusions.</p>
+<textarea id="seeds" style="height:60px">The vendor is managing the relationship, not the delivery: language erases actors exactly where accountability would attach.
+The 'learnings' frame converts a missed contract into process improvement — watch whether a new date ever appears.</textarea><br>
+<button id="example" disabled>load example</button>
+<button id="run" disabled>scan and test</button>
+<p class="badge">backend: none — pure local code, no model, no network</p>
+<pre id="out">the audit brief lands here.</pre>
+<button id="copy" disabled>copy as markdown</button>
+<button id="download" disabled>download .md</button>
+<button id="send" disabled>send seeds to pressit</button>
+<details id="envwrap" style="display:none">
+<summary>envelope for this run</summary>
+<pre id="env">—</pre>
+</details>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script>
+let pyodide = null;
+let lastOutput = "";
+let lastSeeds = [];
+const statusEl = document.getElementById('status');
+const set = (t) => statusEl.textContent = t;
+
+const BOOT = `
+import os
+if NO_LEDGER:
+    os.environ["FRONTFACE_NO_LEDGER"] = "1"
+import micropip
+await micropip.install("frontface-fairit==1.2.2")
+from fairit import __version__
+print("fairit", __version__, "ready")
+`;
+
+const DORUN = `
+import json
+import warnings
+from fairit import (
+    AuditBrief, Correction, GroundMap, HeldTension, PersonState,
+    evidence_tag_for, scan_and_test, to_envelope,
+)
+tensions = [line.strip() for line in TENSIONS.splitlines() if line.strip()]
+states = []
+for line in STATES.splitlines():
+    parts = [p.strip() for p in line.split("|")]
+    if len(parts) == 3 and all(parts):
+        states.append(PersonState(parts[0], parts[1], parts[2]))
+corrections = []
+for line in CORRECTIONS.splitlines():
+    parts = [p.strip() for p in line.split("|", 1)]
+    if len(parts) == 2 and all(parts):
+        corrections.append(Correction(parts[0], parts[1]))
+evidence = {}
+for line in EVIDENCE.splitlines():
+    parts = [p.strip() for p in line.split("|")]
+    if parts and parts[0]:
+        evidence[parts[0]] = [
+            parts[1] if len(parts) > 1 else "",
+            parts[2] if len(parts) > 2 else "",
+        ]
+ground = GroundMap(
+    tensions=[HeldTension(t) for t in tensions],
+    person_states=states,
+    corrections=corrections,
+)
+with warnings.catch_warnings(record=True) as caught:
+    warnings.simplefilter("always")
+    flags = scan_and_test(MEMO, evidence)
+    stand_downs = [str(w.message) for w in caught if "gate declined" in str(w.message)]
+brief = AuditBrief(
+    case_name=CASE_NAME or "memo audit",
+    ground=ground,
+    records=[f.record for f in flags],
+    seeds=[s.strip() for s in SEEDS.splitlines() if s.strip()],
+)
+env = to_envelope(
+    brief,
+    input_data={
+        "memo": MEMO,
+        "tensions": tensions,
+        "person_states": [[s.when, s.person, s.state] for s in states],
+        "corrections": [[c.kind, c.text] for c in corrections],
+        "evidence": evidence,
+    },
+)
+lines = [brief.render(), "", "## Evidence tags"]
+for f in flags:
+    lines.append(
+        "- [%s] %r -> %s -> %s" % (
+            f.dialect, f.phrase, f.record.verdict,
+            evidence_tag_for(f.record),
+        )
+    )
+if stand_downs:
+    lines.append("")
+    lines.append("## Gate stand-downs")
+    for msg in stand_downs:
+        lines.append("- Gate stand-down: " + msg)
+RESULT = "\\n".join(lines)
+ENVELOPE_JSON = json.dumps(env, indent=2)
+SEEDS_JSON = json.dumps(brief.seeds)
+`;
+
+const EXAMPLE = {
+  memo: "Regarding the Q3 deliverables: mistakes were made in the scoping phase. We're going to circle back with stakeholders and leverage our learnings going forward. The team remains committed to excellence.",
+  casename: "vendor Q3 delivery miss",
+  tensions: "The contract promised delivery September 1. Nothing was delivered by October.\nThe memo says the team is committed to excellence. No named person takes responsibility for the miss.",
+  states: "2026-08-15 | vendor PM | assuring: 'on track for September'\n2026-10-03 | vendor PM | deflecting: memo issued, no new date",
+  corrections: "core-claim | first said scoping was complete; now says it failed",
+  evidence: "mistakes were made | the passive phrasing names no actor; internal emails name the PM who cut scoping short |\ncircle back | used to end the paragraph about the miss without giving a new date |\ngoing forward | |",
+  seeds: "The vendor is managing the relationship, not the delivery: language erases actors exactly where accountability would attach.\nThe 'learnings' frame converts a missed contract into process improvement — watch whether a new date ever appears."
+};
+
+async function boot() {
+  try {
+    set("loading pyodide runtime…");
+    pyodide = await loadPyodide();
+    set("loading micropip…");
+    await pyodide.loadPackage("micropip");
+    pyodide.globals.set("NO_LEDGER", document.getElementById('noleger').checked);
+    set("installing frontface-fairit 1.2.2 from PyPI…");
+    await pyodide.runPythonAsync(BOOT);
+    const ver = await pyodide.runPythonAsync("from fairit import __version__\n__version__");
+    set("ready. fairit " + ver + " is running in this page.");
+    document.getElementById('run').disabled = false;
+    document.getElementById('example').disabled = false;
+  } catch (e) {
+    set("boot failed: " + e.message);
+  }
+}
+
+document.getElementById('example').onclick = () => {
+  for (const [id, key] of [["memo", "memo"], ["casename", "casename"], ["tensions", "tensions"], ["states", "states"], ["corrections", "corrections"], ["evidence", "evidence"], ["seeds", "seeds"]]) {
+    document.getElementById(id).value = EXAMPLE[key];
+  }
+  document.getElementById('out').textContent = "vendor memo example loaded — scan and test it.";
+};
+
+document.getElementById('run').onclick = async () => {
+  const out = document.getElementById('out');
+  out.textContent = "scanning…";
+  try {
+    pyodide.globals.set("MEMO", document.getElementById('memo').value);
+    pyodide.globals.set("CASE_NAME", document.getElementById('casename').value);
+    pyodide.globals.set("TENSIONS", document.getElementById('tensions').value);
+    pyodide.globals.set("STATES", document.getElementById('states').value);
+    pyodide.globals.set("CORRECTIONS", document.getElementById('corrections').value);
+    pyodide.globals.set("EVIDENCE", document.getElementById('evidence').value);
+    pyodide.globals.set("SEEDS", document.getElementById('seeds').value);
+    await pyodide.runPythonAsync(DORUN);
+    lastOutput = pyodide.globals.get("RESULT");
+    lastSeeds = JSON.parse(pyodide.globals.get("SEEDS_JSON"));
+    out.textContent = lastOutput;
+    document.getElementById('env').textContent = pyodide.globals.get("ENVELOPE_JSON");
+    document.getElementById('envwrap').style.display = "";
+    document.getElementById('copy').disabled = false;
+    document.getElementById('download').disabled = false;
+    document.getElementById('send').disabled = false;
+  } catch (e) { out.textContent = "error: " + e.message; }
+};
+
+document.getElementById('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText(lastOutput); } catch (e) { /* clipboard unavailable */ }
+};
+
+document.getElementById('download').onclick = () => {
+  const blob = new Blob([lastOutput], {type: "text/markdown"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "fairit-audit-brief.md";
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+
+document.getElementById('send').onclick = () => {
+  // Chain A as a button: opens the pressit card with the field prefilled
+  // from the seeds. It does not run pressit silently.
+  const field = lastSeeds.join(" ");
+  location.href = "../?field=" + encodeURIComponent(field);
+};
+
+boot();
+</script>
+</body>
+</html>

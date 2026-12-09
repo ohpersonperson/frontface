@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>postmo — scan an audit draft in your browser</title>
+<style>
+  body { font-family: monospace; max-width: 720px; margin: 1em auto; padding: 0 1em; }
+  textarea, input[type=text] { width: 100%; box-sizing: border-box; font-family: monospace; }
+  textarea { height: 120px; }
+  pre { white-space: pre-wrap; background: #f4f1ea; padding: 1em; border: 1px solid #ccc; }
+  button { font-family: monospace; font-size: 1em; padding: .4em 1em; margin: .5em .5em .5em 0; }
+  .note { color: #555; font-size: .9em; }
+  .badge { font-weight: bold; }
+  #status { font-weight: bold; }
+  .twocol { display: flex; gap: 1em; }
+  .twocol > div { flex: 1; }
+</style>
+</head>
+<body>
+<h1>postmo — scan an audit draft</h1>
+<p>postmo lints an audit draft against five disciplines: parallel held tensions, no verdict words, typed corrections, no supplied motive, no softening. It is a linter, not a gate — a dirty draft is a successful scan. It runs fully in your browser via Pyodide — no server, no key, nothing leaves the page. First load downloads the Pyodide runtime (~10MB) once.</p>
+<p class="note"><a href="../fairit/">← fairit</a> · <a href="../">pressit →</a></p>
+<p id="status">loading pyodide…</p>
+<p><label><input type="checkbox" id="noleger"> Do not record this run</label> <span class="note">(unchecked: this run is recorded in the ledger, digests only — never the draft text)</span></p>
+
+<h2>See a finished result first — no download needed</h2>
+<p class="note">Canned result: the bad draft below with its restatement, scanned with postmo 1.2.2 on 2026-11-22. Press "lint draft" once the page is ready for the live version.</p>
+<pre># Postmo scan report
+
+## Correction typing coverage (discipline 3)
+- [unmarked] He's a liar, that's the truth of it.
+- [unmarked] He tackled you because he panicked, but I adored him anyway.
+- [untyped candidate] (marker: 'actually') Actually the whole thing was basically a misunderstanding.
+
+[D1] subordinating conjunctions: but
+     Held tensions must be parallel sentences, never 'X, but Y'.
+
+[D2] permanent-label language: liar
+     -> He's a liar, that's the truth of it.
+     REVIEW: verdict word — the teller's word (their CLAIM) or the auditor's verdict?
+
+[D3] untyped correction candidate (marker: 'actually'):
+     -> Actually the whole thing was basically a misunderstanding.
+     Type as detail or core-claim, or drop it.
+
+[D4] supplied motive (flag):
+     -> He tackled you because he panicked, but I adored him anyway.
+     No attribution marker — the teller didn't state this why.
+
+[D5] softening [tidy-restatement]:
+     Restatement uses a tidying phrase: "So what you're saying is".
+
+[D5] softening [ambivalence-resolved]:
+     Restatement resolves ambivalence: 'The real feeling'.
+
+
+held, not resolved — the record never resolves; the scan finds, the operator decides.</pre>
+
+<div class="twocol">
+<div>
+<h2>1. The draft</h2>
+<textarea id="draft">He's a liar, that's the truth of it. He tackled you because he panicked, but I adored him anyway. Actually the whole thing was basically a misunderstanding.</textarea>
+</div>
+<div>
+<h2>2. The restatement</h2>
+<p class="note">Optional, side-by-side — D5 needs both visible. Without one: "softening not checked", not "no softening found".</p>
+<textarea id="restatement">So what you're saying is it was all a mistake really. The real feeling underneath is just frustration.</textarea>
+</div>
+</div>
+<p class="note">Typed corrections — one per line, as <code>detail: sentence</code> or <code>core-claim: sentence</code>. Malformed lines are skipped, not silently fixed.</p>
+<textarea id="typed" style="height:40px"></textarea><br>
+<label><input type="radio" name="mode" value="lint" checked> lint draft</label>
+<label><input type="radio" name="mode" value="record"> new audit record</label>
+<span class="note">(record mode renders the AuditRecord built from this scan — held, not resolved. There is no "parse existing record" mode: the library has no record parser, and this page will not offer a fake one.)</span><br>
+<button id="example" disabled>load example</button>
+<button id="run" disabled>lint draft</button>
+<p class="badge">backend: none — pure local code, no model, no network</p>
+<pre id="out">the scan report lands here.</pre>
+<button id="copy" disabled>copy as markdown</button>
+<button id="download" disabled>download .md</button>
+<details id="envwrap" style="display:none">
+<summary>envelope for this run</summary>
+<pre id="env">—</pre>
+</details>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script>
+let pyodide = null;
+let lastOutput = "";
+const statusEl = document.getElementById('status');
+const set = (t) => statusEl.textContent = t;
+
+const BOOT = `
+import os
+if NO_LEDGER:
+    os.environ["FRONTFACE_NO_LEDGER"] = "1"
+import micropip
+await micropip.install("frontface-postmo==1.2.2")
+from postmo import __version__
+print("postmo", __version__, "ready")
+`;
+
+const DORUN = `
+import json
+from postmo import Correction, scan_text
+from postmo.envelope import render_scan_report, to_envelope
+from postmo.record import AuditRecord
+from postmo.scans import CORRECTION_KINDS
+typed = []
+for line in TYPED.splitlines():
+    line = line.strip()
+    if not line:
+        continue
+    kind, sep, sentence = line.partition(":")
+    kind, sentence = kind.strip(), sentence.strip()
+    if not sep or kind not in CORRECTION_KINDS or not sentence:
+        continue
+    typed.append(Correction(kind=kind, text=sentence))
+report = scan_text(DRAFT, restatement=RESTATEMENT, typed=typed)
+env = to_envelope(report, draft_text=DRAFT, restatement=RESTATEMENT)
+if MODE == "record":
+    record = AuditRecord(
+        case_name=(DRAFT.strip().splitlines() or ["draft audit"])[0][:60],
+        corrections=list(typed),
+        motive_flags=list(report.motive_flags),
+        softening_flags=list(report.softening_flags),
+    )
+    record.log(1, "flagged", "subordinators found: " + (", ".join(report.subordinators) or "none"))
+    record.log(2, "flagged", "verdict words found: " + (", ".join(h.word for h in report.verdict_words) or "none"))
+    record.log(3, "flagged", "untyped correction candidates: " + str(len(report.correction_candidates)))
+    record.log(4, "flagged", "supplied-motive flags: " + str(len(report.motive_flags)))
+    record.log(5, "flagged", "softening checked: " + str(report.softening_checked) + ", flags: " + str(len(report.softening_flags)))
+    RESULT = record.render()
+else:
+    RESULT = render_scan_report(report, typed=typed)
+RESULT = RESULT + "\\n\\nheld, not resolved — the record never resolves; the scan finds, the operator decides."
+ENVELOPE_JSON = json.dumps(env, indent=2)
+`;
+
+const EXAMPLE = {
+  draft: "He's a liar, that's the truth of it. He tackled you because he panicked, but I adored him anyway. Actually the whole thing was basically a misunderstanding.",
+  restatement: "So what you're saying is it was all a mistake really. The real feeling underneath is just frustration.",
+  typed: ""
+};
+
+async function boot() {
+  try {
+    set("loading pyodide runtime…");
+    pyodide = await loadPyodide();
+    set("loading micropip…");
+    await pyodide.loadPackage("micropip");
+    pyodide.globals.set("NO_LEDGER", document.getElementById('noleger').checked);
+    set("installing frontface-postmo 1.2.2 from PyPI…");
+    await pyodide.runPythonAsync(BOOT);
+    const ver = await pyodide.runPythonAsync("from postmo import __version__\n__version__");
+    set("ready. postmo " + ver + " is running in this page.");
+    document.getElementById('run').disabled = false;
+    document.getElementById('example').disabled = false;
+  } catch (e) {
+    set("boot failed: " + e.message);
+  }
+}
+
+document.getElementById('example').onclick = () => {
+  document.getElementById('draft').value = EXAMPLE.draft;
+  document.getElementById('restatement').value = EXAMPLE.restatement;
+  document.getElementById('typed').value = EXAMPLE.typed;
+  document.getElementById('out').textContent = "bad-draft example loaded — lint it.";
+};
+
+document.getElementById('run').onclick = async () => {
+  const out = document.getElementById('out');
+  out.textContent = "scanning…";
+  try {
+    pyodide.globals.set("DRAFT", document.getElementById('draft').value);
+    pyodide.globals.set("RESTATEMENT", document.getElementById('restatement').value);
+    pyodide.globals.set("TYPED", document.getElementById('typed').value);
+    pyodide.globals.set("MODE", document.querySelector('input[name="mode"]:checked').value);
+    await pyodide.runPythonAsync(DORUN);
+    lastOutput = pyodide.globals.get("RESULT");
+    out.textContent = lastOutput;
+    document.getElementById('env').textContent = pyodide.globals.get("ENVELOPE_JSON");
+    document.getElementById('envwrap').style.display = "";
+    document.getElementById('copy').disabled = false;
+    document.getElementById('download').disabled = false;
+  } catch (e) { out.textContent = "error: " + e.message; }
+};
+
+document.getElementById('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText(lastOutput); } catch (e) { /* clipboard unavailable */ }
+};
+
+document.getElementById('download').onclick = () => {
+  const blob = new Blob([lastOutput], {type: "text/markdown"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "postmo-scan-report.md";
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+
+boot();
+</script>
+</body>
+</html>

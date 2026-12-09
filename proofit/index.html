@@ -19,6 +19,7 @@
 <p>proofit checks a runbook draft against its template: missing prerequisites, steps without a verify, no recovery path, no success condition. It runs fully in your browser via Pyodide — no server, no key, nothing leaves the page. First load downloads the Pyodide runtime (~10MB) once.</p>
 <p class="note"><a href="../">← pressit</a></p>
 <p id="status">loading pyodide…</p>
+<p><label><input type="checkbox" id="noleger"> Do not record this run</label> <span class="note">(unchecked: each lint is recorded in the ledger — counts and a digest only, never the draft text)</span></p>
 
 <h2>The runbook draft</h2>
 <p class="note">Paste a runbook draft in the template shape, or load a worked example: the clean one passes, the sloppy one fails.</p>
@@ -54,10 +55,15 @@ Done when the status page displays "connected".
 <button id="sloppy" disabled>load sloppy example</button>
 <label><input type="checkbox" id="strict"> strict mode (fail on warnings too)</label><br>
 <button id="lint" disabled>lint it</button>
+<p class="badge">backend: none — pure local code, no model, no network</p>
 <pre id="out">lint output lands here.</pre>
+<button id="copy" disabled>copy as markdown</button>
+<button id="download" disabled>download .md</button>
+<button id="showledger" disabled>show ledger</button>
+<pre id="ledgerout" style="display:none">ledger view lands here.</pre>
 
 <h2>See a finished result first — no download needed</h2>
-<p class="note">Canned result: the draft already loaded above, linted with proofit 1.2.1. Press "lint it" once the page is ready for the live version.</p>
+<p class="note">Canned result: the draft already loaded above, linted with proofit 1.2.2. Press "lint it" once the page is ready for the live version.</p>
 <pre>FAIL — draft rejected
 errors: 12, warnings: 1, waived: 0
 
@@ -95,14 +101,19 @@ const statusEl = document.getElementById('status');
 const set = (t) => statusEl.textContent = t;
 
 const BOOT = `
+import os
+if NO_LEDGER:
+    os.environ["FRONTFACE_NO_LEDGER"] = "1"
 import micropip
-await micropip.install("frontface-proofit==1.2.1")
+await micropip.install("frontface-proofit==1.2.2")
 from proofit import lint_text
 print("proofit ready")
 `;
 
 const DOLINT = `
+import json
 from proofit import lint_text
+from proofit.ledger import Ledger
 try:
     result = lint_text(DRAFT_TEXT, strict=STRICT)
     lines = []
@@ -113,10 +124,149 @@ try:
     lines.append("")
     lines.append(result.render())
     RESULT = "\\n".join(lines)
+    # Ledger line, same shape as the CLI's _record_lint: counts and a
+    # digest of the draft, never the draft text.
+    by_rule = {}
+    for v in result.violations:
+        by_rule[v.rule] = by_rule.get(v.rule, 0) + 1
+    Ledger("proofit").record(
+        "lint",
+        {
+            "passed": result.passed,
+            "violations": len(result.violations),
+            "by_rule": by_rule,
+            "waivers": len(result.waivers),
+            "waivers_valid": sum(1 for w in result.waivers if w.valid),
+            "waived_violations": sum(1 for v in result.violations if v.waived),
+            "waiver_rules": sorted({w.rule for w in result.waivers}),
+            "waiver_detail": [
+                {"rule": w.rule, "valid": w.valid} for w in result.waivers
+            ],
+        },
+        input_text=DRAFT_TEXT,
+    )
 except Exception as e:
     RESULT = "linter crashed: " + str(e)
 `;
 
+const DOLEDGER = `
+import json
+from proofit.ledger import Ledger
+led = Ledger("proofit")
+s = led.summary()
+lines = ["proofit ledger: %d records (%s)" % (s["records"], led.path)]
+for ev, n in sorted(s["events"].items()):
+    lines.append("  %s: %d" % (ev, n))
+for r in led.read()[-5:]:
+    lines.append(json.dumps(r))
+LEDGER_TEXT = "\\n".join(lines)
+`;
+
+
+const TEMPLATE_TEXT = `# Runbook: [workflow name]
+
+<!--
+  Write the draft in this shape, then run:  python -m proofit lint this-file.md
+  Fail-closed: ANY violation rejects the draft until fixed.
+  One action per Do:. Name exact visible labels in **bold**. No new
+  prerequisites after step 1. End with Validation & Closure, never a step.
+-->
+
+## Ground Rules & Prerequisites
+
+### Required Baseline
+
+[Exact starting condition: state, setup, preconditions.]
+
+### Routing Architecture
+
+[Delete this whole section if the workflow uses a single service.]
+
+#### Input spec
+
+[Exact format, structure, and constraints of the input.]
+
+#### Service 1: [name]
+
+- **When to use:** [exact condition or trigger]
+- **Free-tier limits:** [rate limits, context window, monthly quota]
+- **Prompt (verbatim):**
+  \`\`\`
+  [paste the exact prompt — no improvisation at runtime]
+  \`\`\`
+- **Expected output format:** [schema, field names, data types]
+
+#### Service 2: [name]
+
+- **When to use:** [exact condition or trigger]
+- **Free-tier limits:** [rate limits, context window, monthly quota]
+- **Prompt (verbatim):**
+  \`\`\`
+  [paste the exact prompt]
+  \`\`\`
+- **Expected output format:** [schema, field names, data types]
+
+#### Rate limit handling
+
+[What to do when a free-tier limit is hit: wait time, fallback service, graceful degradation.]
+
+#### Error paths
+
+[What to do if any service fails or returns unexpected data.]
+
+### Needed Tools/Items
+
+- Hardware: [e.g. a laptop with 8 GB RAM]
+- Software: [e.g. Chrome, Python 3.12]
+- Accounts: [e.g. a free-tier account on each service above — no API keys]
+- Permissions: [e.g. admin on the target machine]
+- Files: [e.g. ~/data/input.csv]
+- Internet access: [e.g. required throughout]
+
+### Expected Outcome
+
+[What will exist after completion, and what it should contain.]
+
+## Step-by-Step Directives
+
+### Step 1: [action name]
+
+**Do:** [exactly ONE action — "Open **Settings**.", never "Open Settings and click Display."]
+
+**Look for:** [exact visual anchor or expected output, including what visibly changes]
+
+**Verify:** [observable success condition — what the screen displays, what exists, what the output contains]
+
+**If wrong:** [the most likely mistake for this step]
+
+**Fix:** [the shortest recovery path — resume the guide instead of restarting when possible]
+
+### Step 2: [action name]
+
+**Do:** [one action]
+
+**Look for:** [visual anchor]
+
+**Verify:** [observable success condition]
+
+**If wrong:** [most likely mistake]
+
+**Fix:** [shortest recovery path]
+
+## Validation & Closure
+
+### Success Condition
+
+[The exact final state. The reader should know with certainty the task succeeded.]
+
+### Consistency Checkpoints
+
+- [ ] All inputs met spec requirements (format, structure, constraints).
+- [ ] Each service received the correct prompt and context.
+- [ ] Each service's output matched the expected format.
+- [ ] Error recovery was never triggered, OR was triggered and resolved correctly.
+- [ ] The complete workflow produces the intended result.
+`;
 
 const CLEAN_EXAMPLE = `
 # Runbook: Check the router status page
@@ -199,18 +349,23 @@ async function boot() {
     pyodide = await loadPyodide();
     set("loading micropip…");
     await pyodide.loadPackage("micropip");
-    set("installing frontface-proofit 1.2.1 from PyPI…");
+    pyodide.globals.set("NO_LEDGER", document.getElementById('noleger').checked);
+    set("installing frontface-proofit 1.2.2 from PyPI…");
     await pyodide.runPythonAsync(BOOT);
-    set("ready. proofit 1.2.1 is running in this page.");
+    set("ready. proofit 1.2.2 is running in this page.");
     document.getElementById('lint').disabled = false;
     document.getElementById('template').disabled = false;
     document.getElementById('clean').disabled = false;
     document.getElementById('sloppy').disabled = false;
+    document.getElementById('showledger').disabled = false;
+    document.getElementById('copy').disabled = false;
+    document.getElementById('download').disabled = false;
   } catch (e) {
     set("boot failed: " + e.message);
   }
 }
 
+let lastOutput = "";
 document.getElementById('lint').onclick = async () => {
   const out = document.getElementById('out');
   out.textContent = "linting…";
@@ -218,18 +373,40 @@ document.getElementById('lint').onclick = async () => {
     pyodide.globals.set("DRAFT_TEXT", document.getElementById('draft').value);
     pyodide.globals.set("STRICT", document.getElementById('strict').checked);
     await pyodide.runPythonAsync(DOLINT);
-    out.textContent = pyodide.globals.get("RESULT");
+    lastOutput = pyodide.globals.get("RESULT");
+    out.textContent = lastOutput;
   } catch (e) { out.textContent = "error: " + e.message; }
 };
 
-document.getElementById('template').onclick = async () => {
-  const out = document.getElementById('out');
+document.getElementById('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText(lastOutput); } catch (e) { /* clipboard unavailable */ }
+};
+
+document.getElementById('download').onclick = () => {
+  const blob = new Blob([lastOutput], {type: "text/markdown"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "proofit-lint.md";
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+
+document.getElementById('showledger').onclick = async () => {
+  const el = document.getElementById('ledgerout');
+  el.style.display = "";
+  el.textContent = "reading ledger…";
   try {
-    const resp = await fetch("https://raw.githubusercontent.com/ohpersonperson/frontface/main/proofit/templates/runbook-template.md");
-    if (!resp.ok) { out.textContent = "couldn't fetch the template (HTTP " + resp.status + ")"; return; }
-    document.getElementById('draft').value = await resp.text();
-    out.textContent = "blank template loaded — fill in the [bracketed] placeholders, then lint it.";
-  } catch (e) { out.textContent = "couldn't fetch the template: " + e.message; }
+    await pyodide.runPythonAsync(DOLEDGER);
+    el.textContent = pyodide.globals.get("LEDGER_TEXT");
+  } catch (e) { el.textContent = "error: " + e.message; }
+};
+
+document.getElementById('template').onclick = () => {
+  // Bundled into the page (was: fetched from GitHub raw at runtime —
+  // a network dependency that fails offline). Same file as
+  // proofit/templates/runbook-template.md.
+  document.getElementById('draft').value = TEMPLATE_TEXT;
+  document.getElementById('out').textContent = "blank template loaded — fill in the [bracketed] placeholders, then lint it.";
 };
 
 
