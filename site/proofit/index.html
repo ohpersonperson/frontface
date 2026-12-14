@@ -17,7 +17,7 @@
 <body>
 <h1>proofit — lint a runbook</h1>
 <p>proofit checks a runbook draft against its template: missing prerequisites, steps without a verify, no recovery path, no success condition. It runs fully in your browser via Pyodide — no server, no key, nothing leaves the page. First load downloads the Pyodide runtime (~10MB) once.</p>
-<p class="note"><a href="../">← pressit</a></p>
+<p class="note"><a href="../">← all frontface demos</a> · <a href="../pressit/">pressit →</a></p>
 <p id="status">loading pyodide…</p>
 <p><label><input type="checkbox" id="noleger"> Do not record this run</label> <span class="note">(unchecked: each lint is recorded in the ledger — counts and a digest only, never the draft text)</span></p>
 
@@ -63,7 +63,7 @@ Done when the status page displays "connected".
 <pre id="ledgerout" style="display:none">ledger view lands here.</pre>
 
 <h2>See a finished result first — no download needed</h2>
-<p class="note">Canned result: the draft already loaded above, linted with proofit 1.2.1. Press "lint it" once the page is ready for the live version.</p>
+<p class="note">Canned result: the draft already loaded above, linted with proofit 1.2.2. Press "lint it" once the page is ready for the live version.</p>
 <pre>FAIL — draft rejected
 errors: 12, warnings: 1, waived: 0
 
@@ -105,7 +105,7 @@ import os
 if NO_LEDGER:
     os.environ["FRONTFACE_NO_LEDGER"] = "1"
 import micropip
-await micropip.install("frontface-proofit==1.2.1")
+await micropip.install("frontface-proofit==1.2.2")
 from proofit import lint_text
 print("proofit ready")
 `;
@@ -350,9 +350,9 @@ async function boot() {
     set("loading micropip…");
     await pyodide.loadPackage("micropip");
     pyodide.globals.set("NO_LEDGER", document.getElementById('noleger').checked);
-    set("installing frontface-proofit 1.2.1 from PyPI…");
+    set("installing frontface-proofit 1.2.2 from PyPI…");
     await pyodide.runPythonAsync(BOOT);
-    set("ready. proofit 1.2.1 is running in this page.");
+    set("ready. proofit 1.2.2 is running in this page.");
     document.getElementById('lint').disabled = false;
     document.getElementById('template').disabled = false;
     document.getElementById('clean').disabled = false;

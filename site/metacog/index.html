@@ -18,12 +18,12 @@
 <body>
 <h1>metacog — pressure-test a conclusion</h1>
 <p>metacog runs a reasoning input through a countermodel: it lists the load-bearing assumptions, collides them against the countermodel, and moves confidence. The stub backend is canned — it proves the wiring, not your conclusion. A real backend needs your OpenRouter key. It runs fully in your browser via Pyodide — no server. First load downloads the Pyodide runtime (~10MB) once.</p>
-<p class="note"><a href="../postmo/">← postmo</a> · <a href="../">pressit →</a></p>
+<p class="note"><a href="../">← all frontface demos</a> · <a href="../postmo/">← postmo</a> · <a href="../pressit/">pressit →</a></p>
 <p id="status">loading pyodide…</p>
 <p><label><input type="checkbox" id="noleger"> Do not record this run</label> <span class="note">(unchecked: this run is recorded in the ledger, digests only — never the reasoning text)</span></p>
 
 <h2>See a finished result first — no key, no download</h2>
-<p class="note">Canned result: the vendor Key 1 input below, run against the stub backend with metacog 1.2.1 on 2026-11-22. Press "run" once the page is ready for the live version.</p>
+<p class="note">Canned result: the vendor Key 1 input below, run against the stub backend with metacog 1.2.2 on 2026-11-22. Press "run" once the page is ready for the live version.</p>
 <pre>---
 artifact: collision-record
 date: 2026-11-22
@@ -102,7 +102,7 @@ import os
 if NO_LEDGER:
     os.environ["FRONTFACE_NO_LEDGER"] = "1"
 import micropip
-await micropip.install("frontface-metacog==1.2.1")
+await micropip.install("frontface-metacog==1.2.2")
 from metacog import __version__
 print("metacog", __version__, "ready")
 `;
@@ -186,7 +186,7 @@ async function boot() {
     set("loading micropip…");
     await pyodide.loadPackage("micropip");
     pyodide.globals.set("NO_LEDGER", document.getElementById('noleger').checked);
-    set("installing frontface-metacog 1.2.1 from PyPI…");
+    set("installing frontface-metacog 1.2.2 from PyPI…");
     await pyodide.runPythonAsync(BOOT);
     const ver = await pyodide.runPythonAsync("from metacog import __version__\n__version__");
     set("ready. metacog " + ver + " is running in this page.");

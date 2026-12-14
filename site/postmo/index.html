@@ -20,12 +20,12 @@
 <body>
 <h1>postmo — scan an audit draft</h1>
 <p>postmo lints an audit draft against five disciplines: parallel held tensions, no verdict words, typed corrections, no supplied motive, no softening. It is a linter, not a gate — a dirty draft is a successful scan. It runs fully in your browser via Pyodide — no server, no key, nothing leaves the page. First load downloads the Pyodide runtime (~10MB) once.</p>
-<p class="note"><a href="../fairit/">← fairit</a> · <a href="../">pressit →</a></p>
+<p class="note"><a href="../">← all frontface demos</a> · <a href="../fairit/">← fairit</a> · <a href="../pressit/">pressit →</a></p>
 <p id="status">loading pyodide…</p>
 <p><label><input type="checkbox" id="noleger"> Do not record this run</label> <span class="note">(unchecked: this run is recorded in the ledger, digests only — never the draft text)</span></p>
 
 <h2>See a finished result first — no download needed</h2>
-<p class="note">Canned result: the bad draft below with its restatement, scanned with postmo 1.2.1 on 2026-11-22. Press "lint draft" once the page is ready for the live version.</p>
+<p class="note">Canned result: the bad draft below with its restatement, scanned with postmo 1.2.2 on 2026-11-22. Press "lint draft" once the page is ready for the live version.</p>
 <pre># Postmo scan report
 
 ## Correction typing coverage (discipline 3)
@@ -96,7 +96,7 @@ import os
 if NO_LEDGER:
     os.environ["FRONTFACE_NO_LEDGER"] = "1"
 import micropip
-await micropip.install("frontface-postmo==1.2.1")
+await micropip.install("postmo==1.2.2")
 from postmo import __version__
 print("postmo", __version__, "ready")
 `;
@@ -151,7 +151,7 @@ async function boot() {
     set("loading micropip…");
     await pyodide.loadPackage("micropip");
     pyodide.globals.set("NO_LEDGER", document.getElementById('noleger').checked);
-    set("installing frontface-postmo 1.2.1 from PyPI…");
+    set("installing postmo 1.2.2 from PyPI…");
     await pyodide.runPythonAsync(BOOT);
     const ver = await pyodide.runPythonAsync("from postmo import __version__\n__version__");
     set("ready. postmo " + ver + " is running in this page.");
