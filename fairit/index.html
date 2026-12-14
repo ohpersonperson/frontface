@@ -18,7 +18,7 @@
 <body>
 <h1>fairit — audit a memo</h1>
 <p>fairit tests shield vocabulary in a memo against the ground you supply: held tensions, person states, typed corrections, and discriminating evidence per phrase. It runs fully in your browser via Pyodide — no server, no key, nothing leaves the page. First load downloads the Pyodide runtime (~10MB) once.</p>
-<p class="note"><a href="../">← pressit</a> · <a href="../proofit/">proofit →</a></p>
+<p class="note"><a href="../">← all frontface demos</a> · <a href="../pressit/">pressit</a> · <a href="../proofit/">proofit →</a></p>
 <p id="status">loading pyodide…</p>
 <p><label><input type="checkbox" id="noleger"> Do not record this run</label> <span class="note">(unchecked: this run is recorded in the ledger, digests only — never the memo text)</span></p>
 
@@ -288,7 +288,7 @@ document.getElementById('send').onclick = () => {
   // Chain A as a button: opens the pressit card with the field prefilled
   // from the seeds. It does not run pressit silently.
   const field = lastSeeds.join(" ");
-  location.href = "../?field=" + encodeURIComponent(field);
+  location.href = "../pressit/?field=" + encodeURIComponent(field);
 };
 
 boot();
