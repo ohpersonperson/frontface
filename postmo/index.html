@@ -96,7 +96,7 @@ import os
 if NO_LEDGER:
     os.environ["FRONTFACE_NO_LEDGER"] = "1"
 import micropip
-await micropip.install("frontface-postmo==1.2.2")
+await micropip.install("postmo==1.2.2")
 from postmo import __version__
 print("postmo", __version__, "ready")
 `;
@@ -151,7 +151,7 @@ async function boot() {
     set("loading micropip…");
     await pyodide.loadPackage("micropip");
     pyodide.globals.set("NO_LEDGER", document.getElementById('noleger').checked);
-    set("installing frontface-postmo 1.2.2 from PyPI…");
+    set("installing postmo 1.2.2 from PyPI…");
     await pyodide.runPythonAsync(BOOT);
     const ver = await pyodide.runPythonAsync("from postmo import __version__\n__version__");
     set("ready. postmo " + ver + " is running in this page.");
